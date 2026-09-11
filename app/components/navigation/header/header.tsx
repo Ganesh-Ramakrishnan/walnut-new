@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { ModeToggle } from "@/components/mode-toggle";
 
 export function Header() {
   const [isOpen, setIsOpen] = React.useState(false);
@@ -46,6 +47,7 @@ export function Header() {
         {/* Desktop CTA */}
         <div className="hidden md:flex items-center">
           <nav className="flex items-center space-x-4">
+            <ModeToggle />
             <Link
               href="/signup"
               className="text-sm font-medium bg-orange-500 text-white hover:bg-orange-600 transition-colors px-4 py-2 rounded-md"
@@ -55,7 +57,10 @@ export function Header() {
           </nav>
         </div>
 
-        {/* Mobile Toggle Button */}
+        {/* Mobile Actions */}
+        <div className="flex items-center gap-2 md:hidden">
+          <ModeToggle />
+          {/* Mobile Toggle Button */}
         <button
           className="md:hidden p-2 -mr-2 text-foreground"
           onClick={() => setIsOpen(!isOpen)}
@@ -94,6 +99,7 @@ export function Header() {
             </svg>
           )}
         </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
