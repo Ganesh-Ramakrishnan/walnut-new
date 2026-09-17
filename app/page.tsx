@@ -318,7 +318,7 @@ export default function Home() {
             </div>
 
             {/* Right Side: Grid of 8 Items (Animated) */}
-            <div className="w-full md:w-[65%] bg-zinc-50 dark:bg-[#050505] p-4 sm:p-8 flex items-center">
+            <div className="w-full md:w-[65%] bg-white dark:bg-black p-4 sm:p-8 flex items-center">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={coveragePage}

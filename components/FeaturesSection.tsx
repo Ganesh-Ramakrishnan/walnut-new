@@ -31,7 +31,7 @@ const features = [
     link: "/features/ai-sdlc-automation",
     icon: Brain,
     className:
-      "md:col-span-2 row-span-1 bg-gradient-to-br from-orange-500/10 via-background to-background relative overflow-hidden",
+      "md:col-span-2 row-span-1 bg-orange-100 dark:bg-orange-500 relative overflow-hidden",
   },
   {
     title: "Autonomous Code Generation",
@@ -98,7 +98,8 @@ const features = [
       "WalnutAI reads the full failure context directly from the workboard and raises a fix PR without the developer needing to re-explain anything.",
     link: "/features/auto-fix-defects",
     icon: Wrench,
-    className: "md:col-span-2 row-span-1 bg-muted/40",
+    className:
+      "md:col-span-2 row-span-1 bg-orange-100 dark:bg-orange-500 relative overflow-hidden",
   },
 ];
 
@@ -184,55 +185,71 @@ export function FeaturesSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 auto-rows-min">
-          {features.map((feature, idx) => (
-            <Card
-              key={idx}
-              className={`group flex flex-col justify-between overflow-hidden border-border/60 shadow-sm hover:shadow-md hover:border-orange-500/30 transition-all duration-300 hover:-translate-y-0.5 ${feature.className}`}
-            >
-              <CardHeader className="relative z-10 p-5">
-                <div className="flex items-center justify-between mb-3">
-                  <div className="p-2 bg-muted/50 rounded-lg group-hover:bg-orange-500/10 group-hover:text-orange-500 transition-colors">
-                    <feature.icon className="w-4 h-4" />
+          {features.map((feature, idx) => {
+            const isOrange = feature.className.includes("bg-orange");
+            const hoverText = isOrange
+              ? "group-hover:text-orange-700 dark:group-hover:text-white"
+              : "group-hover:text-orange-500";
+            const hoverBg = isOrange
+              ? "group-hover:bg-orange-700/10 dark:group-hover:bg-white/20"
+              : "group-hover:bg-orange-500/10";
+
+            return (
+              <Card
+                key={idx}
+                className={`group flex flex-col justify-between overflow-hidden border-border/60 shadow-sm hover:shadow-md hover:border-orange-500/30 transition-all duration-300 hover:-translate-y-0.5 ${feature.className}`}
+              >
+                <CardHeader className="relative z-10 p-5">
+                  <div className="flex items-center justify-between mb-3">
+                    <div
+                      className={`p-2 bg-muted/50 rounded-lg transition-colors ${hoverBg} ${hoverText}`}
+                    >
+                      <feature.icon className="w-4 h-4" />
+                    </div>
+                    {/* Decorative faint icon in top right corner for big cards */}
+                    {(feature.className.includes("row-span-2") ||
+                      feature.className.includes("col-span-2")) && (
+                      <feature.icon className="w-24 h-24 text-orange-500/5 absolute -top-4 -right-4 -rotate-12 group-hover:rotate-0 transition-transform duration-700" />
+                    )}
                   </div>
-                  {/* Decorative faint icon in top right corner for big cards */}
-                  {(feature.className.includes("row-span-2") ||
-                    feature.className.includes("col-span-2")) && (
-                    <feature.icon className="w-24 h-24 text-orange-500/5 absolute -top-4 -right-4 -rotate-12 group-hover:rotate-0 transition-transform duration-700" />
-                  )}
-                </div>
 
-                <div className="flex flex-col gap-1 mb-3">
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-3xl sm:text-4xl font-black text-foreground tracking-tight group-hover:text-orange-500 transition-colors">
-                      {feature.metric}
-                    </span>
-                    <span className="text-xs font-bold text-orange-500/80 uppercase tracking-widest">
-                      {feature.metricLabel}
-                    </span>
+                  <div className="flex flex-col gap-1 mb-3">
+                    <div className="flex items-baseline gap-2">
+                      <span
+                        className={`text-3xl sm:text-4xl font-black text-foreground tracking-tight transition-colors ${hoverText}`}
+                      >
+                        {feature.metric}
+                      </span>
+                      <span className="text-xs font-bold text-orange-500/80 uppercase tracking-widest">
+                        {feature.metricLabel}
+                      </span>
+                    </div>
                   </div>
-                </div>
 
-                <CardTitle className="text-base sm:text-lg font-bold mb-1 group-hover:text-orange-500 transition-colors">
-                  {feature.heading}
-                </CardTitle>
-                <CardDescription className="text-foreground/70 text-xs sm:text-sm leading-relaxed">
-                  {feature.description}
-                </CardDescription>
-              </CardHeader>
-
-              <CardContent className="p-5 pt-0 relative z-10 mt-auto">
-                <div>
-                  <Link
-                    href={feature.link}
-                    className="inline-flex items-center gap-2 text-sm font-bold text-foreground group-hover:text-orange-500 transition-colors"
+                  <CardTitle
+                    className={`text-base sm:text-lg font-bold mb-1 transition-colors ${hoverText}`}
                   >
-                    Learn more
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+                    {feature.heading}
+                  </CardTitle>
+                  <CardDescription className="text-foreground/70 text-xs sm:text-sm leading-relaxed">
+                    {feature.description}
+                  </CardDescription>
+                </CardHeader>
+
+                <CardContent className="p-5 pt-0 relative z-10 mt-auto">
+                  <div>
+                    <Link
+                      href={feature.link}
+                      className={`inline-flex items-center gap-2 text-sm font-bold text-foreground transition-colors ${hoverText}`}
+                    >
+                      Learn more
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </Link>
+                  </div>
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
       </div>
     </section>
