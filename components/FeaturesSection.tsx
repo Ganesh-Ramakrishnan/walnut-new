@@ -116,13 +116,13 @@ export function FeaturesSection() {
           preserveAspectRatio="none"
         >
           {Array.from({ length: 25 }).map((_, i) => {
-            // Generate a smooth sweeping cubic bezier curve (ribbon)
+            // Generate a smooth sweeping cubic bezier curve (ribbon) with a much shallower, straighter curve
             const startY = 700 + i * 12;
             const cp1X = 300 + i * 8;
-            const cp1Y = 900 + i * 15;
-            const cp2X = 600 - i * 5;
-            const cp2Y = 200 + i * 8;
+            const cp1Y = startY - 50 + i * 2; // Flattened control point
+            const cp2X = 700 - i * 5;
             const endY = 300 + i * 20;
+            const cp2Y = endY + 50 - i * 2; // Flattened control point
 
             const d = `M -100 ${startY} C ${cp1X} ${cp1Y}, ${cp2X} ${cp2Y}, 1100 ${endY}`;
 

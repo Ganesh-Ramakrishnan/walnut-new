@@ -332,21 +332,22 @@ export default function Home() {
                     .slice(coveragePage * 12, coveragePage * 12 + 12)
                     .map((item, idx) => {
                       const textColors = [
-                        "text-[#0079c1]",
-                        "text-[#00e396]",
-                        "text-black dark:text-white",
-                        "text-[#8e44ad]",
-                        "text-[#ff9800]",
-                        "text-[#e74c3c]",
-                        "text-[#3498db]",
-                        "text-[#f1c40f]",
+                        "text-[#0079c1]", // Blue
+                        "text-[#00e396]", // Mint
+                        "text-black dark:text-white", // Default
+                        "text-[#8e44ad]", // Purple
+                        "text-[#ff9800]", // Orange
+                        "text-[#e74c3c]", // Red
+                        "text-[#3498db]", // Light Blue
+                        "text-[#f1c40f]", // Yellow
+                        "text-[#1abc9c]", // Turquoise
+                        "text-[#d35400]", // Burnt Orange
+                        "text-[#9b59b6]", // Amethyst
+                        "text-[#2ecc71]", // Emerald
                       ];
-                      // Offset the colors based on the page index to avoid duplicates
-                      // in the 12-item grid, while making it appear random between pages.
-                      const colorClass =
-                        textColors[
-                          (idx + coveragePage * 5) % textColors.length
-                        ];
+                      
+                      // With 12 unique colors, we can just assign them directly
+                      const colorClass = textColors[idx];
                       return (
                         <div
                           key={idx}
