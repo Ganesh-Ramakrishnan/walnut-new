@@ -301,12 +301,12 @@ export default function Home() {
         </section>
 
         {/* --- Coverage Section --- */}
-        <section className="border-y border-border/20 bg-zinc-50 dark:bg-[#050505] text-foreground overflow-hidden">
+        <section className="border-y border-border/20 bg-white dark:bg-black text-foreground overflow-hidden">
           <div className="container w-full max-w-7xl mx-auto flex flex-col md:flex-row border-x border-border/10 px-4 sm:px-8">
             {/* Left Side: Copy & CTA */}
-            <div className="w-full md:w-[35%] flex flex-col items-start text-left py-12 md:py-16 pr-12 md:pr-16 pl-0 border-b md:border-b-0 md:border-r border-border/10 justify-center bg-zinc-50 dark:bg-[#050505]">
+            <div className="w-full md:w-[35%] flex flex-col items-start text-left py-12 md:py-16 pr-12 md:pr-16 pl-0 border-b md:border-b-0 md:border-r border-border/10 justify-center bg-white dark:bg-black">
               <h2 className="text-xl sm:text-2xl lg:text-3xl font-medium tracking-tight leading-tight mb-8 text-black/90 dark:text-white/90">
-                Covering every dimension of your software development lifecycle.
+                Covering every dimension of the software development lifecycle.
               </h2>
               <Link
                 href="/platform"
@@ -317,8 +317,8 @@ export default function Home() {
               </Link>
             </div>
 
-            {/* Right Side: Grid of 12 Items (Animated) */}
-            <div className="w-full md:w-[65%] bg-zinc-100 dark:bg-[#0a0a0a]">
+            {/* Right Side: Grid of 8 Items (Animated) */}
+            <div className="w-full md:w-[65%] bg-zinc-50 dark:bg-[#050505] p-4 sm:p-8 flex items-center">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={coveragePage}
@@ -326,10 +326,10 @@ export default function Home() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.3 }}
-                  className="grid grid-cols-2 sm:grid-cols-4 w-full"
+                  className="grid grid-cols-2 sm:grid-cols-4 w-full gap-4"
                 >
                   {coverageItems
-                    .slice(coveragePage * 12, coveragePage * 12 + 12)
+                    .slice(coveragePage * 8, coveragePage * 8 + 8)
                     .map((item, idx) => {
                       const textColors = [
                         "text-[#0079c1]", // Blue
@@ -345,16 +345,16 @@ export default function Home() {
                         "text-[#9b59b6]", // Amethyst
                         "text-[#2ecc71]", // Emerald
                       ];
-                      
+
                       // With 12 unique colors, we can just assign them directly
-                      const colorClass = textColors[idx];
+                      const colorClass = textColors[idx % textColors.length];
                       return (
                         <div
                           key={idx}
-                          className="aspect-[4/3] sm:aspect-video flex items-center justify-center p-4 border-b border-r border-border/10 bg-white dark:bg-[#0d0d0d] hover:bg-zinc-100 dark:hover:bg-[#1a1a1a] transition-colors group cursor-pointer"
+                          className="aspect-[4/3] sm:aspect-square flex items-center justify-center p-4 rounded-xl border border-border/10 bg-white dark:bg-[#0d0d0d] shadow-sm hover:shadow-md hover:-translate-y-1 hover:bg-zinc-50 dark:hover:bg-[#1a1a1a] transition-all group cursor-pointer"
                         >
                           <span
-                            className={`font-bold text-sm sm:text-base transition-all group-hover:scale-110 ${colorClass}`}
+                            className={`font-bold text-sm sm:text-base text-center transition-all group-hover:scale-105 ${colorClass}`}
                           >
                             {item}
                           </span>
