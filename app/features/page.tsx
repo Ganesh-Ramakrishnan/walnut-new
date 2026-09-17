@@ -1,291 +1,467 @@
 import React from "react";
-import Link from "next/link";
-import { ArrowRight, Sparkles, Cpu, Layers } from "lucide-react";
+import {
+  FileStack,
+  GitCommitHorizontal,
+  RefreshCw,
+  Image as ImageIcon,
+  Cloud,
+  Wrench,
+  Code2,
+  Plug,
+  Search,
+  ListChecks,
+  Video,
+  GitBranch,
+  PlayCircle,
+  BarChart3,
+  Cpu,
+  ShieldCheck,
+  FileText,
+  CheckCircle2,
+  ArrowRight,
+  ArrowUpRight,
+  Globe,
+} from "lucide-react";
 
-const categories = [
-  {
-    title: "Requirements Intelligence",
-    features: [
+// ---------------------------------------------------------------------------
+// Same phase logic as before (Define / Build / Verify / Operate, each with
+// its own drafting-ink colour) but laid out as a bento mosaic — cell size is
+// driven by how many features actually live in that group, not a uniform
+// grid, so a 4-feature group reads as a bigger sheet than a 1-feature one.
+// ---------------------------------------------------------------------------
+
+const GRAPHITE = "#8A7E6C";
+const COPPER = "#f97316"; // orange-500
+const RUST = "#ea580c"; // orange-600
+const BLUEPRINT = "#3b82f6"; // blue-500
+
+function Btn({
+  children,
+  variant = "solid",
+  className = "",
+  ...props
+}: {
+  children: React.ReactNode;
+  variant?: "solid" | "outline";
+  className?: string;
+  [key: string]: any;
+}) {
+  const base =
+    "inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-[13.5px] font-medium transition-colors duration-150";
+  if (variant === "solid") {
+    return (
+      <button
+        className={`${base} bg-orange-500 text-white hover:bg-orange-600 ${className}`}
+        {...props}
+      >
+        {children}
+      </button>
+    );
+  }
+  return (
+    <button
+      className={`${base} border border-border text-foreground hover:bg-accent hover:text-accent-foreground ${className}`}
+      {...props}
+    >
+      {children}
+    </button>
+  );
+}
+
+function Cell({
+  span = "col-span-12",
+  accent,
+  className = "",
+  children,
+}: {
+  span?: string;
+  accent?: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      className={`relative overflow-hidden rounded-2xl border border-border bg-card ${span} ${className}`}
+    >
+      {accent && (
+        <span
+          className="absolute inset-y-0 left-0 w-[3px]"
+          style={{ backgroundColor: accent }}
+        />
+      )}
+      <div className={accent ? "h-full pl-5 pr-6 py-6" : "h-full px-6 py-6"}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function FeatureRow({
+  icon: Icon,
+  title,
+  desc,
+  ink,
+}: {
+  icon: any;
+  title: string;
+  desc: string;
+  ink: string;
+}) {
+  return (
+    <div className="flex gap-3 border-t border-border py-4 first:border-t-0 first:pt-1">
+      <Icon
+        size={16}
+        strokeWidth={1.7}
+        style={{ color: ink }}
+        className="mt-0.5 shrink-0"
+      />
+      <div className="min-w-0">
+        <h4 className="text-[13.5px] font-medium text-foreground">{title}</h4>
+        <p className="mt-0.5 text-[12.5px] leading-relaxed text-muted-foreground">
+          {desc}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function GroupHeader({
+  name,
+  ink,
+  count,
+}: {
+  name: string;
+  ink: string;
+  count: number;
+}) {
+  return (
+    <div className="mb-1 flex items-center justify-between">
+      <h3 className="text-[15px] font-semibold tracking-tight text-foreground">
+        {name}
+      </h3>
+      <span className="text-[11px] font-mono" style={{ color: ink }}>
+        {String(count).padStart(2, "0")}
+      </span>
+    </div>
+  );
+}
+
+function SoloFeature({
+  icon: Icon,
+  title,
+  desc,
+  ink,
+  label,
+}: {
+  icon: any;
+  title: string;
+  desc: string;
+  ink: string;
+  label: string;
+}) {
+  return (
+    <div className="flex h-full flex-col justify-between">
+      <div className="flex items-center justify-between">
+        <Icon size={22} strokeWidth={1.6} style={{ color: ink }} />
+        <span className="text-[10.5px] font-mono" style={{ color: ink }}>
+          {label}
+        </span>
+      </div>
+      <div className="mt-6">
+        <h3 className="text-[15px] font-semibold tracking-tight text-foreground">
+          {title}
+        </h3>
+        <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted-foreground">
+          {desc}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function PipelineDiagram() {
+  const stops = [
+    { icon: FileText, label: "Requirements" },
+    { icon: Code2, label: "Code" },
+    { icon: CheckCircle2, label: "Tests" },
+  ];
+  return (
+    <div className="flex h-full flex-col justify-between">
+      <p className="text-[11px] text-muted-foreground font-mono">
+        FIG. 1 — one connected loop
+      </p>
+      <div className="flex items-center justify-between px-2">
+        {stops.map((s, i) => (
+          <React.Fragment key={s.label}>
+            <div className="flex flex-col items-center gap-2">
+              <div
+                className={`flex h-12 w-12 items-center justify-center rounded-full border ${i === stops.length - 1 ? "border-orange-500" : "border-border"} bg-background`}
+              >
+                <s.icon
+                  size={18}
+                  strokeWidth={1.6}
+                  className="text-foreground"
+                />
+              </div>
+              <span className="text-[10.5px] text-muted-foreground font-mono">
+                {s.label}
+              </span>
+            </div>
+            {i < stops.length - 1 && (
+              <div className="relative mx-1 h-px flex-1 overflow-hidden bg-border">
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    backgroundImage: `repeating-linear-gradient(90deg, ${COPPER} 0 6px, transparent 6px 16px)`,
+                    animation: "flowmove 2.4s linear infinite",
+                  }}
+                />
+              </div>
+            )}
+          </React.Fragment>
+        ))}
+      </div>
+      <style>{`
+        @keyframes flowmove { from { transform: translateX(0); } to { transform: translateX(16px); } }
+        @media (prefers-reduced-motion: reduce) { div[style*="flowmove"] { animation: none !important; } }
+      `}</style>
+    </div>
+  );
+}
+
+const GROUPS = {
+  requirements: {
+    name: "Requirements Intelligence",
+    ink: GRAPHITE,
+    items: [
       {
-        name: "Intelligence Hub",
-        description:
-          "Convert documents into structured Epics, Features, and User Stories instantly.",
-        link: "/features/intelligence-hub",
+        icon: FileStack,
+        title: "Intelligence Hub",
+        desc: "Convert documents into structured epics, features, and stories.",
       },
       {
-        name: "Code-to-Story",
-        description:
-          "Turn existing codebases into complete, structured requirements.",
-        link: "/features/code-to-story",
+        icon: GitCommitHorizontal,
+        title: "Code-to-Story",
+        desc: "Turn an existing codebase into structured requirements.",
       },
       {
-        name: "Jira & Azure DevOps Import",
-        description:
-          "Sync stories and work items without duplicate entry or requirement drift.",
-        link: "/features/jira-azure-import",
+        icon: RefreshCw,
+        title: "Jira & Azure import",
+        desc: "Sync stories both ways, without duplicate entry.",
       },
       {
-        name: "Figma Design Import",
-        description:
-          "Generate user stories directly from Figma screens and user flows.",
-        link: "/features/figma-import",
+        icon: ImageIcon,
+        title: "Figma import",
+        desc: "Generate stories directly from screens and user flows.",
       },
     ],
   },
-  {
-    title: "Code Generation",
-    features: [
+  code: {
+    name: "Code Generation",
+    ink: COPPER,
+    items: [
       {
-        name: "Cloud Agent",
-        description:
-          "Let AI agents implement stories and create draft pull requests.",
-        link: "/features/cloud-agent",
+        icon: Cloud,
+        title: "Cloud Agent",
+        desc: "Agents implement stories end to end and open draft PRs.",
       },
       {
-        name: "Auto-Fix Defects from Workboard",
-        description:
-          "Automatically analyze defects, fix code, and create pull requests.",
-        link: "/features/auto-fix-defects",
+        icon: Wrench,
+        title: "Auto-fix from Workboard",
+        desc: "Patch reported defects and raise a pull request.",
       },
       {
-        name: "VS Code AI Extension",
-        description:
-          "Analyze code, plan implementations, and launch AI agents from VS Code.",
-        link: "/features/vscode-extension",
+        icon: Code2,
+        title: "VS Code AI extension",
+        desc: "Plan and launch agents without leaving the editor.",
       },
       {
-        name: "External MCP Integration",
-        description:
-          "Connect GitHub, Figma, databases, and external tools to WalnutAI.",
-        link: "/features/mcp-integration",
+        icon: Plug,
+        title: "External MCP integration",
+        desc: "Connect GitHub, Figma, and internal databases.",
       },
     ],
   },
+  tests: {
+    name: "Test Intelligence",
+    ink: RUST,
+    items: [
+      {
+        icon: ListChecks,
+        title: "AI test case generation",
+        desc: "Generate API, UI, and integration tests from stories.",
+      },
+      {
+        icon: Video,
+        title: "Smart test recording",
+        desc: "Turn real interactions into structured tests.",
+      },
+      {
+        icon: GitBranch,
+        title: "Traceability matrix",
+        desc: "Connect requirements, tests, and defects automatically.",
+      },
+      {
+        icon: PlayCircle,
+        title: "Execution & reporting",
+        desc: "Run suites, capture failures, report in detail.",
+      },
+    ],
+  },
+};
+
+const SOLO = [
   {
+    icon: Search,
     title: "Gap Analysis",
-    features: [
-      {
-        name: "AI-Powered Gap Analysis",
-        description:
-          "Find missing, incomplete, and outdated implementations automatically.",
-        link: "/features/ai-gap-analysis",
-      },
-    ],
+    desc: "Flags missing or outdated implementations automatically.",
+    ink: GRAPHITE,
+    label: "A.5",
   },
   {
-    title: "Test Intelligence",
-    features: [
-      {
-        name: "AI Test Case Generation",
-        description:
-          "Generate API, UI, and integration test cases from user stories.",
-        link: "/features/ai-test-case-generation",
-      },
-      {
-        name: "Smart Test Recording",
-        description:
-          "Turn user interactions into structured tests without scripting.",
-        link: "/features/smart-test-recording",
-      },
-      {
-        name: "Requirement Traceability Matrix (RTM)",
-        description:
-          "Connect requirements, tests, and defects with automated traceability.",
-        link: "/features/requirement-traceability-matrix",
-      },
-      {
-        name: "Test Execution & Reporting",
-        description:
-          "Execute tests, capture failures, and generate detailed reports.",
-        link: "/features/test-execution-reporting",
-      },
-    ],
+    icon: BarChart3,
+    title: "Analytics & LLM Insights",
+    desc: "Testing, defects, and AI spend in one dashboard.",
+    ink: RUST,
+    label: "C.5",
   },
   {
-    title: "Analytics",
-    features: [
-      {
-        name: "Analytics & LLM Insights",
-        description:
-          "Monitor testing, defects, productivity, and AI usage in one dashboard.",
-        link: "/features/analytics-llm-insights",
-      },
-    ],
+    icon: Cpu,
+    title: "Multi-Model Config",
+    desc: "OpenAI, Claude, Gemini, or local — with spend controls.",
+    ink: BLUEPRINT,
+    label: "D.1",
   },
   {
-    title: "AI Infrastructure",
-    features: [
-      {
-        name: "Multi-Model AI Configuration",
-        description:
-          "Use OpenAI, Claude, Gemini, or local AI models with spending controls.",
-        link: "/features/multi-model-ai",
-      },
-    ],
-  },
-  {
-    title: "Security & Compliance",
-    features: [
-      {
-        name: "Role-Based Access Control & Audit Logs",
-        description:
-          "Manage access with enterprise RBAC and long-term audit logs.",
-        link: "/features/rbac-audit-logs",
-      },
-    ],
+    icon: ShieldCheck,
+    title: "Access & Audit Logs",
+    desc: "Enterprise RBAC with a long-term audit trail.",
+    ink: BLUEPRINT,
+    label: "D.2",
   },
 ];
 
-export default function FeaturesPage() {
+export default function WalnutAIBento() {
   return (
-    <div className="space-y-24 bg-background text-foreground">
-      {/* Hero Section */}
-      <section className="relative pt-10 pb-12 md:pt-16 md:pb-16 flex flex-col items-center justify-center text-center px-4 border-b border-border/40">
-        {/* Background blobs */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl h-[300px] md:h-[400px] opacity-10 pointer-events-none blur-[100px] bg-gradient-to-tr from-orange-500 via-orange-400 to-transparent rounded-full" />
-
-        <div className="relative z-10 max-w-4xl mx-auto space-y-6 flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-muted/50 text-xs font-medium text-muted-foreground shadow-sm hover:bg-muted transition-colors cursor-pointer">
-            <Sparkles className="w-3.5 h-3.5 text-orange-500" />
-            <span className="flex-1">
-              Discover the complete WalnutAI platform
-            </span>
-            <ArrowRight className="w-3.5 h-3.5 ml-1 opacity-50" />
-          </div>
-
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-tight">
-            From Requirements to Tests, <br className="hidden sm:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-orange-400">
-              Automatically.
-            </span>
-          </h1>
-
-          <p className="max-w-2xl text-base md:text-lg text-muted-foreground leading-relaxed">
-            Most teams manage requirements in one tool, build in another, and
-            test in a third. WalnutAI connects all three. Upload a document, get
-            structured stories, generate code, and automate tests - all in one
-            AI-orchestrated loop.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center gap-3 pt-3 w-full sm:w-auto">
-            <Link
-              href="/signup"
-              className="inline-flex items-center justify-center h-11 px-8 rounded-full bg-orange-500 text-white text-sm font-semibold hover:bg-orange-600 transition-all shadow-lg hover:shadow-xl w-full sm:w-auto"
-            >
-              Start Building Free
-              <ArrowRight className="w-4 h-4 ml-2" />
-            </Link>
-            <Link
-              href="#features"
-              className="inline-flex items-center justify-center h-11 px-8 rounded-full bg-background border border-border text-foreground text-sm font-semibold hover:bg-muted transition-colors w-full sm:w-auto"
-            >
-              Explore Features
-            </Link>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-6 pt-6 text-muted-foreground w-full max-w-2xl">
-            <div className="flex items-center gap-1.5">
-              <Layers className="w-4 h-4 text-orange-500/70" />
-              <span className="text-sm font-medium">
-                Requirements Intelligence
-              </span>
+    <div className="min-h-screen w-full bg-background text-foreground">
+      {/* ---------------- Hero Section ---------------- */}
+      <section className="mx-auto max-w-6xl px-6 py-16 md:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          <div className="lg:col-span-7 flex flex-col justify-center">
+            <p className="text-xs text-muted-foreground font-mono">
+              DOC. WALNUTAI-01 · REV 5
+            </p>
+            <h1 className="mt-4 text-4xl lg:text-5xl font-semibold leading-[1.1] tracking-tight">
+              From requirements to tested code, without the handoffs.
+            </h1>
+            <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-muted-foreground">
+              Most teams manage requirements in one tool, build in another, and
+              test in a third. WalnutAI connects all three in a single
+              AI-orchestrated loop.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Btn variant="solid">
+                Start building free <ArrowRight size={15} />
+              </Btn>
+              <Btn variant="outline">Explore features</Btn>
             </div>
-            <div className="flex items-center gap-1.5">
-              <Cpu className="w-4 h-4 text-orange-500/70" />
-              <span className="text-sm font-medium">Autonomous Agents</span>
-            </div>
+          </div>
+          <div className="lg:col-span-5 h-full">
+            <Cell className="h-full min-h-[300px]">
+              <PipelineDiagram />
+            </Cell>
           </div>
         </div>
       </section>
 
-      {/* Features Grid */}
-      <section className="container max-w-6xl mx-auto px-4 space-y-32 py-16">
-        {categories.map((category) => (
-          <div key={category.title} className="space-y-10">
-            <div className="flex items-start justify-start gap-4 w-full">
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground text-left">
-                {category.title}
-              </h2>
+      {/* ---------------- Bento grid ---------------- */}
+      <main className="mx-auto max-w-6xl px-6 pb-20">
+        <div
+          className="grid grid-cols-12 gap-4"
+          style={{ gridAutoRows: "minmax(96px, auto)" }}
+        >
+          {/* Requirements Intelligence (4 items → big cell) */}
+          <Cell
+            span="col-span-12 lg:col-span-6"
+            className="lg:row-span-2"
+            accent={GRAPHITE}
+          >
+            <GroupHeader
+              name={GROUPS.requirements.name}
+              ink={GROUPS.requirements.ink}
+              count={4}
+            />
+            {GROUPS.requirements.items.map((it) => (
+              <FeatureRow
+                key={it.title}
+                {...it}
+                ink={GROUPS.requirements.ink}
+              />
+            ))}
+          </Cell>
+
+          {/* Code Generation (4 items → big cell) */}
+          <Cell
+            span="col-span-12 lg:col-span-6"
+            className="lg:row-span-2"
+            accent={COPPER}
+          >
+            <GroupHeader
+              name={GROUPS.code.name}
+              ink={GROUPS.code.ink}
+              count={4}
+            />
+            {GROUPS.code.items.map((it) => (
+              <FeatureRow key={it.title} {...it} ink={GROUPS.code.ink} />
+            ))}
+          </Cell>
+
+          {/* Test Intelligence (4 items → big cell, spans 2 rows) */}
+          <Cell
+            span="col-span-12 lg:col-span-6"
+            className="lg:row-span-2"
+            accent={RUST}
+          >
+            <GroupHeader
+              name={GROUPS.tests.name}
+              ink={GROUPS.tests.ink}
+              count={4}
+            />
+            {GROUPS.tests.items.map((it) => (
+              <FeatureRow key={it.title} {...it} ink={GROUPS.tests.ink} />
+            ))}
+          </Cell>
+
+          {/* Four solo features fill the remaining 6x2 block beside Test Intelligence */}
+          {SOLO.map((s) => (
+            <Cell key={s.title} span="col-span-6 lg:col-span-3" accent={s.ink}>
+              <SoloFeature {...s} />
+            </Cell>
+          ))}
+
+          {/* Closing CTA — full width */}
+          <Cell span="col-span-12">
+            <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+              <div>
+                <p className="text-[11px] text-emerald-500 font-mono">
+                  APPROVED FOR BUILD
+                </p>
+                <h3 className="mt-2 text-[22px] font-semibold tracking-tight">
+                  Ready to ship with confidence?
+                </h3>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Btn variant="solid">
+                  Start free trial <ArrowRight size={15} />
+                </Btn>
+                <Btn variant="outline">
+                  View pricing <ArrowUpRight size={15} />
+                </Btn>
+              </div>
             </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
-              {category.features.map((feature) => (
-                <div
-                  key={feature.name}
-                  className="group relative flex flex-col bg-card rounded-xl border border-border/50 overflow-hidden hover:shadow-2xl hover:shadow-orange-500/20 hover:border-orange-500/60 transition-all duration-500"
-                >
-                  {/* Top Visual Block */}
-                  <div className="relative w-full h-32 overflow-hidden flex flex-col justify-end p-5 text-left bg-zinc-950">
-                    {/* Stronger hover gradient */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-orange-500/40 via-orange-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                    {/* Subtle grid pattern background */}
-                    <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808025_1px,transparent_1px),linear-gradient(to_bottom,#80808025_1px,transparent_1px)] bg-[size:14px_24px]" />
-
-                    <div className="relative z-10 w-full min-h-[3.5rem] flex flex-col justify-start">
-                      <h3 className="text-transparent bg-clip-text bg-gradient-to-r from-orange-300 to-orange-600 font-bold text-md md:text-lg tracking-tight group-hover:scale-105 transition-transform duration-500 origin-left drop-shadow-sm w-full">
-                        {feature.name}
-                      </h3>
-                    </div>
-                  </div>
-
-                  {/* Text Content */}
-                  <div className="flex flex-col gap-3 p-5 flex-1 bg-gradient-to-b from-card to-card/50">
-                    <p className="text-sm text-muted-foreground leading-relaxed flex-1">
-                      {feature.description}
-                    </p>
-
-                    <div className="mt-auto pt-3 border-t border-border/50">
-                      <Link
-                        href={feature.link}
-                        className="group/link flex items-center justify-between w-full text-sm font-medium text-foreground hover:text-orange-500 transition-colors"
-                      >
-                        <span>Explore Feature</span>
-                        <div className="w-8 h-8 rounded-full bg-orange-500/10 flex items-center justify-center group-hover/link:bg-orange-500 group-hover/link:text-white transition-all duration-300">
-                          <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/link:-rotate-45" />
-                        </div>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </section>
-
-      {/* CTA Section */}
-      <div className="container max-w-6xl mx-auto px-4 pb-24">
-        <section className="relative bg-zinc-950 border border-border/50 rounded-3xl p-12 overflow-hidden text-center text-white space-y-8">
-          {/* Subtle background glow */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[800px] h-[400px] bg-orange-500/10 blur-[120px] rounded-full pointer-events-none" />
-
-          <div className="relative z-10 space-y-6">
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight">
-              Ready to ship with confidence?
-            </h2>
-            <p className="text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-              See how WalnutAI connects requirements, code, testing, and
-              deployment into one intelligent workflow.
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4 pt-4">
-              <Link
-                href="/signup"
-                className="inline-flex items-center justify-center bg-orange-500 text-white px-8 py-3.5 rounded-full font-semibold hover:bg-orange-600 transition-all shadow-lg shadow-orange-500/20"
-              >
-                Start Free Trial
-                <ArrowRight className="w-4 h-4 ml-2" />
-              </Link>
-              <Link
-                href="/pricing"
-                className="inline-flex items-center justify-center border border-zinc-700 bg-zinc-900/50 text-white px-8 py-3.5 rounded-full font-semibold hover:bg-zinc-800 transition-colors"
-              >
-                View Pricing
-              </Link>
-            </div>
-          </div>
-        </section>
-      </div>
+          </Cell>
+        </div>
+      </main>
     </div>
   );
 }

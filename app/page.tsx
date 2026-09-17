@@ -1,11 +1,107 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import Link from "next/link";
+import { FeaturesSection } from "../components/FeaturesSection";
+import { ArrowRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+
+const coverageItems = [
+  "Requirements",
+  "Documentation",
+  "Transcripts",
+  "Stories",
+  "Code",
+  "Testing",
+  "Debugging",
+  "Traceability",
+  "Defects",
+  "Auditing",
+  "Compliance",
+  "Quality",
+  "Architecture",
+  "Complexity",
+  "Technical-Debt",
+  "Gap-Analysis",
+  "Code-Review",
+  "Onboarding",
+  "Monitoring",
+  "Releases",
+  "Automation",
+  "Collaboration",
+  "Risk-Detection",
+  "Coverage",
+];
+
+const achieveItems = [
+  {
+    kicker: "Minutes, not days",
+    title: "From Meeting Notes to Working Software",
+    description:
+      "Upload a transcript, document, or brief and get structured requirements, assigned stories, and code already in progress.",
+    image: "/homepage/one.png",
+  },
+  {
+    kicker: "Up to 80% fewer production defects",
+    title: "Catch Bugs Before They Reach Users",
+    description:
+      "WalnutAI finds gaps between requirements, tests, and code before the sprint ends - helping teams catch defects earlier and ship with confidence.",
+    image: "/homepage/two.png",
+  },
+  {
+    kicker: "15+ hours saved every sprint",
+    title: "QA Stops Writing. QA Starts Reviewing.",
+    description:
+      "WalnutAI generates structured, requirement-linked test cases automatically, freeing QA teams to focus on reviewing, refining, and approving them.",
+    image: "/homepage/three.png",
+  },
+  {
+    kicker: "100% traceability, zero maintenance",
+    title: "Audit-Ready in One Click",
+    description:
+      "Every requirement, test case, and defect stays automatically linked and traceable - so audit evidence is ready whenever you need it.",
+    image: "/homepage/four.png",
+  },
+  {
+    kicker: "Catch issues before they escalate",
+    title: "See Code Quality Risks Early",
+    description:
+      "WalnutAI monitors 7 quality dimensions and flags architectural drift, complexity, and risks before they become incidents - giving engineering leads visibility during sprint planning.",
+    image: "/homepage/five.png",
+  },
+  {
+    kicker: "60% faster ramp-up",
+    title: "New Engineers Understand the Codebase Faster",
+    description:
+      "With every requirement, implementation, and test connected, new engineers can understand the codebase and start contributing from day one.",
+    image: "/homepage/six.png",
+  },
+  {
+    kicker: "Every commit, always",
+    title: "Track Technical Debt in Real Time",
+    description:
+      "WalnutAI monitors technical debt across every commit, module, and story - helping teams identify and address issues before they compound.",
+    image: "/homepage/seven.png",
+  },
+];
 
 export default function Home() {
+  const [coveragePage, setCoveragePage] = useState(0);
+  const [activeAchieveTab, setActiveAchieveTab] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const totalPages = Math.ceil(coverageItems.length / 12);
+      setCoveragePage((prev) => (prev + 1) % totalPages);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground overflow-hidden">
       <main className="flex-1">
         {/* --- Hero Section --- */}
-        <section className="relative pt-12 pb-8 md:pt-16 md:pb-12 lg:pt-20 lg:pb-16 px-4 flex justify-center items-center">
+        <section className="relative min-h-[100dvh] pt-12 pb-8 md:pt-16 md:pb-12 lg:pt-20 lg:pb-16 px-4 flex justify-center items-center">
           {/* Background Decorative Blobs */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl h-[400px] md:h-[600px] opacity-20 pointer-events-none blur-[100px] bg-gradient-to-tr from-orange-500/40 via-purple-500/20 to-blue-500/40 rounded-full" />
 
@@ -31,14 +127,11 @@ export default function Home() {
               </h1>
 
               <h2 className="text-xl md:text-2xl font-semibold text-foreground/80 mb-4">
-                From Requirements to Release - AI Orchestrated.
+                From Requirements to Release
               </h2>
               <p className="text-lg text-foreground/60 max-w-2xl mb-6 leading-relaxed">
-                Built for engineering leaders, QA teams, and developers who are
-                done duct-taping tools together. WalnutAI eliminates that
-                overhead - with AI that writes code, generates test cases,
-                detects gaps, and keeps your entire SDLC connected. From your
-                first prompt to your final release.
+                WalnutAI connects your entire SDLC with AI that writes code,
+                generates tests, finds gaps, and accelerates releases.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 mb-8 w-full sm:w-auto">
@@ -207,6 +300,72 @@ export default function Home() {
           </div>
         </section>
 
+        {/* --- Coverage Section --- */}
+        <section className="border-y border-border/20 bg-zinc-50 dark:bg-[#050505] text-foreground overflow-hidden">
+          <div className="container w-full max-w-7xl mx-auto flex flex-col md:flex-row border-x border-border/10 px-4 sm:px-8">
+            {/* Left Side: Copy & CTA */}
+            <div className="w-full md:w-[35%] flex flex-col items-start text-left py-12 md:py-16 pr-12 md:pr-16 pl-0 border-b md:border-b-0 md:border-r border-border/10 justify-center bg-zinc-50 dark:bg-[#050505]">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-medium tracking-tight leading-tight mb-8 text-black/90 dark:text-white/90">
+                Covering every dimension of your software development lifecycle.
+              </h2>
+              <Link
+                href="/platform"
+                className="inline-flex items-center justify-center px-6 py-3 rounded bg-black text-white dark:bg-white dark:text-black font-semibold text-sm hover:bg-black/90 dark:hover:bg-white/90 transition-colors"
+              >
+                Explore platform
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Link>
+            </div>
+
+            {/* Right Side: Grid of 12 Items (Animated) */}
+            <div className="w-full md:w-[65%] bg-zinc-100 dark:bg-[#0a0a0a]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={coveragePage}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.3 }}
+                  className="grid grid-cols-2 sm:grid-cols-4 w-full"
+                >
+                  {coverageItems
+                    .slice(coveragePage * 12, coveragePage * 12 + 12)
+                    .map((item, idx) => {
+                      const textColors = [
+                        "text-[#0079c1]",
+                        "text-[#00e396]",
+                        "text-black dark:text-white",
+                        "text-[#8e44ad]",
+                        "text-[#ff9800]",
+                        "text-[#e74c3c]",
+                        "text-[#3498db]",
+                        "text-[#f1c40f]",
+                      ];
+                      // Offset the colors based on the page index to avoid duplicates
+                      // in the 12-item grid, while making it appear random between pages.
+                      const colorClass =
+                        textColors[
+                          (idx + coveragePage * 5) % textColors.length
+                        ];
+                      return (
+                        <div
+                          key={idx}
+                          className="aspect-[4/3] sm:aspect-video flex items-center justify-center p-4 border-b border-r border-border/10 bg-white dark:bg-[#0d0d0d] hover:bg-zinc-100 dark:hover:bg-[#1a1a1a] transition-colors group cursor-pointer"
+                        >
+                          <span
+                            className={`font-bold text-sm sm:text-base transition-all group-hover:scale-110 ${colorClass}`}
+                          >
+                            {item}
+                          </span>
+                        </div>
+                      );
+                    })}
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+        </section>
+
         {/* --- Missing in 5 Minutes Section --- */}
         <section className="py-20 sm:py-32 px-4 border-t border-border/40">
           <div className="container w-full max-w-7xl mx-auto px-4 sm:px-8 flex flex-col items-center">
@@ -265,42 +424,59 @@ export default function Home() {
               <h3 className="text-xl font-bold text-foreground/80 mb-4">
                 Outcomes teams see in their first 90 days
               </h3>
-              <p className="text-foreground/60 text-lg max-w-3xl">
-                From faster sprints to fewer production defects - here's what
-                changes when requirements, code, and testing run in one
-                connected AI loop.
-              </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              <div className="flex flex-col gap-6">
-                <div className="text-orange-500 font-extrabold text-2xl uppercase tracking-tight">
-                  Minutes, not days
-                </div>
-                <h3 className="text-3xl font-bold">
-                  From Meeting Notes to Working Software
-                </h3>
-                <p className="text-foreground/70 text-lg leading-relaxed">
-                  Teams that used to spend 3–4 days turning a product brief into
-                  development-ready stories now do it before the meeting ends.
-                  Drop a transcript, doc, or brief in - walk out with structured
-                  requirements, assigned stories, and code already in progress.
-                </p>
-
-                {/* Dots indicator for slider simulation */}
-                <div className="flex gap-2 mt-4">
-                  <div className="h-2 w-8 bg-orange-500 rounded-full"></div>
-                  <div className="h-2 w-2 bg-border rounded-full"></div>
-                  <div className="h-2 w-2 bg-border rounded-full"></div>
-                  <div className="h-2 w-2 bg-border rounded-full"></div>
-                </div>
+            <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start min-h-[600px]">
+              {/* Left Side: Interactive Tab List */}
+              <div className="w-full lg:w-[35%] flex flex-col gap-3">
+                {achieveItems.map((item, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => setActiveAchieveTab(idx)}
+                    className={`text-left p-3 sm:p-4 rounded-2xl transition-all duration-300 border-2 ${
+                      activeAchieveTab === idx
+                        ? "bg-background border-orange-500 shadow-lg shadow-orange-500/10 scale-[1.02] z-10"
+                        : "bg-transparent border-transparent hover:bg-background/50 hover:border-border/50 opacity-60 hover:opacity-100"
+                    }`}
+                  >
+                    <div className="text-orange-500 font-extrabold text-[9px] sm:text-[10px] uppercase tracking-tight mb-1">
+                      {item.kicker}
+                    </div>
+                    <h4 className="font-bold text-xs sm:text-sm text-foreground transition-colors">
+                      {item.title}
+                    </h4>
+                  </button>
+                ))}
               </div>
-              <div className="bg-background border border-border rounded-2xl overflow-hidden shadow-2xl">
-                <img
-                  src="https://www.walnutai.ai/_next/image?url=%2Fassets%2Fachieve1.png&w=1200&q=75"
-                  alt="From Meeting Notes to Working Software"
-                  className="w-full h-auto object-cover"
-                />
+
+              {/* Right Side: Active Content Display */}
+              <div className="w-full lg:w-[65%] bg-background border border-border/50 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden h-full flex flex-col justify-center">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeAchieveTab}
+                    initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -20, scale: 0.98 }}
+                    transition={{ duration: 0.4, ease: "easeOut" }}
+                    className="flex flex-col h-full"
+                  >
+                    <h3 className="text-xl sm:text-3xl font-bold mb-4 text-foreground leading-tight">
+                      {achieveItems[activeAchieveTab].title}
+                    </h3>
+                    <p className="text-foreground/70 text-base sm:text-lg leading-relaxed mb-6 max-w-2xl">
+                      {achieveItems[activeAchieveTab].description}
+                    </p>
+
+                    <div className="rounded-2xl overflow-hidden border border-border/30 shadow-inner bg-muted/20 relative mt-auto group">
+                      <img
+                        src={achieveItems[activeAchieveTab].image}
+                        alt={achieveItems[activeAchieveTab].title}
+                        className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 ring-1 ring-inset ring-black/10 dark:ring-white/10 rounded-2xl pointer-events-none" />
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
               </div>
             </div>
           </div>
@@ -349,104 +525,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* --- Features Section --- */}
-        <section
-          id="features"
-          className="py-20 sm:py-32 px-4 bg-muted/30 border-t border-border/40"
-        >
-          <div className="container w-full max-w-7xl mx-auto px-4 sm:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-                WalnutAI <span className="text-orange-500">Features</span>
-              </h2>
-              <p className="text-foreground/60 text-lg max-w-2xl mx-auto">
-                AI-powered requirements, code generation, and automated test
-                case generation across your software delivery lifecycle.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-[300px_1fr] border border-border/60 rounded-2xl overflow-hidden min-h-[400px] bg-background">
-              {/* Feature List (Sidebar) */}
-              <div className="flex flex-col border-r border-border/60 overflow-y-auto bg-muted/20">
-                <button className="w-full px-6 py-4 text-left border-b border-border/60 border-l-4 border-l-orange-500 bg-muted/50 flex items-center gap-3">
-                  <span className="text-xs font-bold text-orange-500 font-mono">
-                    01
-                  </span>
-                  <span className="text-sm font-bold text-foreground">
-                    AI-Orchestrated SDLC
-                  </span>
-                </button>
-                {[
-                  "Autonomous Code Generation",
-                  "Continuous Gap Analysis",
-                  "Requirements Engineering",
-                  "AI Test Case Generation",
-                  "Full Requirements Traceability",
-                  "Auto-Fix Defects",
-                ].map((feat, idx) => (
-                  <button
-                    key={idx}
-                    className="w-full px-6 py-4 text-left border-b border-border/60 border-l-4 border-l-transparent hover:bg-muted/30 flex items-center gap-3 transition-colors"
-                  >
-                    <span className="text-xs font-bold text-foreground/40 font-mono">
-                      0{idx + 2}
-                    </span>
-                    <span className="text-sm font-medium text-foreground/70">
-                      {feat}
-                    </span>
-                  </button>
-                ))}
-              </div>
-
-              {/* Feature Detail */}
-              <div className="flex flex-col justify-center px-8 py-12 md:px-12 bg-background">
-                <div className="flex items-baseline gap-3 mb-6">
-                  <span className="text-5xl font-black text-orange-500 leading-none">
-                    80%
-                  </span>
-                  <span className="text-sm font-medium text-foreground/60">
-                    faster delivery
-                  </span>
-                </div>
-                <h3 className="text-2xl font-bold text-foreground mb-4">
-                  AI-Orchestrated SDLC
-                </h3>
-                <p className="text-foreground/70 text-base leading-relaxed mb-8 max-w-2xl">
-                  From a single prompt to a fully built, tested application. AI
-                  agents handle requirements, code, and testing - autonomously.
-                </p>
-                <Link
-                  href="/features/ai-sdlc-automation"
-                  className="inline-flex items-center gap-2 text-orange-500 font-semibold hover:text-orange-600 transition-colors"
-                >
-                  Explore feature
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M5 12h14"></path>
-                    <path d="M12 5l7 7-7 7"></path>
-                  </svg>
-                </Link>
-              </div>
-            </div>
-
-            <div className="mt-12 text-center">
-              <Link
-                href="/features"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-orange-500/30 text-orange-500 font-semibold hover:bg-orange-500/5 transition-colors"
-              >
-                Explore all features →
-              </Link>
-            </div>
-          </div>
-        </section>
+        <FeaturesSection />
       </main>
     </div>
   );
