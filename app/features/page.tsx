@@ -229,7 +229,7 @@ function PipelineDiagram() {
   );
 }
 
-const GROUPS = {
+export const GROUPS = {
   requirements: {
     name: "Requirements Intelligence",
     ink: GRAPHITE,
@@ -310,7 +310,7 @@ const GROUPS = {
   },
 };
 
-const SOLO = [
+export const SOLO = [
   {
     icon: Search,
     title: "Gap Analysis",
