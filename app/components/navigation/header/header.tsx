@@ -28,6 +28,25 @@ import {
 } from "@/components/ui/navigation-menu";
 import { GROUPS } from "@/app/features/page";
 
+const FEATURE_HREFS: Record<string, string> = {
+  "Intelligence Hub": "/features/intelligence-hub",
+  "Code-to-Story": "/features/code-to-story",
+  "Jira & Azure import": "/features/jira-azure-import",
+  "Figma import": "/features/figma-import",
+  "Cloud Agent": "/features/cloud-agent",
+  "Auto-fix from Workboard": "/features/auto-fix-defects",
+  "VS Code AI extension": "/features/vscode-extension",
+  "External MCP integration": "/features/mcp-integration",
+  "AI test case generation": "/features/ai-test-case-generation",
+  "Smart test recording": "/features/smart-test-recording",
+  "Traceability matrix": "/features/requirement-traceability-matrix",
+  "Execution & reporting": "/features/test-execution-reporting",
+  "Gap Analysis": "/features/ai-gap-analysis",
+  "Analytics & LLM Insights": "/features/analytics-llm-insights",
+  "Multi-Model Config": "/features/multi-model-ai",
+  "Access & Audit Logs": "/features/rbac-audit-logs",
+};
+
 export function Header() {
   const [isOpen, setIsOpen] = React.useState(false);
 
@@ -262,7 +281,10 @@ export function Header() {
                                   className="group flex items-start gap-3 rounded-md p-2 hover:bg-muted transition-colors"
                                   render={
                                     <Link
-                                      href={`/features#${item.title.toLowerCase().replace(/\s+/g, "-").replace(/&/g, "and")}`}
+                                      href={
+                                        FEATURE_HREFS[item.title] ||
+                                        `/features#${item.title.toLowerCase().replace(/\s+/g, "-").replace(/&/g, "and")}`
+                                      }
                                     />
                                   }
                                 >
@@ -569,7 +591,10 @@ export function Header() {
                   {group.items.map((item) => (
                     <Link
                       key={item.title}
-                      href={`/features#${item.title.toLowerCase().replace(/\s+/g, "-").replace(/&/g, "and")}`}
+                      href={
+                        FEATURE_HREFS[item.title] ||
+                        `/features#${item.title.toLowerCase().replace(/\s+/g, "-").replace(/&/g, "and")}`
+                      }
                       onClick={() => setIsOpen(false)}
                       className="pl-4 text-muted-foreground hover:text-foreground transition-colors"
                     >
