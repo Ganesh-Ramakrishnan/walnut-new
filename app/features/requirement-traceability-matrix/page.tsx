@@ -16,14 +16,14 @@ const achieveItems = [
     kicker: "01",
     title: "See the full traceability chain in one interactive view",
     description:
-      "An interactive D3.js graph maps every Epic → Feature → User Story → Test Case → Defect relationship in your project. Color-coded nodes, drag-and-zoom navigation, and click-to-detail panels give you the full picture — and the ability to drill into any part of it — without switching tools.",
+      "An interactive D3.js graph maps every Epic → Feature → User Story → Test Case → Defect relationship in your project. Color-coded nodes, drag-and-zoom navigation, and click-to-detail panels give you the full picture - and the ability to drill into any part of it - without switching tools.",
     icon: Network,
   },
   {
     kicker: "02",
     title: "Always current, maintained automatically",
     description:
-      "Stories imported from Jira or Azure DevOps, test cases generated or created manually, and defects logged against test runs are all linked automatically as your project evolves. There’s no matrix to maintain, no spreadsheet to update — the RTM reflects the truth of your project at all times.",
+      "Stories imported from Jira or Azure DevOps, test cases generated or created manually, and defects logged against test runs are all linked automatically as your project evolves. There’s no matrix to maintain, no spreadsheet to update - the RTM reflects the truth of your project at all times.",
     icon: RefreshCw,
   },
   {
@@ -39,7 +39,7 @@ const faqs = [
   {
     question: "What is a requirement traceability matrix?",
     answer:
-      "A requirement traceability matrix (RTM) is a document or tool that maps every requirement to its corresponding test cases, code implementations, and defects — ensuring nothing falls through the cracks. WalnutAI automates this with an interactive D3 graph that stays current automatically.",
+      "A requirement traceability matrix (RTM) is a document or tool that maps every requirement to its corresponding test cases, code implementations, and defects - ensuring nothing falls through the cracks. WalnutAI automates this with an interactive D3 graph that stays current automatically.",
   },
   {
     question: "How is WalnutAI’s RTM different from a spreadsheet?",
@@ -84,7 +84,10 @@ export default function RTMPage() {
               </h1>
 
               <p className="text-lg text-foreground/60 max-w-2xl mb-8 leading-relaxed">
-                WalnutAI's RTM maps every Epic → Feature → Story → Test Case → Defect in an interactive D3 graph. Auto-maintained, filterable, and exportable to Excel for compliance. The automated RTM tool that eliminates manual traceability.
+                WalnutAI's RTM maps every Epic → Feature → Story → Test Case →
+                Defect in an interactive D3 graph. Auto-maintained, filterable,
+                and exportable to Excel for compliance. The automated RTM tool
+                that eliminates manual traceability.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 mb-8 w-full sm:w-auto">
@@ -150,18 +153,16 @@ export default function RTMPage() {
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
                 The RTM that used to take 8 hours a sprint{" "}
-                <span className="text-orange-500">
-                  now takes zero.
-                </span>
+                <span className="text-orange-500">now takes zero.</span>
               </h2>
               <p className="text-foreground/60 text-lg max-w-3xl mx-auto">
                 Research from the International Software Testing Qualifications
                 Board found that teams maintaining manual traceability matrices
                 spend an average of 6–10 hours per sprint keeping them up to
-                date. WalnutAI eliminates this entirely — every story linked,
+                date. WalnutAI eliminates this entirely - every story linked,
                 every test case connected, every defect traced, updated
-                automatically as the project evolves. Compliance audits that once
-                required days of preparation now take one click.
+                automatically as the project evolves. Compliance audits that
+                once required days of preparation now take one click.
               </p>
             </div>
           </div>
@@ -244,22 +245,19 @@ export default function RTMPage() {
                 <span className="text-orange-500">Questions</span>
               </h2>
             </div>
-            <div className="space-y-4">
+            <div className="flex flex-col gap-6">
               {faqs.map((faq, idx) => (
-                <details
+                <div
                   key={idx}
-                  className="group bg-muted/30 border border-border/50 rounded-2xl overflow-hidden open:bg-muted/50 transition-colors"
+                  className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300"
                 >
-                  <summary className="flex cursor-pointer items-center justify-between font-bold text-lg p-6 list-none hover:text-orange-500 transition-colors">
+                  <h3 className="font-bold text-xl mb-4 text-foreground">
                     {faq.question}
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-background group-hover:bg-orange-500/10 transition-colors shadow-sm">
-                      <ChevronDown className="h-5 w-5 transition-transform duration-300 group-open:rotate-180 text-muted-foreground group-hover:text-orange-500" />
-                    </div>
-                  </summary>
-                  <p className="text-foreground/70 text-base leading-relaxed p-6 pt-0 animate-in slide-in-from-top-2 fade-in duration-300">
+                  </h3>
+                  <p className="text-foreground/70 text-base leading-relaxed">
                     {faq.answer}
                   </p>
-                </details>
+                </div>
               ))}
             </div>
           </div>
@@ -268,4 +266,3 @@ export default function RTMPage() {
     </div>
   );
 }
-

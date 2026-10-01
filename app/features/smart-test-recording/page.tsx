@@ -2,12 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ChevronDown,
-  Wand2,
-  Smartphone,
-} from "lucide-react";
+import { ArrowRight, ChevronDown, Wand2, Smartphone } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const achieveItems = [
@@ -15,14 +10,14 @@ const achieveItems = [
     kicker: "01",
     title: "Generate End-to-End Automation Test Cases from a URL and a Prompt",
     description:
-      "Tell WalnutAI what to test, not how to test it. Drop a URL, describe your scenario, and the AI crawls your entire application — parsing screens, understanding navigation flows, and producing complete end-to-end automation test cases ready to execute.",
+      "Tell WalnutAI what to test, not how to test it. Drop a URL, describe your scenario, and the AI crawls your entire application - parsing screens, understanding navigation flows, and producing complete end-to-end automation test cases ready to execute.",
     icon: Wand2,
   },
   {
     kicker: "02",
     title: "Works on live devices with a real-time feed",
     description:
-      "Mobile recording sessions stream a live device feed directly in WalnutAI so you can see exactly what’s being captured as you interact. What you see is what gets recorded — no surprises when the test case appears.",
+      "Mobile recording sessions stream a live device feed directly in WalnutAI so you can see exactly what’s being captured as you interact. What you see is what gets recorded - no surprises when the test case appears.",
     icon: Smartphone,
   },
 ];
@@ -31,7 +26,7 @@ const faqs = [
   {
     question: "What is smart test recording?",
     answer:
-      "Smart test recording captures your interactions with a web or mobile application — clicks, inputs, navigation — and automatically converts them into structured, reusable test cases with steps and expected results. No scripting required.",
+      "Smart test recording captures your interactions with a web or mobile application - clicks, inputs, navigation - and automatically converts them into structured, reusable test cases with steps and expected results. No scripting required.",
   },
   {
     question: "What platforms does Smart Recording support?",
@@ -76,7 +71,9 @@ export default function SmartTestRecordingPage() {
               </h1>
 
               <p className="text-lg text-foreground/60 max-w-2xl mb-8 leading-relaxed">
-                Interact with your web or mobile app and WalnutAI converts every click and input into a structured test case. No scripting. Works for web, API, DB, Mainframe, Android, and iOS.
+                Interact with your web or mobile app and WalnutAI converts every
+                click and input into a structured test case. No scripting. Works
+                for web, API, DB, Mainframe, Android, and iOS.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 mb-8 w-full sm:w-auto">
@@ -141,7 +138,7 @@ export default function SmartTestRecordingPage() {
           <div className="container w-full max-w-7xl mx-auto px-4 sm:px-8 flex flex-col items-center">
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-                Every exploratory testing session was already a test case —{" "}
+                Every exploratory testing session was already a test case -{" "}
                 <span className="text-orange-500">
                   you just couldn't save it.
                 </span>
@@ -149,7 +146,7 @@ export default function SmartTestRecordingPage() {
               <p className="text-foreground/60 text-lg max-w-3xl mx-auto">
                 Exploratory testing produces the most realistic coverage of how
                 real users interact with software. But the insights from those
-                sessions have always been lost — there was no practical way to
+                sessions have always been lost - there was no practical way to
                 convert them into structured, repeatable test cases without
                 spending 20–30 minutes transcribing steps by hand. WalnutAI
                 Smart Recording captures every interaction automatically and
@@ -165,7 +162,8 @@ export default function SmartTestRecordingPage() {
           <div className="container w-full max-w-7xl mx-auto px-4 sm:px-8">
             <div className="mb-16">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-                How <span className="text-orange-500">Smart Recording</span> works
+                How <span className="text-orange-500">Smart Recording</span>{" "}
+                works
               </h2>
               <h3 className="text-xl font-bold text-foreground/80 mb-4">
                 Turn usage into automated test coverage instantly.
@@ -237,22 +235,19 @@ export default function SmartTestRecordingPage() {
                 <span className="text-orange-500">Questions</span>
               </h2>
             </div>
-            <div className="space-y-4">
+            <div className="flex flex-col gap-6">
               {faqs.map((faq, idx) => (
-                <details
+                <div
                   key={idx}
-                  className="group bg-muted/30 border border-border/50 rounded-2xl overflow-hidden open:bg-muted/50 transition-colors"
+                  className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300"
                 >
-                  <summary className="flex cursor-pointer items-center justify-between font-bold text-lg p-6 list-none hover:text-orange-500 transition-colors">
+                  <h3 className="font-bold text-xl mb-4 text-foreground">
                     {faq.question}
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-background group-hover:bg-orange-500/10 transition-colors shadow-sm">
-                      <ChevronDown className="h-5 w-5 transition-transform duration-300 group-open:rotate-180 text-muted-foreground group-hover:text-orange-500" />
-                    </div>
-                  </summary>
-                  <p className="text-foreground/70 text-base leading-relaxed p-6 pt-0 animate-in slide-in-from-top-2 fade-in duration-300">
+                  </h3>
+                  <p className="text-foreground/70 text-base leading-relaxed">
                     {faq.answer}
                   </p>
-                </details>
+                </div>
               ))}
             </div>
           </div>
@@ -261,4 +256,3 @@ export default function SmartTestRecordingPage() {
     </div>
   );
 }
-

@@ -24,14 +24,14 @@ const achieveItems = [
     kicker: "02",
     title: "Every action permanently recorded with full context",
     description:
-      "Every create, edit, delete, import, export, execution, and AI generation operation is written to an immutable audit log with the acting user’s identity, timestamp, IP address, and the before/after state of the changed item. Logs cannot be edited or deleted — not even by administrators.",
+      "Every create, edit, delete, import, export, execution, and AI generation operation is written to an immutable audit log with the acting user’s identity, timestamp, IP address, and the before/after state of the changed item. Logs cannot be edited or deleted - not even by administrators.",
     icon: FileDigit,
   },
   {
     kicker: "03",
     title: "Compliance documentation generated on demand",
     description:
-      "Audit reports for specific time periods, projects, users, or action types can be exported on demand — formatted for submission to compliance reviews, security audits, and internal governance processes. No manual log parsing, no hunting across systems for the history of a specific story or test case.",
+      "Audit reports for specific time periods, projects, users, or action types can be exported on demand - formatted for submission to compliance reviews, security audits, and internal governance processes. No manual log parsing, no hunting across systems for the history of a specific story or test case.",
     icon: ClipboardList,
   },
   {
@@ -91,11 +91,15 @@ export default function RBACAuditLogsPage() {
 
               <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-foreground leading-[1.1]">
                 Enterprise-Grade Access Control{" "}
-                <span className="text-orange-500">and an Audit Trail That Never Lies.</span>
+                <span className="text-orange-500">
+                  and an Audit Trail That Never Lies.
+                </span>
               </h1>
 
               <p className="text-lg text-foreground/60 max-w-2xl mb-8 leading-relaxed">
-                Granular role-based access control across organizations, projects, and roles. Immutable audit logs with retention — every action on every story and test permanently recorded.
+                Granular role-based access control across organizations,
+                projects, and roles. Immutable audit logs with retention - every
+                action on every story and test permanently recorded.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 mb-8 w-full sm:w-auto">
@@ -166,12 +170,12 @@ export default function RBACAuditLogsPage() {
                 </span>
               </h2>
               <p className="text-foreground/60 text-lg max-w-3xl mx-auto">
-                In regulated industries — healthcare, finance, government — the
+                In regulated industries - healthcare, finance, government - the
                 question "who changed this requirement and when?" is not
                 optional. It's an audit requirement. WalnutAI's immutable audit
                 logs record every action across every story, test case,
-                execution, and defect — with user identity, timestamp, and the
-                exact change made — and retain them. When the auditor asks, the
+                execution, and defect - with user identity, timestamp, and the
+                exact change made - and retain them. When the auditor asks, the
                 answer is ready instantly.
               </p>
             </div>
@@ -183,7 +187,8 @@ export default function RBACAuditLogsPage() {
           <div className="container w-full max-w-7xl mx-auto px-4 sm:px-8">
             <div className="mb-16">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-                How <span className="text-orange-500">Security & RBAC</span> works
+                How <span className="text-orange-500">Security & RBAC</span>{" "}
+                works
               </h2>
               <h3 className="text-xl font-bold text-foreground/80 mb-4">
                 Full accountability. Zero unauthorized actions.
@@ -255,22 +260,19 @@ export default function RBACAuditLogsPage() {
                 <span className="text-orange-500">Questions</span>
               </h2>
             </div>
-            <div className="space-y-4">
+            <div className="flex flex-col gap-6">
               {faqs.map((faq, idx) => (
-                <details
+                <div
                   key={idx}
-                  className="group bg-muted/30 border border-border/50 rounded-2xl overflow-hidden open:bg-muted/50 transition-colors"
+                  className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300"
                 >
-                  <summary className="flex cursor-pointer items-center justify-between font-bold text-lg p-6 list-none hover:text-orange-500 transition-colors">
+                  <h3 className="font-bold text-xl mb-4 text-foreground">
                     {faq.question}
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-background group-hover:bg-orange-500/10 transition-colors shadow-sm">
-                      <ChevronDown className="h-5 w-5 transition-transform duration-300 group-open:rotate-180 text-muted-foreground group-hover:text-orange-500" />
-                    </div>
-                  </summary>
-                  <p className="text-foreground/70 text-base leading-relaxed p-6 pt-0 animate-in slide-in-from-top-2 fade-in duration-300">
+                  </h3>
+                  <p className="text-foreground/70 text-base leading-relaxed">
                     {faq.answer}
                   </p>
-                </details>
+                </div>
               ))}
             </div>
           </div>
@@ -279,4 +281,3 @@ export default function RBACAuditLogsPage() {
     </div>
   );
 }
-

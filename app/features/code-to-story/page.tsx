@@ -18,28 +18,28 @@ const achieveItems = [
     title:
       "The hierarchy comes from your folder structure, not the AI’s imagination",
     description:
-      "Epic and Feature names are derived directly from your repository’s actual directory structure — auth/ becomes “Authentication”, payments/checkout/ becomes “Checkout”. The AI generates story titles and descriptions, but the structure is always grounded in reality.",
+      "Epic and Feature names are derived directly from your repository’s actual directory structure - auth/ becomes “Authentication”, payments/checkout/ becomes “Checkout”. The AI generates story titles and descriptions, but the structure is always grounded in reality.",
     icon: FolderTree,
   },
   {
     kicker: "Code-Driven",
     title: "Stories are grounded strictly in what the code implements",
     description:
-      "WalnutAI queries the most relevant code snippets for each story and generates descriptions and acceptance criteria based on what the code actually does — not what someone thinks it should do, not gaps, not wishes. If the code doesn’t do it, the story won’t claim it does.",
+      "WalnutAI queries the most relevant code snippets for each story and generates descriptions and acceptance criteria based on what the code actually does - not what someone thinks it should do, not gaps, not wishes. If the code doesn’t do it, the story won’t claim it does.",
     icon: Code2,
   },
   {
     kicker: "Legacy Support",
     title: "Solves the cold-start problem for legacy systems",
     description:
-      "Every codebase that predates modern requirements practices — years of features with no tickets, no documentation — can now get a complete requirements baseline in hours. Once Code-to-Story runs, gap analysis and test generation have the stories they need to operate.",
+      "Every codebase that predates modern requirements practices - years of features with no tickets, no documentation - can now get a complete requirements baseline in hours. Once Code-to-Story runs, gap analysis and test generation have the stories they need to operate.",
     icon: Timer,
   },
   {
     kicker: "Incremental",
     title: "Re-indexes efficiently as your codebase evolves",
     description:
-      "Merkle tree change detection means subsequent runs only re-index files that have actually changed. For large repositories already indexed, incremental updates are fast — keeping your requirements baseline current without full re-processing every time.",
+      "Merkle tree change detection means subsequent runs only re-index files that have actually changed. For large repositories already indexed, incremental updates are fast - keeping your requirements baseline current without full re-processing every time.",
     icon: RefreshCcw,
   },
 ];
@@ -168,7 +168,7 @@ export default function CodeToStoryPage() {
               </h2>
               <p className="text-foreground/60 text-lg max-w-3xl mx-auto">
                 Gartner research estimates that over 70% of enterprise software
-                systems lack adequate requirements documentation — not because
+                systems lack adequate requirements documentation - not because
                 teams were careless, but because requirements and code drift
                 apart the moment a sprint closes. Code-to-Story reverses the
                 problem: instead of writing requirements and hoping code follows
@@ -265,22 +265,19 @@ export default function CodeToStoryPage() {
                 <span className="text-orange-500">Questions</span>
               </h2>
             </div>
-            <div className="space-y-4">
+            <div className="flex flex-col gap-6">
               {faqs.map((faq, idx) => (
-                <details
+                <div
                   key={idx}
-                  className="group bg-muted/30 border border-border/50 rounded-2xl overflow-hidden open:bg-muted/50 transition-colors"
+                  className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300"
                 >
-                  <summary className="flex cursor-pointer items-center justify-between font-bold text-lg p-6 list-none hover:text-orange-500 transition-colors">
+                  <h3 className="font-bold text-xl mb-4 text-foreground">
                     {faq.question}
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-background group-hover:bg-orange-500/10 transition-colors shadow-sm">
-                      <ChevronDown className="h-5 w-5 transition-transform duration-300 group-open:rotate-180 text-muted-foreground group-hover:text-orange-500" />
-                    </div>
-                  </summary>
-                  <p className="text-foreground/70 text-base leading-relaxed p-6 pt-0 animate-in slide-in-from-top-2 fade-in duration-300">
+                  </h3>
+                  <p className="text-foreground/70 text-base leading-relaxed">
                     {faq.answer}
                   </p>
-                </details>
+                </div>
               ))}
             </div>
           </div>
@@ -289,4 +286,3 @@ export default function CodeToStoryPage() {
     </div>
   );
 }
-

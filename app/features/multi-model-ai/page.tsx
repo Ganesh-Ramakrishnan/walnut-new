@@ -15,30 +15,31 @@ import { motion, AnimatePresence } from "framer-motion";
 const achieveItems = [
   {
     kicker: "01",
-    title: "Choose any model per project — not one model for everything",
+    title: "Choose any model per project - not one model for everything",
     description:
       "Different projects have different needs. A cost-sensitive internal tooling project might run on a fast, efficient model. A high-stakes customer-facing feature might warrant the most capable available. WalnutAI’s per-project model configuration lets each team optimize independently without affecting others.",
     icon: Sliders,
   },
   {
     kicker: "02",
-    title: "Bring your own keys — WalnutAI never holds your API credentials insecurely",
+    title:
+      "Bring your own keys - WalnutAI never holds your API credentials insecurely",
     description:
-      "API keys for every configured model are encrypted with AES-256 at rest. WalnutAI calls the model on your behalf using your credentials — the model provider sees your account, your usage, and your billing. No intermediary markup, no shared model pool that leaks usage across customers.",
+      "API keys for every configured model are encrypted with AES-256 at rest. WalnutAI calls the model on your behalf using your credentials - the model provider sees your account, your usage, and your billing. No intermediary markup, no shared model pool that leaks usage across customers.",
     icon: Shield,
   },
   {
     kicker: "03",
     title: "Run fully on-premise with Ollama for complete data sovereignty",
     description:
-      "For air-gapped environments, regulated industries, or organizations with strict data sovereignty requirements, WalnutAI’s Ollama integration enables fully local AI inference. Every story generation, gap analysis, and test generation call stays within your infrastructure — nothing reaches an external API.",
+      "For air-gapped environments, regulated industries, or organizations with strict data sovereignty requirements, WalnutAI’s Ollama integration enables fully local AI inference. Every story generation, gap analysis, and test generation call stays within your infrastructure - nothing reaches an external API.",
     icon: Server,
   },
   {
     kicker: "04",
     title: "Set spending limits per project before costs surprise you",
     description:
-      "Each project can be configured with a spending cap on AI model usage. When usage approaches the limit, WalnutAI alerts the project owner — no runaway token costs from a batch job that processed more than expected.",
+      "Each project can be configured with a spending cap on AI model usage. When usage approaches the limit, WalnutAI alerts the project owner - no runaway token costs from a batch job that processed more than expected.",
     icon: Coins,
   },
 ];
@@ -95,7 +96,9 @@ export default function MultiModelAIPage() {
               </h1>
 
               <p className="text-lg text-foreground/60 max-w-2xl mb-8 leading-relaxed">
-                Run WalnutAI on OpenAI, Azure OpenAI, AWS Bedrock, Google Gemini, Anthropic Claude, or local Ollama. Per-project model configuration with spending limits and AES-256 key encryption.
+                Run WalnutAI on OpenAI, Azure OpenAI, AWS Bedrock, Google
+                Gemini, Anthropic Claude, or local Ollama. Per-project model
+                configuration with spending limits and AES-256 key encryption.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 mb-8 w-full sm:w-auto">
@@ -169,10 +172,10 @@ export default function MultiModelAIPage() {
                 The AI model landscape changes faster than any enterprise can
                 standardize on. A model that leads on code generation today may
                 be surpassed next quarter. Organizations with strict data
-                residency requirements need local inference options that cloud-only
-                platforms can't offer. WalnutAI is model-agnostic by design —
-                configure any supported model per project, switch without
-                rebuilding workflows, and retain full control over cost,
+                residency requirements need local inference options that
+                cloud-only platforms can't offer. WalnutAI is model-agnostic by
+                design - configure any supported model per project, switch
+                without rebuilding workflows, and retain full control over cost,
                 compliance, and performance.
               </p>
             </div>
@@ -184,7 +187,8 @@ export default function MultiModelAIPage() {
           <div className="container w-full max-w-7xl mx-auto px-4 sm:px-8">
             <div className="mb-16">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-                How <span className="text-orange-500">Multi-Model AI</span> works
+                How <span className="text-orange-500">Multi-Model AI</span>{" "}
+                works
               </h2>
               <h3 className="text-xl font-bold text-foreground/80 mb-4">
                 Total control over AI cost, compliance, and performance.
@@ -256,22 +260,19 @@ export default function MultiModelAIPage() {
                 <span className="text-orange-500">Questions</span>
               </h2>
             </div>
-            <div className="space-y-4">
+            <div className="flex flex-col gap-6">
               {faqs.map((faq, idx) => (
-                <details
+                <div
                   key={idx}
-                  className="group bg-muted/30 border border-border/50 rounded-2xl overflow-hidden open:bg-muted/50 transition-colors"
+                  className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300"
                 >
-                  <summary className="flex cursor-pointer items-center justify-between font-bold text-lg p-6 list-none hover:text-orange-500 transition-colors">
+                  <h3 className="font-bold text-xl mb-4 text-foreground">
                     {faq.question}
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-background group-hover:bg-orange-500/10 transition-colors shadow-sm">
-                      <ChevronDown className="h-5 w-5 transition-transform duration-300 group-open:rotate-180 text-muted-foreground group-hover:text-orange-500" />
-                    </div>
-                  </summary>
-                  <p className="text-foreground/70 text-base leading-relaxed p-6 pt-0 animate-in slide-in-from-top-2 fade-in duration-300">
+                  </h3>
+                  <p className="text-foreground/70 text-base leading-relaxed">
                     {faq.answer}
                   </p>
-                </details>
+                </div>
               ))}
             </div>
           </div>
@@ -280,4 +281,3 @@ export default function MultiModelAIPage() {
     </div>
   );
 }
-

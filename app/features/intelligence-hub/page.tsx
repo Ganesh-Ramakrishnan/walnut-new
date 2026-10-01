@@ -17,7 +17,7 @@ const achieveItems = [
     kicker: "Any Input",
     title: "Processes any format your team already works in",
     description:
-      "Word documents, PDFs (scanned or digital), Excel sheets, CSVs, PowerPoint decks, Figma designs, Jira exports, Azure DevOps exports, Playwright scripts, and Git repositories — WalnutAI reads them all and outputs the same structured result regardless of what format requirements arrived in.",
+      "Word documents, PDFs (scanned or digital), Excel sheets, CSVs, PowerPoint decks, Figma designs, Jira exports, Azure DevOps exports, Playwright scripts, and Git repositories - WalnutAI reads them all and outputs the same structured result regardless of what format requirements arrived in.",
     icon: Files,
   },
   {
@@ -38,7 +38,7 @@ const achieveItems = [
     kicker: "Human in the loop",
     title: "You stay in control before anything is saved",
     description:
-      "Every extracted story goes through a human review gate. Accept, edit, or reject stories individually or in bulk — and use the built-in chat panel to query the extracted content, groom the stories and refine the output and verify accuracy before committing anything to your project.",
+      "Every extracted story goes through a human review gate. Accept, edit, or reject stories individually or in bulk - and use the built-in chat panel to query the extracted content, groom the stories and refine the output and verify accuracy before committing anything to your project.",
     icon: ShieldCheck,
   },
 ];
@@ -47,7 +47,7 @@ const faqs = [
   {
     question: "What is AI requirement extraction?",
     answer:
-      "AI requirement extraction automatically reads a document — specification, design, or spreadsheet — and generates structured software requirements including user stories and acceptance criteria using large language models. WalnutAI does this through a 9-phase RAG pipeline that preserves document context and hierarchy.",
+      "AI requirement extraction automatically reads a document - specification, design, or spreadsheet - and generates structured software requirements including user stories and acceptance criteria using large language models. WalnutAI does this through a 9-phase RAG pipeline that preserves document context and hierarchy.",
   },
   {
     question: "How does WalnutAI handle large documents?",
@@ -161,7 +161,7 @@ export default function IntelligenceHubPage() {
                 requirements from a 100-page BRD typically spends two to three
                 full days reading, interpreting, and writing stories. WalnutAI's
                 Intelligence Hub processes the same document in under five
-                minutes — with human review of every extracted story before
+                minutes - with human review of every extracted story before
                 anything is saved.
               </p>
             </div>
@@ -256,22 +256,19 @@ export default function IntelligenceHubPage() {
                 <span className="text-orange-500">Questions</span>
               </h2>
             </div>
-            <div className="space-y-4">
+            <div className="flex flex-col gap-6">
               {faqs.map((faq, idx) => (
-                <details
+                <div
                   key={idx}
-                  className="group bg-muted/30 border border-border/50 rounded-2xl overflow-hidden open:bg-muted/50 transition-colors"
+                  className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300"
                 >
-                  <summary className="flex cursor-pointer items-center justify-between font-bold text-lg p-6 list-none hover:text-orange-500 transition-colors">
+                  <h3 className="font-bold text-xl mb-4 text-foreground">
                     {faq.question}
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-background group-hover:bg-orange-500/10 transition-colors shadow-sm">
-                      <ChevronDown className="h-5 w-5 transition-transform duration-300 group-open:rotate-180 text-muted-foreground group-hover:text-orange-500" />
-                    </div>
-                  </summary>
-                  <p className="text-foreground/70 text-base leading-relaxed p-6 pt-0 animate-in slide-in-from-top-2 fade-in duration-300">
+                  </h3>
+                  <p className="text-foreground/70 text-base leading-relaxed">
                     {faq.answer}
                   </p>
-                </details>
+                </div>
               ))}
             </div>
           </div>
@@ -280,4 +277,3 @@ export default function IntelligenceHubPage() {
     </div>
   );
 }
-

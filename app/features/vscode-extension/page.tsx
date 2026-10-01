@@ -17,21 +17,21 @@ const achieveItems = [
     kicker: "01",
     title: "Ask anything about your codebase and get grounded answers",
     description:
-      "Ask Mode searches your actual repository to answer questions — “Where is the authentication logic?”, “How are payments processed?”, “What does this module depend on?” — with answers grounded in real code, not general AI training data.",
+      "Ask Mode searches your actual repository to answer questions - “Where is the authentication logic?”, “How are payments processed?”, “What does this module depend on?” - with answers grounded in real code, not general AI training data.",
     icon: MessageCircle,
   },
   {
     kicker: "02",
     title: "Plan complex features before any code is touched",
     description:
-      "Plan Mode generates a step-by-step technical implementation plan identifying exactly which files, modules, and changes are needed. The plan is shown for human review and approval before any agent executes it — so nothing moves until you’re confident in the approach.",
+      "Plan Mode generates a step-by-step technical implementation plan identifying exactly which files, modules, and changes are needed. The plan is shown for human review and approval before any agent executes it - so nothing moves until you’re confident in the approach.",
     icon: ListChecks,
   },
   {
     kicker: "03",
     title: "Spawn specialized sub-agents for different parts of a task",
     description:
-      "Agent Mode breaks work across specialized sub-agents: Explore maps the codebase, Plan designs the strategy, Bash handles shell operations, and General-Purpose manages research and multi-step analysis. Multiple agents run in parallel background threads — no waiting for one to finish before the next starts.",
+      "Agent Mode breaks work across specialized sub-agents: Explore maps the codebase, Plan designs the strategy, Bash handles shell operations, and General-Purpose manages research and multi-step analysis. Multiple agents run in parallel background threads - no waiting for one to finish before the next starts.",
     icon: Bot,
   },
   {
@@ -47,7 +47,7 @@ const faqs = [
   {
     question: "What is an AI coding assistant for VS Code?",
     answer:
-      "An AI coding assistant for VS Code is an extension that brings AI capabilities directly into your editor — letting you query your codebase, plan implementations, and execute code changes without switching to a browser or external tool. WalnutAI’s extension provides Ask, Plan, and Agent modes for complete coverage.",
+      "An AI coding assistant for VS Code is an extension that brings AI capabilities directly into your editor - letting you query your codebase, plan implementations, and execute code changes without switching to a browser or external tool. WalnutAI’s extension provides Ask, Plan, and Agent modes for complete coverage.",
   },
   {
     question: "How is this different from GitHub Copilot?",
@@ -97,7 +97,7 @@ export default function VSCodeExtensionPage() {
               <p className="text-lg text-foreground/60 max-w-2xl mb-8 leading-relaxed">
                 Ask, Plan, and Agent modes directly in VS Code. Query your
                 codebase, plan features with AI approval, and spawn autonomous
-                sub-agents — without leaving your IDE.
+                sub-agents - without leaving your IDE.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 mb-8 w-full sm:w-auto">
@@ -170,8 +170,8 @@ export default function VSCodeExtensionPage() {
               <p className="text-foreground/60 text-lg max-w-3xl mx-auto">
                 Research from UC Irvine found it takes an average of 23 minutes
                 to fully regain focus after an interruption. For developers,
-                every switch to a browser tab — whether to check Jira, query an
-                AI chat tool, or look up a test case — is a 23-minute tax on
+                every switch to a browser tab - whether to check Jira, query an
+                AI chat tool, or look up a test case - is a 23-minute tax on
                 deep work. WalnutAI's VS Code extension eliminates the switch
                 entirely. Everything you need is where you already are.
               </p>
@@ -256,22 +256,19 @@ export default function VSCodeExtensionPage() {
                 <span className="text-orange-500">Questions</span>
               </h2>
             </div>
-            <div className="space-y-4">
+            <div className="flex flex-col gap-6">
               {faqs.map((faq, idx) => (
-                <details
+                <div
                   key={idx}
-                  className="group bg-muted/30 border border-border/50 rounded-2xl overflow-hidden open:bg-muted/50 transition-colors"
+                  className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300"
                 >
-                  <summary className="flex cursor-pointer items-center justify-between font-bold text-lg p-6 list-none hover:text-orange-500 transition-colors">
+                  <h3 className="font-bold text-xl mb-4 text-foreground">
                     {faq.question}
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-background group-hover:bg-orange-500/10 transition-colors shadow-sm">
-                      <ChevronDown className="h-5 w-5 transition-transform duration-300 group-open:rotate-180 text-muted-foreground group-hover:text-orange-500" />
-                    </div>
-                  </summary>
-                  <p className="text-foreground/70 text-base leading-relaxed p-6 pt-0 animate-in slide-in-from-top-2 fade-in duration-300">
+                  </h3>
+                  <p className="text-foreground/70 text-base leading-relaxed">
                     {faq.answer}
                   </p>
-                </details>
+                </div>
               ))}
             </div>
           </div>
@@ -280,4 +277,3 @@ export default function VSCodeExtensionPage() {
     </div>
   );
 }
-

@@ -20,12 +20,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+
 
 const DocumentAnimation = () => {
   const [step, setStep] = useState(0);
@@ -365,41 +360,41 @@ export default function IntelligenceHubPage() {
           </div>
 
           <div className="mx-auto mt-8 w-full max-w-2xl">
-            <Accordion className="w-full">
-              <AccordionItem value="item-1">
-                <AccordionTrigger className="text-left text-lg font-medium">
+            <div className="flex flex-col gap-6">
+              <div className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300">
+                <h3 className="font-bold text-xl mb-4 text-foreground">
                   What exactly is AI requirement extraction?
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-base">
+                </h3>
+                <p className="text-foreground/70 text-base leading-relaxed">
                   AI requirement extraction turns static documents and other
                   various project sources into highly structured technical
                   requirements, actionable user stories, and clear acceptance
                   criteria—all ready for development.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-2">
-                <AccordionTrigger className="text-left text-lg font-medium">
+                </p>
+              </div>
+              <div className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300">
+                <h3 className="font-bold text-xl mb-4 text-foreground">
                   How does WalnutAI handle exceptionally large documents?
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-base">
+                </h3>
+                <p className="text-foreground/70 text-base leading-relaxed">
                   Its proprietary RAG-based (Retrieval-Augmented Generation)
                   pipeline processes documents in deep context and utilizes
                   intelligent checkpointed workflows to handle incredibly large
                   files reliably without dropping crucial information.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-3">
-                <AccordionTrigger className="text-left text-lg font-medium">
+                </p>
+              </div>
+              <div className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300">
+                <h3 className="font-bold text-xl mb-4 text-foreground">
                   Can I process multiple distinct documents at once?
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-base">
+                </h3>
+                <p className="text-foreground/70 text-base leading-relaxed">
                   Absolutely. WalnutAI supports multiple source formats
                   simultaneously and can dynamically extract requirements across
                   a multitude of disparate project materials, merging them into
                   a unified plan.
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

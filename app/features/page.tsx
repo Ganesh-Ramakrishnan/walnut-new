@@ -25,7 +25,7 @@ import {
 
 // ---------------------------------------------------------------------------
 // Same phase logic as before (Define / Build / Verify / Operate, each with
-// its own drafting-ink colour) but laid out as a bento mosaic — cell size is
+// its own drafting-ink colour) but laid out as a bento mosaic - cell size is
 // driven by how many features actually live in that group, not a uniform
 // grid, so a 4-feature group reads as a bigger sheet than a 1-feature one.
 // ---------------------------------------------------------------------------
@@ -188,7 +188,7 @@ function PipelineDiagram() {
   return (
     <div className="flex h-full flex-col justify-between">
       <p className="text-[11px] text-muted-foreground font-mono">
-        FIG. 1 — one connected loop
+        FIG. 1 - one connected loop
       </p>
       <div className="flex items-center justify-between px-2">
         {stops.map((s, i) => (
@@ -328,7 +328,7 @@ export const SOLO = [
   {
     icon: Cpu,
     title: "Multi-Model Config",
-    desc: "OpenAI, Claude, Gemini, or local — with spend controls.",
+    desc: "OpenAI, Claude, Gemini, or local - with spend controls.",
     ink: BLUEPRINT,
     label: "D.1",
   },
@@ -439,7 +439,7 @@ export default function WalnutAIBento() {
             </Cell>
           ))}
 
-          {/* Closing CTA — full width */}
+          {/* Closing CTA - full width */}
           <Cell span="col-span-12">
             <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
               <div>

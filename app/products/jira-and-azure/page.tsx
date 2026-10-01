@@ -18,12 +18,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+
 
 const SyncAnimation = () => {
   const [step, setStep] = useState(0);
@@ -374,62 +369,62 @@ export default function JiraAndAzurePage() {
           </div>
 
           <div className="mx-auto mt-8 w-full max-w-2xl">
-            <Accordion className="w-full">
-              <AccordionItem value="item-1">
-                <AccordionTrigger className="text-left text-lg font-medium">
+            <div className="flex flex-col gap-6">
+              <div className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300">
+                <h3 className="font-bold text-xl mb-4 text-foreground">
                   Does WalnutAI support both Jira and Azure DevOps?
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-base">
+                </h3>
+                <p className="text-foreground/70 text-base leading-relaxed">
                   Yes. WalnutAI imports work items from both Jira (Cloud and
                   Server) and Azure DevOps with full field mapping. Both
                   platforms support bidirectional sync so updates flow in both
                   directions.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-2">
-                <AccordionTrigger className="text-left text-lg font-medium">
+                </p>
+              </div>
+              <div className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300">
+                <h3 className="font-bold text-xl mb-4 text-foreground">
                   Will importing stories into WalnutAI affect my Jira workflow?
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-base">
+                </h3>
+                <p className="text-foreground/70 text-base leading-relaxed">
                   No, it won't disrupt your workflow at all. Your team can
                   continue using Jira exactly as they do today. WalnutAI simply
                   reads from it and syncs test results and AI-generated insights
                   back without altering your established processes.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-3">
-                <AccordionTrigger className="text-left text-lg font-medium">
+                </p>
+              </div>
+              <div className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300">
+                <h3 className="font-bold text-xl mb-4 text-foreground">
                   Can I map custom Jira fields to WalnutAI?
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-base">
+                </h3>
+                <p className="text-foreground/70 text-base leading-relaxed">
                   Absolutely. We support full custom field mapping, so your
                   specific priorities, environment tags, and custom metadata are
                   seamlessly transferred over to WalnutAI.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-4">
-                <AccordionTrigger className="text-left text-lg font-medium">
+                </p>
+              </div>
+              <div className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300">
+                <h3 className="font-bold text-xl mb-4 text-foreground">
                   How does bidirectional sync work?
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-base">
+                </h3>
+                <p className="text-foreground/70 text-base leading-relaxed">
                   We use secure webhooks and API polling to ensure real-time
                   synchronization. Changes made in Jira are immediately
                   reflected in WalnutAI, and test statuses or generated insights
                   in WalnutAI are pushed back to the corresponding Jira ticket
                   instantly.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-5">
-                <AccordionTrigger className="text-left text-lg font-medium">
+                </p>
+              </div>
+              <div className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300">
+                <h3 className="font-bold text-xl mb-4 text-foreground">
                   Do I need to re-import stories every time there’s a change?
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-base">
+                </h3>
+                <p className="text-foreground/70 text-base leading-relaxed">
                   No manual re-importing is necessary. Once you set up the
                   integration, WalnutAI's bidirectional sync runs automatically
                   in the background, keeping both platforms perfectly aligned.
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

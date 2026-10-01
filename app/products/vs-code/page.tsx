@@ -19,12 +19,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+
 
 const VSCodeAnimation = () => {
   const [step, setStep] = useState(0);
@@ -440,65 +435,65 @@ export default function VSCodeExtensionPage() {
           </div>
 
           <div className="mx-auto mt-8 w-full max-w-2xl">
-            <Accordion className="w-full">
-              <AccordionItem value="item-1">
-                <AccordionTrigger className="text-left text-lg font-medium">
+            <div className="flex flex-col gap-6">
+              <div className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300">
+                <h3 className="font-bold text-xl mb-4 text-foreground">
                   What is an AI coding assistant for VS Code?
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-base">
+                </h3>
+                <p className="text-foreground/70 text-base leading-relaxed">
                   An AI coding assistant for VS Code is an extension that brings
                   AI capabilities directly into your editor — letting you query
                   your codebase, plan implementations, and execute code changes
                   without switching to a browser or external tool. WalnutAI’s
                   extension provides Ask, Plan, and Agent modes for complete
                   coverage.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-2">
-                <AccordionTrigger className="text-left text-lg font-medium">
+                </p>
+              </div>
+              <div className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300">
+                <h3 className="font-bold text-xl mb-4 text-foreground">
                   How is this different from GitHub Copilot?
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-base">
+                </h3>
+                <p className="text-foreground/70 text-base leading-relaxed">
                   While traditional tools like Copilot focus on single-line or
                   block-level autocomplete based on immediate context, WalnutAI
                   acts as an autonomous agent. It can read Jira requirements,
                   generate a multi-file implementation plan, execute bash
                   commands, run tests, and open PRs all from within VS Code.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-3">
-                <AccordionTrigger className="text-left text-lg font-medium">
+                </p>
+              </div>
+              <div className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300">
+                <h3 className="font-bold text-xl mb-4 text-foreground">
                   Does the extension work with any programming language?
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-base">
+                </h3>
+                <p className="text-foreground/70 text-base leading-relaxed">
                   Yes, WalnutAI is language-agnostic. It can parse, understand,
                   and modify code across any modern programming language or
                   framework supported by VS Code.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-4">
-                <AccordionTrigger className="text-left text-lg font-medium">
+                </p>
+              </div>
+              <div className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300">
+                <h3 className="font-bold text-xl mb-4 text-foreground">
                   Can Agent Mode modify my code directly?
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-base">
+                </h3>
+                <p className="text-foreground/70 text-base leading-relaxed">
                   Yes. Agent mode can apply diffs, create files, and run
                   commands directly in your workspace. However, it operates
                   transparently — you can review all changes in VS Code's Source
                   Control view before committing anything.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-5">
-                <AccordionTrigger className="text-left text-lg font-medium">
+                </p>
+              </div>
+              <div className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300">
+                <h3 className="font-bold text-xl mb-4 text-foreground">
                   Does the extension require an internet connection?
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-base">
+                </h3>
+                <p className="text-foreground/70 text-base leading-relaxed">
                   Yes. WalnutAI requires an internet connection to securely
                   communicate with our cloud AI models and connect your local
                   workspace with your project management integrations like Jira
                   or Azure DevOps.
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

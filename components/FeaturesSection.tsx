@@ -27,7 +27,7 @@ const features = [
     metricLabel: "faster delivery",
     heading: "AI-Orchestrated SDLC",
     description:
-      "From a single prompt to a fully built, tested application. AI agents handle requirements, code, and testing — autonomously.",
+      "From a single prompt to a fully built, tested application. AI agents handle requirements, code, and testing - autonomously.",
     link: "/features/ai-sdlc-automation",
     icon: Brain,
     className:
@@ -50,7 +50,7 @@ const features = [
     metricLabel: "automated run",
     heading: "Know Exactly What’s Built",
     description:
-      "WalnutAI semantically compares every requirement against your actual code — telling you what's missing.",
+      "WalnutAI semantically compares every requirement against your actual code - telling you what's missing.",
     link: "/features/continuous-gap-analysis",
     icon: Radar,
     className: "col-span-1 row-span-1 bg-card",
@@ -73,7 +73,7 @@ const features = [
     metricLabel: "less creation time",
     heading: "Complete Test Suites",
     description:
-      "WalnutAI generates step-by-step test cases — positive scenarios, negative edge cases, and test data.",
+      "WalnutAI generates step-by-step test cases - positive scenarios, negative edge cases, and test data.",
     link: "/features/ai-test-case-generation",
     icon: TestTube,
     className: "col-span-1 row-span-1 bg-card",
@@ -84,7 +84,7 @@ const features = [
     metricLabel: "auto-maintained",
     heading: "Always Connected",
     description:
-      "A live traceability chain from source document to user story to test case to defect — automatically maintained.",
+      "A live traceability chain from source document to user story to test case to defect - automatically maintained.",
     link: "/features/full-requirements-traceability",
     icon: GitMerge,
     className: "col-span-1 row-span-1 bg-card",
@@ -179,7 +179,7 @@ export function FeaturesSection() {
             <span className="text-orange-500">orchestrated by AI</span>
           </h2>
           <p className="text-foreground/60 text-lg sm:text-xl max-w-2xl mx-auto">
-            From raw requirements to tested, deployed code—WalnutAI handles the
+            From raw requirements to tested, deployed code-WalnutAI handles the
             heavy lifting so your team can focus on innovation.
           </p>
         </div>

@@ -19,21 +19,21 @@ const achieveItems = [
     kicker: "01",
     title: "Run multiple agents in parallel across a sprint",
     description:
-      "Each agent has its own task queue and compute profile. Assign stories to multiple agents simultaneously and let the entire sprint’s boilerplate get implemented overnight — while your developers focus on architecture and complex logic.",
+      "Each agent has its own task queue and compute profile. Assign stories to multiple agents simultaneously and let the entire sprint’s boilerplate get implemented overnight - while your developers focus on architecture and complex logic.",
     icon: Network,
   },
   {
     kicker: "02",
     title: "Watch the agent work in real time",
     description:
-      "A live terminal streams the agent’s output via WebSocket as it runs — showing every tool call, file read, and decision in real time. Check the completion card when it’s done for a full summary of files changed, PR link, elapsed time, and token cost.",
+      "A live terminal streams the agent’s output via WebSocket as it runs - showing every tool call, file read, and decision in real time. Check the completion card when it’s done for a full summary of files changed, PR link, elapsed time, and token cost.",
     icon: Terminal,
   },
   {
     kicker: "03",
     title: "Reads your codebase before writing a single line of code",
     description:
-      "The Cloud Agent doesn’t generate code in a vacuum. It first maps your entire repository — folder structure, module boundaries, existing conventions, and framework patterns — so every implementation fits naturally into what you’ve already built.",
+      "The Cloud Agent doesn’t generate code in a vacuum. It first maps your entire repository - folder structure, module boundaries, existing conventions, and framework patterns - so every implementation fits naturally into what you’ve already built.",
     icon: Search,
   },
   {
@@ -47,14 +47,14 @@ const achieveItems = [
     kicker: "05",
     title: "Opens a draft PR on your Git platform automatically",
     description:
-      "Once implementation is done, the agent creates a feature branch (walnut-ai/[story-slug]), pushes it, and opens a draft pull request on GitHub, GitLab, Bitbucket, or Azure DevOps — with an auto-generated description covering the story, files changed, and acceptance criteria.",
+      "Once implementation is done, the agent creates a feature branch (walnut-ai/[story-slug]), pushes it, and opens a draft pull request on GitHub, GitLab, Bitbucket, or Azure DevOps - with an auto-generated description covering the story, files changed, and acceptance criteria.",
     icon: GitPullRequest,
   },
   {
     kicker: "06",
     title: "Responds to reviewer comments without developer involvement",
     description:
-      "When reviewers leave comments on an AI-generated PR, WalnutAI picks them up via webhook and re-runs the agent with the full feedback. A fix commit is pushed to the same branch automatically — no developer hand-off needed for standard review iterations.",
+      "When reviewers leave comments on an AI-generated PR, WalnutAI picks them up via webhook and re-runs the agent with the full feedback. A fix commit is pushed to the same branch automatically - no developer hand-off needed for standard review iterations.",
     icon: MessageSquare,
   },
 ];
@@ -63,7 +63,7 @@ const faqs = [
   {
     question: "What is an AI code generation agent?",
     answer:
-      "An AI code generation agent is an autonomous AI that reads a software requirement, explores a codebase, writes the implementation, and delivers it as a pull request — without human direction. WalnutAI’s Cloud Agent does this end-to-end: from story assignment through branch creation to PR delivery.",
+      "An AI code generation agent is an autonomous AI that reads a software requirement, explores a codebase, writes the implementation, and delivers it as a pull request - without human direction. WalnutAI’s Cloud Agent does this end-to-end: from story assignment through branch creation to PR delivery.",
   },
   {
     question: "Does the Cloud Agent modify production code?",
@@ -119,7 +119,7 @@ export default function CloudAgentPage() {
 
               <p className="text-lg text-foreground/60 max-w-2xl mb-8 leading-relaxed">
                 While your team sleeps, WalnutAI's Cloud Agent is clearing the
-                backlog — reading stories, understanding your codebase, writing
+                backlog - reading stories, understanding your codebase, writing
                 code, and opening pull requests autonomously. Ship faster
                 without burning out your engineers.
               </p>
@@ -193,8 +193,8 @@ export default function CloudAgentPage() {
               </h2>
               <p className="text-foreground/60 text-lg max-w-3xl mx-auto">
                 Industry research consistently shows that 80% of development
-                work in a typical sprint — CRUD operations, API endpoints, form
-                handlers, configuration updates — follows predictable patterns
+                work in a typical sprint - CRUD operations, API endpoints, form
+                handlers, configuration updates - follows predictable patterns
                 that require no architectural creativity. WalnutAI's Cloud Agent
                 takes full ownership of this layer, so your engineers spend
                 their time on the 20% that actually requires human judgment.
@@ -281,22 +281,19 @@ export default function CloudAgentPage() {
                 <span className="text-orange-500">Questions</span>
               </h2>
             </div>
-            <div className="space-y-4">
+            <div className="flex flex-col gap-6">
               {faqs.map((faq, idx) => (
-                <details
+                <div
                   key={idx}
-                  className="group bg-muted/30 border border-border/50 rounded-2xl overflow-hidden open:bg-muted/50 transition-colors"
+                  className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300"
                 >
-                  <summary className="flex cursor-pointer items-center justify-between font-bold text-lg p-6 list-none hover:text-orange-500 transition-colors">
+                  <h3 className="font-bold text-xl mb-4 text-foreground">
                     {faq.question}
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-background group-hover:bg-orange-500/10 transition-colors shadow-sm">
-                      <ChevronDown className="h-5 w-5 transition-transform duration-300 group-open:rotate-180 text-muted-foreground group-hover:text-orange-500" />
-                    </div>
-                  </summary>
-                  <p className="text-foreground/70 text-base leading-relaxed p-6 pt-0 animate-in slide-in-from-top-2 fade-in duration-300">
+                  </h3>
+                  <p className="text-foreground/70 text-base leading-relaxed">
                     {faq.answer}
                   </p>
-                </details>
+                </div>
               ))}
             </div>
           </div>
@@ -305,4 +302,3 @@ export default function CloudAgentPage() {
     </div>
   );
 }
-

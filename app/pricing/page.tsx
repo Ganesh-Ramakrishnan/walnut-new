@@ -565,8 +565,8 @@ export default function PricingPage() {
             <div className="md:w-2/3 flex flex-col gap-6">
               <p className="text-lg text-foreground font-medium">
                 AutoBot helps you go from an idea to a fully built application,
-                while keeping everything in sync — requirements, development,
-                and test cases — so nothing gets missed.
+                while keeping everything in sync - requirements, development,
+                and test cases - so nothing gets missed.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-muted-foreground">
                 <div className="flex gap-2 items-start">
@@ -640,7 +640,7 @@ export default function PricingPage() {
                         feature.free ? (
                           <Check className="mx-auto h-5 w-5 text-foreground" />
                         ) : (
-                          <span className="text-muted-foreground/30">—</span>
+                          <span className="text-muted-foreground/30">-</span>
                         )
                       ) : (
                         feature.free
@@ -653,7 +653,7 @@ export default function PricingPage() {
                         feature.explorer ? (
                           <Check className="mx-auto h-5 w-5 text-foreground" />
                         ) : (
-                          <span className="text-muted-foreground/30">—</span>
+                          <span className="text-muted-foreground/30">-</span>
                         )
                       ) : (
                         feature.explorer
@@ -666,7 +666,7 @@ export default function PricingPage() {
                         feature.team ? (
                           <Check className="mx-auto h-5 w-5 text-foreground" />
                         ) : (
-                          <span className="text-muted-foreground/30">—</span>
+                          <span className="text-muted-foreground/30">-</span>
                         )
                       ) : (
                         feature.team
@@ -679,7 +679,7 @@ export default function PricingPage() {
                         feature.enterprise ? (
                           <Check className="mx-auto h-5 w-5 text-foreground" />
                         ) : (
-                          <span className="text-muted-foreground/30">—</span>
+                          <span className="text-muted-foreground/30">-</span>
                         )
                       ) : (
                         feature.enterprise

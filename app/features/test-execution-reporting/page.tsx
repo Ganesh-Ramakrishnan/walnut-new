@@ -17,28 +17,28 @@ const achieveItems = [
     kicker: "01",
     title: "Get a quick overview with run results and execution trends",
     description:
-      "Get an instant summary of every test run — total cases executed, passed, failed, blocked, and skipped. Track execution trends and pass/fail distribution over time so quality patterns become visible before they become problems.",
+      "Get an instant summary of every test run - total cases executed, passed, failed, blocked, and skipped. Track execution trends and pass/fail distribution over time so quality patterns become visible before they become problems.",
     icon: TrendingUp,
   },
   {
     kicker: "02",
     title: "Step-by-step guided execution with evidence capture built in",
     description:
-      "Walk through each test step, mark pass, fail, blocked, or skip, and capture screenshots directly inline for any failure. Evidence is attached to the step automatically — no external screenshot tool, no copy-pasting into a separate report.",
+      "Walk through each test step, mark pass, fail, blocked, or skip, and capture screenshots directly inline for any failure. Evidence is attached to the step automatically - no external screenshot tool, no copy-pasting into a separate report.",
     icon: Camera,
   },
   {
     kicker: "03",
     title: "Run data-driven tests across entire datasets automatically",
     description:
-      "Link a test dataset to any test case and WalnutAI iterates through every row automatically — one execution run, full dataset coverage. No manual repetition, no missed data combinations.",
+      "Link a test dataset to any test case and WalnutAI iterates through every row automatically - one execution run, full dataset coverage. No manual repetition, no missed data combinations.",
     icon: Database,
   },
   {
     kicker: "04",
     title: "Generate and share comprehensive reports at every level",
     description:
-      "PDF reports are generated per test case, per suite, and per release — covering full step results, screenshots, summary statistics, and pass/fail charts. Filter by status, date range, environment, assignee, or test case before exporting so every stakeholder gets exactly the view they need.",
+      "PDF reports are generated per test case, per suite, and per release - covering full step results, screenshots, summary statistics, and pass/fail charts. Filter by status, date range, environment, assignee, or test case before exporting so every stakeholder gets exactly the view they need.",
     icon: FileDown,
   },
 ];
@@ -47,7 +47,7 @@ const faqs = [
   {
     question: "What is a test execution management tool?",
     answer:
-      "A test execution management tool guides QA engineers through test case execution step by step, captures evidence like screenshots, tracks pass/fail results, and generates reports — all in one place. WalnutAI does this with built-in data-driven testing and PDF report generation.",
+      "A test execution management tool guides QA engineers through test case execution step by step, captures evidence like screenshots, tracks pass/fail results, and generates reports - all in one place. WalnutAI does this with built-in data-driven testing and PDF report generation.",
   },
   {
     question: "Can I capture screenshots during test execution?",
@@ -57,7 +57,7 @@ const faqs = [
   {
     question: "What report formats does WalnutAI support?",
     answer:
-      "WalnutAI generates comprehensive, presentation-ready PDF reports. These reports contain summary statistics, pass/fail charts, detailed step-by-step results, and all captured screenshot evidence — perfectly formatted for stakeholders.",
+      "WalnutAI generates comprehensive, presentation-ready PDF reports. These reports contain summary statistics, pass/fail charts, detailed step-by-step results, and all captured screenshot evidence - perfectly formatted for stakeholders.",
   },
   {
     question: "Does WalnutAI support data-driven testing?",
@@ -86,13 +86,14 @@ export default function TestExecutionReportingPage() {
 
               <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-foreground leading-[1.1]">
                 Execute. Capture. Report.{" "}
-                <span className="text-orange-500">
-                  Done.
-                </span>
+                <span className="text-orange-500">Done.</span>
               </h1>
 
               <p className="text-lg text-foreground/60 max-w-2xl mb-8 leading-relaxed">
-                Step-by-step guided execution, screenshot capture for failures, data-driven iterations, and comprehensive PDF reports — complete test execution management and QA test lifecycle management in one place.
+                Step-by-step guided execution, screenshot capture for failures,
+                data-driven iterations, and comprehensive PDF reports - complete
+                test execution management and QA test lifecycle management in
+                one place.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 mb-8 w-full sm:w-auto">
@@ -157,15 +158,13 @@ export default function TestExecutionReportingPage() {
           <div className="container w-full max-w-7xl mx-auto px-4 sm:px-8 flex flex-col items-center">
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-                Release sign-off used to mean two days of report writing —{" "}
-                <span className="text-orange-500">
-                  not anymore.
-                </span>
+                Release sign-off used to mean two days of report writing -{" "}
+                <span className="text-orange-500">not anymore.</span>
               </h2>
               <p className="text-foreground/60 text-lg max-w-3xl mx-auto">
-                The final stage before a release — gathering test results,
+                The final stage before a release - gathering test results,
                 compiling execution evidence, producing stakeholder reports,
-                confirming environment coverage — routinely adds two to three
+                confirming environment coverage - routinely adds two to three
                 days to release cycles. Not because the testing isn't done, but
                 because the documentation of it takes nearly as long as the
                 testing itself. WalnutAI generates comprehensive,
@@ -253,22 +252,19 @@ export default function TestExecutionReportingPage() {
                 <span className="text-orange-500">Questions</span>
               </h2>
             </div>
-            <div className="space-y-4">
+            <div className="flex flex-col gap-6">
               {faqs.map((faq, idx) => (
-                <details
+                <div
                   key={idx}
-                  className="group bg-muted/30 border border-border/50 rounded-2xl overflow-hidden open:bg-muted/50 transition-colors"
+                  className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300"
                 >
-                  <summary className="flex cursor-pointer items-center justify-between font-bold text-lg p-6 list-none hover:text-orange-500 transition-colors">
+                  <h3 className="font-bold text-xl mb-4 text-foreground">
                     {faq.question}
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-background group-hover:bg-orange-500/10 transition-colors shadow-sm">
-                      <ChevronDown className="h-5 w-5 transition-transform duration-300 group-open:rotate-180 text-muted-foreground group-hover:text-orange-500" />
-                    </div>
-                  </summary>
-                  <p className="text-foreground/70 text-base leading-relaxed p-6 pt-0 animate-in slide-in-from-top-2 fade-in duration-300">
+                  </h3>
+                  <p className="text-foreground/70 text-base leading-relaxed">
                     {faq.answer}
                   </p>
-                </details>
+                </div>
               ))}
             </div>
           </div>
@@ -277,4 +273,3 @@ export default function TestExecutionReportingPage() {
     </div>
   );
 }
-

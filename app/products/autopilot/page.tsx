@@ -25,12 +25,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+
 
 const TerminalAnimation = () => {
   const [step, setStep] = useState(0);
@@ -418,52 +413,52 @@ export default function AutopilotPage() {
           </div>
 
           <div className="mx-auto mt-8 w-full max-w-2xl">
-            <Accordion className="w-full">
-              <AccordionItem value="item-1">
-                <AccordionTrigger className="text-left text-lg font-medium">
+            <div className="flex flex-col gap-6">
+              <div className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300">
+                <h3 className="font-bold text-xl mb-4 text-foreground">
                   What is an AI code generation agent?
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-base">
+                </h3>
+                <p className="text-foreground/70 text-base leading-relaxed">
                   An AI code generation agent autonomously turns software
                   requirements into working code. It explores the codebase,
                   implements the feature, runs tests, and delivers the changes
                   through a pull request.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-2">
-                <AccordionTrigger className="text-left text-lg font-medium">
+                </p>
+              </div>
+              <div className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300">
+                <h3 className="font-bold text-xl mb-4 text-foreground">
                   Does the agent write tests automatically?
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-base">
+                </h3>
+                <p className="text-foreground/70 text-base leading-relaxed">
                   Yes! Our agent analyzes the code it writes and automatically
                   generates the corresponding unit and integration tests to
                   ensure code quality and prevent regressions before creating
                   the pull request.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-3">
-                <AccordionTrigger className="text-left text-lg font-medium">
+                </p>
+              </div>
+              <div className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300">
+                <h3 className="font-bold text-xl mb-4 text-foreground">
                   Can it understand our custom architecture?
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-base">
+                </h3>
+                <p className="text-foreground/70 text-base leading-relaxed">
                   Absolutely. Before writing any code, the agent performs a deep
                   analysis of your repository to understand your unique design
                   patterns, directory structures, and coding conventions,
                   ensuring the generated code fits seamlessly.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-4">
-                <AccordionTrigger className="text-left text-lg font-medium">
+                </p>
+              </div>
+              <div className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300">
+                <h3 className="font-bold text-xl mb-4 text-foreground">
                   What integrations do you support?
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-base">
+                </h3>
+                <p className="text-foreground/70 text-base leading-relaxed">
                   We integrate directly with GitHub, GitLab, Bitbucket, and
                   Azure DevOps for version control. We also connect with Jira,
                   Linear, and Asana for reading user stories and updating task
                   statuses automatically.
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -252,7 +252,7 @@ const CHANGELOG_DATA: UpdateItem[] = [
             details: [
               "You can now assign manual test cases to a smart recording session for better traceability",
               "Files can be attached directly within smart recording prompts to provide additional context",
-              "Smart recording now supports all four browsers — Chrome, Firefox, Edge, and WebKit",
+              "Smart recording now supports all four browsers - Chrome, Firefox, Edge, and WebKit",
               "Existing test cases can be edited and extended with additional steps without starting a new recording session",
             ],
           },
@@ -384,7 +384,7 @@ const CHANGELOG_DATA: UpdateItem[] = [
               "A new toggle is available in the execution pop-up",
               "ON (default): Automatically detects and adapts to UI changes (e.g., moved or updated elements). Keeps tests running without interruption",
               "OFF: Tests fail immediately if elements are not found. Useful for detecting intentional UI changes",
-              "Improved error messaging when Auto-Heal is OFF. Clearly explains failures (e.g., \"Auto-Heal is OFF — couldn't find 'Username' field\")",
+              "Improved error messaging when Auto-Heal is OFF. Clearly explains failures (e.g., \"Auto-Heal is OFF - couldn't find 'Username' field\")",
             ],
           },
           {
@@ -605,7 +605,7 @@ export default function ChangelogPage() {
             Product Updates & Release Notes
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Follow along as we build the AI ecosystem for software delivery —
+            Follow along as we build the AI ecosystem for software delivery -
             new features, improvements, and platform updates, day by day.
           </p>
         </div>

@@ -2,7 +2,13 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, Database, RefreshCw, Workflow } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronDown,
+  Database,
+  RefreshCw,
+  Workflow,
+} from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const achieveItems = [
@@ -10,7 +16,7 @@ const achieveItems = [
     kicker: "Full Field Mapping",
     title: "Import stories with full field mapping, not just titles",
     description:
-      "WalnutAI maps Jira and Azure DevOps fields — epics, stories, acceptance criteria, priority, labels, assignees, and custom fields — into WalnutAI’s hierarchy. The imported stories arrive complete, not stripped down to a title and a description.",
+      "WalnutAI maps Jira and Azure DevOps fields - epics, stories, acceptance criteria, priority, labels, assignees, and custom fields - into WalnutAI’s hierarchy. The imported stories arrive complete, not stripped down to a title and a description.",
     icon: Database,
   },
   {
@@ -24,9 +30,9 @@ const achieveItems = [
     kicker: "Zero Disruption",
     title: "Fit into your existing workflow without disrupting it",
     description:
-      "Teams don’t need to change how they write stories or how they use Jira. WalnutAI imports what’s already there and adds gap analysis, test generation, and traceability on top — the existing Jira workflow stays exactly as it is.",
+      "Teams don’t need to change how they write stories or how they use Jira. WalnutAI imports what’s already there and adds gap analysis, test generation, and traceability on top - the existing Jira workflow stays exactly as it is.",
     icon: Workflow,
-  }
+  },
 ];
 
 const faqs = [
@@ -81,9 +87,9 @@ export default function JiraAzureImportPage() {
               </h1>
 
               <p className="text-lg text-foreground/60 max-w-2xl mb-8 leading-relaxed">
-                Import user stories and work items from Jira or Azure DevOps with
-                custom field mapping and bidirectional sync. No double-entry, no
-                drift between tools.
+                Import user stories and work items from Jira or Azure DevOps
+                with custom field mapping and bidirectional sync. No
+                double-entry, no drift between tools.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 mb-8 w-full sm:w-auto">
@@ -155,9 +161,9 @@ export default function JiraAzureImportPage() {
                 The average engineering team already has requirements in Jira or
                 Azure DevOps. Adding a test management or AI platform shouldn't
                 mean re-entering everything from scratch or accepting that the
-                two systems will drift apart within a week. WalnutAI imports your
-                work items with full field mapping and keeps them in sync
-                bidirectionally — so your Jira stays the source of truth while
+                two systems will drift apart within a week. WalnutAI imports
+                your work items with full field mapping and keeps them in sync
+                bidirectionally - so your Jira stays the source of truth while
                 WalnutAI adds the AI intelligence layer on top.
               </p>
             </div>
@@ -221,10 +227,13 @@ export default function JiraAzureImportPage() {
                     className="flex flex-col h-full"
                   >
                     <div className="w-16 h-16 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-6">
-                      {React.createElement(achieveItems[activeAchieveTab].icon, {
-                        className: "w-8 h-8 text-orange-500",
-                        strokeWidth: 2,
-                      })}
+                      {React.createElement(
+                        achieveItems[activeAchieveTab].icon,
+                        {
+                          className: "w-8 h-8 text-orange-500",
+                          strokeWidth: 2,
+                        },
+                      )}
                     </div>
                     <h3 className="text-2xl sm:text-3xl font-bold mb-4 text-foreground leading-tight">
                       {achieveItems[activeAchieveTab].title}
@@ -244,25 +253,23 @@ export default function JiraAzureImportPage() {
           <div className="container w-full max-w-3xl mx-auto px-4 sm:px-8">
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-                Frequently Asked <span className="text-orange-500">Questions</span>
+                Frequently Asked{" "}
+                <span className="text-orange-500">Questions</span>
               </h2>
             </div>
-            <div className="space-y-4">
+            <div className="flex flex-col gap-6">
               {faqs.map((faq, idx) => (
-                <details
+                <div
                   key={idx}
-                  className="group bg-muted/30 border border-border/50 rounded-2xl overflow-hidden open:bg-muted/50 transition-colors"
+                  className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300"
                 >
-                  <summary className="flex cursor-pointer items-center justify-between font-bold text-lg p-6 list-none hover:text-orange-500 transition-colors">
+                  <h3 className="font-bold text-xl mb-4 text-foreground">
                     {faq.question}
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-background group-hover:bg-orange-500/10 transition-colors shadow-sm">
-                      <ChevronDown className="h-5 w-5 transition-transform duration-300 group-open:rotate-180 text-muted-foreground group-hover:text-orange-500" />
-                    </div>
-                  </summary>
-                  <p className="text-foreground/70 text-base leading-relaxed p-6 pt-0 animate-in slide-in-from-top-2 fade-in duration-300">
+                  </h3>
+                  <p className="text-foreground/70 text-base leading-relaxed">
                     {faq.answer}
                   </p>
-                </details>
+                </div>
               ))}
             </div>
           </div>
@@ -271,4 +278,3 @@ export default function JiraAzureImportPage() {
     </div>
   );
 }
-

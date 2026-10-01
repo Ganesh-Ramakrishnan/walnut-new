@@ -8,32 +8,33 @@ import { motion, AnimatePresence } from "framer-motion";
 const achieveItems = [
   {
     kicker: "Direct Connection",
-    title: "Connects directly to Figma — no export, no file upload required",
+    title: "Connects directly to Figma - no export, no file upload required",
     description:
-      "Link WalnutAI to your Figma workspace and select specific screens, frames, or user flows to process. WalnutAI pulls the design data directly via the Figma API — no exporting to PDF, no uploading screenshots, no intermediate steps.",
+      "Link WalnutAI to your Figma workspace and select specific screens, frames, or user flows to process. WalnutAI pulls the design data directly via the Figma API - no exporting to PDF, no uploading screenshots, no intermediate steps.",
     icon: PenTool,
   },
   {
     kicker: "Vision AI",
     title: "Reads UI behavior, not just layout",
     description:
-      "WalnutAI’s vision AI identifies interactive components, navigation flows, form inputs, validation states, error conditions, and conditional UI logic from your designs — generating stories that reflect how the interface actually behaves, not just what it looks like.",
+      "WalnutAI’s vision AI identifies interactive components, navigation flows, form inputs, validation states, error conditions, and conditional UI logic from your designs - generating stories that reflect how the interface actually behaves, not just what it looks like.",
     icon: Eye,
   },
   {
     kicker: "Instant Value",
-    title: "Stories are ready for development and testing the moment they’re generated",
+    title:
+      "Stories are ready for development and testing the moment they’re generated",
     description:
-      "Each generated story includes a title, description, and acceptance criteria derived from what the design shows. They arrive in WalnutAI’s standard story format — immediately linkable to gap analysis, test generation, and the Cloud Agent for implementation.",
+      "Each generated story includes a title, description, and acceptance criteria derived from what the design shows. They arrive in WalnutAI’s standard story format - immediately linkable to gap analysis, test generation, and the Cloud Agent for implementation.",
     icon: Zap,
-  }
+  },
 ];
 
 const faqs = [
   {
     question: "How does Figma to user stories AI work?",
     answer:
-      "WalnutAI connects to Figma via the Figma API, reads the selected screens or frames, and uses vision AI to interpret the UI components, interactions, and navigation flows. The AI generates structured user stories with acceptance criteria — directly from the design.",
+      "WalnutAI connects to Figma via the Figma API, reads the selected screens or frames, and uses vision AI to interpret the UI components, interactions, and navigation flows. The AI generates structured user stories with acceptance criteria - directly from the design.",
   },
   {
     question: "Do I need to export Figma files first?",
@@ -77,11 +78,15 @@ export default function FigmaImportPage() {
 
               <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-foreground leading-[1.1]">
                 Your Figma Designs Are Already Full of Requirements.{" "}
-                <span className="text-orange-500">WalnutAI Just Reads Them.</span>
+                <span className="text-orange-500">
+                  WalnutAI Just Reads Them.
+                </span>
               </h1>
 
               <p className="text-lg text-foreground/60 max-w-2xl mb-8 leading-relaxed">
-                Connect WalnutAI to Figma and select screens, frames, or flows. WalnutAI's vision AI reads your designs and generates user stories from the UI behaviors and interactions it sees.
+                Connect WalnutAI to Figma and select screens, frames, or flows.
+                WalnutAI's vision AI reads your designs and generates user
+                stories from the UI behaviors and interactions it sees.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 mb-8 w-full sm:w-auto">
@@ -147,10 +152,20 @@ export default function FigmaImportPage() {
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
                 Designers hand off in Figma.{" "}
-                <span className="text-orange-500">Developers shouldn't have to re-write that as stories manually.</span>
+                <span className="text-orange-500">
+                  Developers shouldn't have to re-write that as stories
+                  manually.
+                </span>
               </h2>
               <p className="text-foreground/60 text-lg max-w-3xl mx-auto">
-                The gap between a Figma design and a development-ready user story is typically filled by a business analyst or product manager spending hours manually reading screens and writing stories from what they see. WalnutAI's vision AI connects directly to Figma, selects the frames and flows you specify, reads the UI components, interactions, and behaviors, and generates the user stories automatically — so by the time the design is handed off, the requirements are already written.
+                The gap between a Figma design and a development-ready user
+                story is typically filled by a business analyst or product
+                manager spending hours manually reading screens and writing
+                stories from what they see. WalnutAI's vision AI connects
+                directly to Figma, selects the frames and flows you specify,
+                reads the UI components, interactions, and behaviors, and
+                generates the user stories automatically - so by the time the
+                design is handed off, the requirements are already written.
               </p>
             </div>
 
@@ -159,7 +174,8 @@ export default function FigmaImportPage() {
                 The Outcome:
               </span>
               <p className="text-foreground/80 text-base sm:text-lg">
-                By the time the design is handed off, the requirements are already written.
+                By the time the design is handed off, the requirements are
+                already written.
               </p>
             </div>
           </div>
@@ -212,10 +228,13 @@ export default function FigmaImportPage() {
                     className="flex flex-col h-full"
                   >
                     <div className="w-16 h-16 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-6">
-                      {React.createElement(achieveItems[activeAchieveTab].icon, {
-                        className: "w-8 h-8 text-orange-500",
-                        strokeWidth: 2,
-                      })}
+                      {React.createElement(
+                        achieveItems[activeAchieveTab].icon,
+                        {
+                          className: "w-8 h-8 text-orange-500",
+                          strokeWidth: 2,
+                        },
+                      )}
                     </div>
                     <h3 className="text-2xl sm:text-3xl font-bold mb-4 text-foreground leading-tight">
                       {achieveItems[activeAchieveTab].title}
@@ -235,25 +254,23 @@ export default function FigmaImportPage() {
           <div className="container w-full max-w-3xl mx-auto px-4 sm:px-8">
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-                Frequently Asked <span className="text-orange-500">Questions</span>
+                Frequently Asked{" "}
+                <span className="text-orange-500">Questions</span>
               </h2>
             </div>
-            <div className="space-y-4">
+            <div className="flex flex-col gap-6">
               {faqs.map((faq, idx) => (
-                <details
+                <div
                   key={idx}
-                  className="group bg-muted/30 border border-border/50 rounded-2xl overflow-hidden open:bg-muted/50 transition-colors"
+                  className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300"
                 >
-                  <summary className="flex cursor-pointer items-center justify-between font-bold text-lg p-6 list-none hover:text-orange-500 transition-colors">
+                  <h3 className="font-bold text-xl mb-4 text-foreground">
                     {faq.question}
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-background group-hover:bg-orange-500/10 transition-colors shadow-sm">
-                      <ChevronDown className="h-5 w-5 transition-transform duration-300 group-open:rotate-180 text-muted-foreground group-hover:text-orange-500" />
-                    </div>
-                  </summary>
-                  <p className="text-foreground/70 text-base leading-relaxed p-6 pt-0 animate-in slide-in-from-top-2 fade-in duration-300">
+                  </h3>
+                  <p className="text-foreground/70 text-base leading-relaxed">
                     {faq.answer}
                   </p>
-                </details>
+                </div>
               ))}
             </div>
           </div>
@@ -262,4 +279,3 @@ export default function FigmaImportPage() {
     </div>
   );
 }
-
