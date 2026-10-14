@@ -157,7 +157,7 @@ export default function FigmaImportPage() {
                   manually.
                 </span>
               </h2>
-              <p className="text-foreground/60 text-lg max-w-3xl mx-auto">
+              <p className="text-foreground/60 text-lg max-w-6xl mx-auto">
                 The gap between a Figma design and a development-ready user
                 story is typically filled by a business analyst or product
                 manager spending hours manually reading screens and writing

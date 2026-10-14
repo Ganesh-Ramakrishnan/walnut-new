@@ -166,7 +166,7 @@ export default function AITestCaseGenerationPage() {
                   because you don't have time for all of them.
                 </span>
               </h2>
-              <p className="text-foreground/60 text-lg max-w-3xl mx-auto">
+              <p className="text-foreground/60 text-lg max-w-6xl mx-auto">
                 The average QA engineer spends 30 to 45 minutes writing a single
                 complete test case from a user story - and most sprints have
                 more stories than available QA time. The result: complex,

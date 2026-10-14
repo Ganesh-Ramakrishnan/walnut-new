@@ -165,7 +165,7 @@ export default function AutoFixDefectsPage() {
                   QA already documented it.
                 </span>
               </h2>
-              <p className="text-foreground/60 text-lg max-w-3xl mx-auto">
+              <p className="text-foreground/60 text-lg max-w-6xl mx-auto">
                 The traditional defect workflow is a relay race with unnecessary
                 handoffs: QA logs a defect with steps, screenshots, expected vs
                 actual results, and a linked test case - then a developer reads

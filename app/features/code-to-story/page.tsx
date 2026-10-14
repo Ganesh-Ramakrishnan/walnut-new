@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -68,8 +68,6 @@ const faqs = [
 ];
 
 export default function CodeToStoryPage() {
-  const [activeAchieveTab, setActiveAchieveTab] = useState(0);
-
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground overflow-hidden">
       <main className="flex-1">
@@ -166,7 +164,7 @@ export default function CodeToStoryPage() {
                   documentation black hole
                 </span>
               </h2>
-              <p className="text-foreground/60 text-lg max-w-3xl mx-auto">
+              <p className="text-foreground/60 text-lg max-w-6xl mx-auto">
                 Gartner research estimates that over 70% of enterprise software
                 systems lack adequate requirements documentation - not because
                 teams were careless, but because requirements and code drift
@@ -188,70 +186,62 @@ export default function CodeToStoryPage() {
           </div>
         </section>
 
-        {/* --- What Teams Achieve Section (Features Tab) --- */}
-        <section className="py-20 sm:py-32 px-4 bg-muted/30 border-t border-border/40">
-          <div className="container w-full max-w-7xl mx-auto px-4 sm:px-8">
-            <div className="mb-16">
+        {/* --- What Teams Achieve Section (Bento Grid) --- */}
+        <section className="py-20 sm:py-32 px-4 bg-muted/30 border-t border-border/40 relative overflow-hidden">
+          {/* Background glow */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl h-[800px] bg-gradient-to-b from-orange-500/5 to-amber-500/5 rounded-full blur-3xl pointer-events-none" />
+
+          <div className="container relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8">
+            <div className="text-center mb-16 sm:mb-24">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
                 How <span className="text-orange-500">Code-to-Story</span> works
               </h2>
-              <h3 className="text-xl font-bold text-foreground/80 mb-4">
+              <h3 className="text-xl font-bold text-foreground/80 max-w-2xl mx-auto">
                 Reverse engineering that grounds structure in reality.
               </h3>
             </div>
 
-            <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start min-h-[500px]">
-              {/* Left Side: Interactive Tab List */}
-              <div className="w-full lg:w-[35%] flex flex-col gap-3">
-                {achieveItems.map((item, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => setActiveAchieveTab(idx)}
-                    className={`text-left p-4 sm:p-5 rounded-2xl transition-all duration-300 border-2 ${
-                      activeAchieveTab === idx
-                        ? "bg-background border-orange-500 shadow-lg shadow-orange-500/10 scale-[1.02] z-10"
-                        : "bg-transparent border-transparent hover:bg-background/50 hover:border-border/50 opacity-60 hover:opacity-100"
-                    }`}
-                  >
-                    <div className="text-orange-500 font-extrabold text-[10px] sm:text-xs uppercase tracking-tight mb-2">
-                      {item.kicker}
-                    </div>
-                    <h4 className="font-bold text-sm sm:text-base text-foreground transition-colors">
-                      {item.title}
-                    </h4>
-                  </button>
-                ))}
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+              {achieveItems.map((item, idx) => {
+                let spanClass = "md:col-span-1";
+                if (idx === 0 || idx === 3) {
+                  spanClass = "md:col-span-2";
+                }
 
-              {/* Right Side: Active Content Display */}
-              <div className="w-full lg:w-[65%] bg-background border border-border/50 rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden h-full flex flex-col justify-center min-h-[400px]">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeAchieveTab}
-                    initial={{ opacity: 0, y: 20, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -20, scale: 0.98 }}
-                    transition={{ duration: 0.4, ease: "easeOut" }}
-                    className="flex flex-col h-full"
+                return (
+                  <div
+                    key={idx}
+                    className={`relative p-8 sm:p-10 rounded-3xl bg-background border border-border/50 shadow-lg hover:shadow-2xl hover:shadow-orange-500/10 transition-all duration-300 hover:-translate-y-1 group overflow-hidden ${spanClass} flex flex-col items-start`}
                   >
-                    <div className="w-16 h-16 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-6">
-                      {React.createElement(
-                        achieveItems[activeAchieveTab].icon,
-                        {
-                          className: "w-8 h-8 text-orange-500",
+                    {/* Hover gradient background */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-orange-500/0 via-transparent to-orange-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+                    <div className="relative z-10 flex flex-col h-full w-full">
+                      <div className="w-14 h-14 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
+                        {React.createElement(item.icon, {
+                          className: "w-7 h-7 text-orange-500",
                           strokeWidth: 2,
-                        },
-                      )}
+                        })}
+                      </div>
+
+                      <div className="flex items-center gap-3 mb-4">
+                        <span className="text-sm font-bold text-orange-500 tracking-wider uppercase">
+                          {item.kicker}
+                        </span>
+                        <div className="h-px w-12 bg-gradient-to-r from-orange-500/50 to-transparent" />
+                      </div>
+
+                      <h3 className="text-2xl font-bold mb-4 text-foreground group-hover:text-orange-500 transition-colors duration-300">
+                        {item.title}
+                      </h3>
+
+                      <p className="text-foreground/70 text-lg leading-relaxed mt-auto">
+                        {item.description}
+                      </p>
                     </div>
-                    <h3 className="text-2xl sm:text-3xl font-bold mb-4 text-foreground leading-tight">
-                      {achieveItems[activeAchieveTab].title}
-                    </h3>
-                    <p className="text-foreground/70 text-lg sm:text-xl leading-relaxed max-w-2xl">
-                      {achieveItems[activeAchieveTab].description}
-                    </p>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>

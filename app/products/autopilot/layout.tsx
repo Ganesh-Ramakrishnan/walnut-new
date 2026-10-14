@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "AI Autopilot | WalnutAI",
-  description: "Assign a Story. Wake Up to a Pull Request. WalnutAI's Cloud Agent automates your software development lifecycle.",
+  description:
+    "Assign a Story. Wake Up to a Pull Request. WalnutAI's Cloud Agent automates your software development lifecycle.",
 };
 
 export default function AutopilotLayout({

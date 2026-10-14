@@ -168,7 +168,7 @@ export default function MultiModelAIPage() {
                   might not be the best one tomorrow.
                 </span>
               </h2>
-              <p className="text-foreground/60 text-lg max-w-3xl mx-auto">
+              <p className="text-foreground/60 text-lg max-w-6xl mx-auto">
                 The AI model landscape changes faster than any enterprise can
                 standardize on. A model that leads on code generation today may
                 be surpassed next quarter. Organizations with strict data

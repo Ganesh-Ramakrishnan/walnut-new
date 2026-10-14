@@ -156,7 +156,7 @@ export default function IntelligenceHubPage() {
                 Requirements extraction that used to take days{" "}
                 <span className="text-orange-500">now takes minutes</span>
               </h2>
-              <p className="text-foreground/60 text-lg max-w-3xl mx-auto">
+              <p className="text-foreground/60 text-lg max-w-6xl mx-auto">
                 A senior business analyst manually extracting and structuring
                 requirements from a 100-page BRD typically spends two to three
                 full days reading, interpreting, and writing stories. WalnutAI's

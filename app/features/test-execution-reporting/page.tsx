@@ -161,7 +161,7 @@ export default function TestExecutionReportingPage() {
                 Release sign-off used to mean two days of report writing -{" "}
                 <span className="text-orange-500">not anymore.</span>
               </h2>
-              <p className="text-foreground/60 text-lg max-w-3xl mx-auto">
+              <p className="text-foreground/60 text-lg max-w-6xl mx-auto">
                 The final stage before a release - gathering test results,
                 compiling execution evidence, producing stakeholder reports,
                 confirming environment coverage - routinely adds two to three

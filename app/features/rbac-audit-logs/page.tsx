@@ -169,7 +169,7 @@ export default function RBACAuditLogsPage() {
                   "we're not sure who changed that."
                 </span>
               </h2>
-              <p className="text-foreground/60 text-lg max-w-3xl mx-auto">
+              <p className="text-foreground/60 text-lg max-w-6xl mx-auto">
                 In regulated industries - healthcare, finance, government - the
                 question "who changed this requirement and when?" is not
                 optional. It's an audit requirement. WalnutAI's immutable audit

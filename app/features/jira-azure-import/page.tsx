@@ -157,7 +157,7 @@ export default function JiraAzureImportPage() {
                 Stop maintaining the same story in{" "}
                 <span className="text-orange-500">two different tools</span>
               </h2>
-              <p className="text-foreground/60 text-lg max-w-3xl mx-auto">
+              <p className="text-foreground/60 text-lg max-w-6xl mx-auto">
                 The average engineering team already has requirements in Jira or
                 Azure DevOps. Adding a test management or AI platform shouldn't
                 mean re-entering everything from scratch or accepting that the

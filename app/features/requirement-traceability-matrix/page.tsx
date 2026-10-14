@@ -155,7 +155,7 @@ export default function RTMPage() {
                 The RTM that used to take 8 hours a sprint{" "}
                 <span className="text-orange-500">now takes zero.</span>
               </h2>
-              <p className="text-foreground/60 text-lg max-w-3xl mx-auto">
+              <p className="text-foreground/60 text-lg max-w-6xl mx-auto">
                 Research from the International Software Testing Qualifications
                 Board found that teams maintaining manual traceability matrices
                 spend an average of 6–10 hours per sprint keeping them up to

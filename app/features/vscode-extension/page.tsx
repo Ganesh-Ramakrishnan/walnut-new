@@ -167,7 +167,7 @@ export default function VSCodeExtensionPage() {
                   you never have to leave your editor to use.
                 </span>
               </h2>
-              <p className="text-foreground/60 text-lg max-w-3xl mx-auto">
+              <p className="text-foreground/60 text-lg max-w-6xl mx-auto">
                 Research from UC Irvine found it takes an average of 23 minutes
                 to fully regain focus after an interruption. For developers,
                 every switch to a browser tab - whether to check Jira, query an

@@ -143,7 +143,7 @@ export default function SmartTestRecordingPage() {
                   you just couldn't save it.
                 </span>
               </h2>
-              <p className="text-foreground/60 text-lg max-w-3xl mx-auto">
+              <p className="text-foreground/60 text-lg max-w-6xl mx-auto">
                 Exploratory testing produces the most realistic coverage of how
                 real users interact with software. But the insights from those
                 sessions have always been lost - there was no practical way to

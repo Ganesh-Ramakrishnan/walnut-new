@@ -163,7 +163,7 @@ export default function AIGapAnalysisPage() {
                   cost 100X less than the ones you don't.
                 </span>
               </h2>
-              <p className="text-foreground/60 text-lg max-w-3xl mx-auto">
+              <p className="text-foreground/60 text-lg max-w-6xl mx-auto">
                 IBM's System Sciences Institute study found that fixing a defect
                 in production costs 100 times more than fixing it during the
                 requirements phase. WalnutAI's gap analysis is the mechanism

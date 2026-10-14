@@ -165,7 +165,7 @@ export default function MCPIntegrationPage() {
                   at the edge of your code editor.
                 </span>
               </h2>
-              <p className="text-foreground/60 text-lg max-w-3xl mx-auto">
+              <p className="text-foreground/60 text-lg max-w-6xl mx-auto">
                 Most AI code editors are closed boxes - the agent can read and
                 write files, but the moment it needs to reference a Figma
                 design, query a database, check a GitHub issue, or call an

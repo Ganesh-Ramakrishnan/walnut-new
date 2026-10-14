@@ -3,8 +3,19 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { FeaturesSection } from "../components/FeaturesSection";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  Cpu,
+  Layers,
+  Database,
+  Cloud,
+  Code2,
+  Boxes,
+  Workflow,
+  Sparkles,
+} from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Badge } from "@/components/ui/badge";
 
 const coverageItems = [
   "Requirements",
@@ -301,16 +312,18 @@ export default function Home() {
         </section>
 
         {/* --- Coverage Section --- */}
-        <section className="border-y border-border/20 bg-white dark:bg-black text-foreground overflow-hidden">
-          <div className="container w-full max-w-7xl mx-auto flex flex-col md:flex-row border-x border-border/10 px-4 sm:px-8">
+        <section className="border-y border-border/40 bg-gradient-to-b from-blue-500/[0.04] via-background to-blue-500/[0.02] dark:from-blue-950/20 dark:via-background dark:to-background text-foreground overflow-hidden relative">
+          {/* Subtle ambient light */}
+          <div className="absolute top-1/2 left-0 w-72 h-72 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none -z-0" />
+          <div className="container relative z-10 w-full max-w-7xl mx-auto flex flex-col md:flex-row border-x border-border/20 px-4 sm:px-8">
             {/* Left Side: Copy & CTA */}
-            <div className="w-full md:w-[35%] flex flex-col items-start text-left py-12 md:py-16 pr-12 md:pr-16 pl-0 border-b md:border-b-0 md:border-r border-border/10 justify-center bg-white dark:bg-black">
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-medium tracking-tight leading-tight mb-8 text-black/90 dark:text-white/90">
+            <div className="w-full md:w-[35%] flex flex-col items-start text-left py-12 md:py-16 pr-12 md:pr-16 pl-0 border-b md:border-b-0 md:border-r border-border/20 justify-center">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-medium tracking-tight leading-tight mb-8 text-foreground">
                 Covering every dimension of the software development lifecycle.
               </h2>
               <Link
                 href="/platform"
-                className="inline-flex items-center justify-center px-6 py-3 rounded bg-black text-white dark:bg-white dark:text-black font-semibold text-sm hover:bg-black/90 dark:hover:bg-white/90 transition-colors"
+                className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-black text-white dark:bg-white dark:text-black font-semibold text-sm hover:bg-black/90 dark:hover:bg-white/90 hover:scale-105 transition-all shadow-md"
               >
                 Explore platform
                 <ArrowRight className="w-4 h-4 ml-2" />
@@ -318,7 +331,7 @@ export default function Home() {
             </div>
 
             {/* Right Side: Grid of 8 Items (Animated) */}
-            <div className="w-full md:w-[65%] bg-white dark:bg-black p-4 sm:p-8 flex items-center">
+            <div className="w-full md:w-[65%] p-4 sm:p-8 flex items-center">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={coveragePage}
@@ -368,15 +381,17 @@ export default function Home() {
         </section>
 
         {/* --- Missing in 5 Minutes Section --- */}
-        <section className="py-20 sm:py-32 px-4 border-t border-border/40">
-          <div className="container w-full max-w-7xl mx-auto px-4 sm:px-8 flex flex-col items-center">
+        <section className="py-20 sm:py-28 px-4 bg-orange-500 text-white relative overflow-hidden">
+          {/* Subtle ambient glows */}
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-orange-400/25 rounded-full blur-[120px] pointer-events-none -z-0" />
+          <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-amber-400/20 rounded-full blur-[120px] pointer-events-none -z-0" />
+
+          <div className="container relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 flex flex-col items-center">
             <div className="text-center mb-16">
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-                Find Out What{" "}
-                <span className="text-orange-500">You're Missing</span> In 5
-                Minutes
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-4 text-white">
+                Find Out What You're Missing In 5 Minutes
               </h2>
-              <p className="text-foreground/60 text-lg max-w-2xl mx-auto">
+              <p className="text-orange-100 text-lg sm:text-xl max-w-2xl mx-auto font-medium">
                 Upload one requirements document. Connect one repo. See the
                 gaps.
               </p>
@@ -390,23 +405,25 @@ export default function Home() {
                 "Get your first gap analysis in 5 minutes",
               ].map((step, idx) => (
                 <div key={idx} className="flex flex-col items-center relative">
-                  <div className="w-12 h-12 rounded-full bg-orange-500/10 text-orange-500 flex items-center justify-center font-bold text-xl mb-4 border border-orange-500/20 z-10">
+                  <div className="w-14 h-14 rounded-full bg-white text-orange-600 flex items-center justify-center font-black text-2xl mb-4 shadow-lg shadow-black/10 z-10">
                     {idx + 1}
                   </div>
                   {/* Connector Line (Desktop) */}
                   {idx < 3 && (
-                    <div className="hidden md:block absolute top-6 left-[60%] right-[-40%] h-[2px] bg-border z-0" />
+                    <div className="hidden md:block absolute top-7 left-[60%] right-[-40%] h-[2px] bg-white/30 z-0" />
                   )}
-                  <p className="text-foreground/80 font-medium px-4">{step}</p>
+                  <p className="text-white font-semibold text-base px-2 leading-snug">
+                    {step}
+                  </p>
                 </div>
               ))}
             </div>
 
-            <div className="bg-muted/50 border border-border/50 rounded-2xl px-6 py-5 inline-flex flex-col sm:flex-row items-center gap-3 text-center shadow-sm">
-              <span className="text-orange-500 font-bold whitespace-nowrap">
+            <div className="bg-white/10 backdrop-blur-md border border-white/25 rounded-2xl px-6 py-5 inline-flex flex-col sm:flex-row items-center gap-3 text-center shadow-lg">
+              <span className="text-white font-extrabold whitespace-nowrap bg-white/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider">
                 Outcome Promise :
               </span>
-              <p className="text-foreground/80 text-sm sm:text-base">
+              <p className="text-orange-50 font-medium text-sm sm:text-base">
                 You'll discover at least 5 things you didn't know were missing.
                 If not, we'll personally review your setup for free.
               </p>
@@ -415,8 +432,12 @@ export default function Home() {
         </section>
 
         {/* --- What Teams Achieve Section --- */}
-        <section className="py-20 sm:py-32 px-4 bg-muted/30 border-t border-border/40">
-          <div className="container w-full max-w-7xl mx-auto px-4 sm:px-8">
+        <section className="py-20 sm:py-32 px-4 bg-gradient-to-b from-emerald-500/[0.04] via-muted/30 to-background border-t border-border/40 relative overflow-hidden">
+          {/* Subtle ambient emerald and warm glows */}
+          <div className="absolute top-1/4 right-10 w-96 h-96 bg-emerald-500/[0.07] rounded-full blur-[130px] pointer-events-none -z-0" />
+          <div className="absolute bottom-10 left-10 w-80 h-80 bg-orange-500/[0.05] rounded-full blur-[110px] pointer-events-none -z-0" />
+
+          <div className="container relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8">
             <div className="mb-16">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
                 What Teams Achieve Using{" "}
@@ -437,7 +458,7 @@ export default function Home() {
                     className={`text-left p-3 sm:p-4 rounded-2xl transition-all duration-300 border-2 ${
                       activeAchieveTab === idx
                         ? "bg-background border-orange-500 shadow-lg shadow-orange-500/10 scale-[1.02] z-10"
-                        : "bg-transparent border-transparent hover:bg-background/50 hover:border-border/50 opacity-60 hover:opacity-100"
+                        : "bg-background/50 backdrop-blur-sm border-transparent hover:bg-background/90 hover:border-border/50 opacity-70 hover:opacity-100"
                     }`}
                   >
                     <div className="text-orange-500 font-extrabold text-[9px] sm:text-[10px] uppercase tracking-tight mb-1">
@@ -451,7 +472,7 @@ export default function Home() {
               </div>
 
               {/* Right Side: Active Content Display */}
-              <div className="w-full lg:w-[65%] bg-background border border-border/50 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden h-full flex flex-col justify-center">
+              <div className="w-full lg:w-[65%] bg-background/90 backdrop-blur-md border border-border/50 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden h-full flex flex-col justify-center">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeAchieveTab}
@@ -484,45 +505,164 @@ export default function Home() {
         </section>
 
         {/* --- Built with Modern Tech Section --- */}
-        <section className="py-20 sm:py-32 px-4 border-t border-border/40 overflow-hidden">
-          <div className="container w-full max-w-7xl mx-auto px-4 sm:px-8 text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-              Built with{" "}
-              <span className="text-orange-500">Modern Technologies</span>
-            </h2>
-            <p className="text-foreground/60 text-lg max-w-2xl mx-auto">
-              Real outcomes from teams who stopped guessing and started knowing
-              what's missing.
-            </p>
-          </div>
+        <section className="py-20 sm:py-32 px-4 border-t border-border/40 bg-gradient-to-b from-indigo-500/[0.04] via-muted/20 to-background relative overflow-hidden">
+          {/* Subtle ambient lighting */}
+          <div className="absolute top-0 right-1/4 w-[500px] h-[400px] bg-indigo-500/[0.06] rounded-full blur-[140px] pointer-events-none -z-0" />
+          <div className="absolute bottom-0 left-1/4 w-[450px] h-[350px] bg-orange-500/[0.04] rounded-full blur-[130px] pointer-events-none -z-0" />
 
-          {/* Simple simulated marquee with flex wrap */}
-          <div className="flex flex-wrap justify-center gap-4 sm:gap-6 max-w-5xl mx-auto px-4 opacity-70">
-            {[
-              "RabbitMQ",
-              "LangChain",
-              "Python",
-              "React",
-              "PostgreSQL",
-              "Docker",
-              "Kubernetes",
-              "AWS",
-              "GraphQL",
-              "Java",
-              "Go",
-              "JavaScript",
-              "TypeScript",
-              "Node.js",
-              "Redis",
-              "MongoDB",
-            ].map((tech) => (
-              <div
-                key={tech}
-                className="flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-muted/50 text-sm font-medium"
+          <div className="container relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8">
+            <div className="text-center max-w-3xl mx-auto mb-16">
+              <Badge
+                variant="outline"
+                className="mb-3 text-xs uppercase tracking-wider text-orange-500 border-orange-500/20"
               >
-                {tech}
+                Enterprise Infrastructure
+              </Badge>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 tracking-tight">
+                Built with{" "}
+                <span className="text-orange-500">Modern Technologies</span>
+              </h2>
+              <p className="text-foreground/70 text-base sm:text-lg">
+                Engineered from the ground up for high-throughput AI
+                orchestration, deterministic code analysis, and enterprise-grade
+                reliability.
+              </p>
+            </div>
+
+            {/* Categorized Tech Stack Bento Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+              {/* Category 1: AI & Agentic Core */}
+              <div className="rounded-2xl border border-border/60 bg-background/80 backdrop-blur-sm p-6 shadow-sm hover:shadow-md hover:border-orange-500/30 transition-all duration-300 flex flex-col justify-between group">
+                <div>
+                  <div className="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <Sparkles className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-bold text-base mb-1 text-foreground">
+                    AI & Agentic Core
+                  </h3>
+                  <p className="text-xs text-muted-foreground mb-4">
+                    Orchestrated multi-agent reasoning, AST syntax parsing, and
+                    semantic context retrieval.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2 pt-3 border-t border-border/40">
+                  {["LangChain", "Python", "TypeScript", "Tree-Sitter"].map(
+                    (tech) => (
+                      <span
+                        key={tech}
+                        className="px-2.5 py-1 rounded-md text-xs font-medium bg-muted/60 text-foreground border border-border/40"
+                      >
+                        {tech}
+                      </span>
+                    ),
+                  )}
+                </div>
               </div>
-            ))}
+
+              {/* Category 2: Async Streaming & Queueing */}
+              <div className="rounded-2xl border border-border/60 bg-background/80 backdrop-blur-sm p-6 shadow-sm hover:shadow-md hover:border-blue-500/30 transition-all duration-300 flex flex-col justify-between group">
+                <div>
+                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <Workflow className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-bold text-base mb-1 text-foreground">
+                    Message Streaming
+                  </h3>
+                  <p className="text-xs text-muted-foreground mb-4">
+                    Ultra-low-latency event delivery and resilient task
+                    scheduling across agent workers.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2 pt-3 border-t border-border/40">
+                  {["RabbitMQ", "Redis", "Node.js", "Go"].map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2.5 py-1 rounded-md text-xs font-medium bg-muted/60 text-foreground border border-border/40"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Category 3: Data & Traceability Engine */}
+              <div className="rounded-2xl border border-border/60 bg-background/80 backdrop-blur-sm p-6 shadow-sm hover:shadow-md hover:border-emerald-500/30 transition-all duration-300 flex flex-col justify-between group">
+                <div>
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <Database className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-bold text-base mb-1 text-foreground">
+                    Data & Vector State
+                  </h3>
+                  <p className="text-xs text-muted-foreground mb-4">
+                    ACID-compliant relational mapping paired with vector indices
+                    for full traceability.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2 pt-3 border-t border-border/40">
+                  {["PostgreSQL", "MongoDB", "GraphQL", "pgvector"].map(
+                    (tech) => (
+                      <span
+                        key={tech}
+                        className="px-2.5 py-1 rounded-md text-xs font-medium bg-muted/60 text-foreground border border-border/40"
+                      >
+                        {tech}
+                      </span>
+                    ),
+                  )}
+                </div>
+              </div>
+
+              {/* Category 4: Cloud & Sandboxed Execution */}
+              <div className="rounded-2xl border border-border/60 bg-background/80 backdrop-blur-sm p-6 shadow-sm hover:shadow-md hover:border-indigo-500/30 transition-all duration-300 flex flex-col justify-between group">
+                <div>
+                  <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <Cloud className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-bold text-base mb-1 text-foreground">
+                    Sandboxed Runtimes
+                  </h3>
+                  <p className="text-xs text-muted-foreground mb-4">
+                    Isolated ephemerals, secure container sandboxes, and
+                    automated verification clusters.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2 pt-3 border-t border-border/40">
+                  {["Docker", "Kubernetes", "AWS", "React"].map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2.5 py-1 rounded-md text-xs font-medium bg-muted/60 text-foreground border border-border/40"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Tech strip marquee */}
+            <div className="mt-12 flex flex-wrap items-center justify-center gap-3 max-w-4xl mx-auto opacity-75">
+              <span className="text-xs uppercase tracking-wider text-muted-foreground font-semibold mr-2">
+                Also supported:
+              </span>
+              {[
+                "Java",
+                "Go",
+                "C#",
+                "Next.js",
+                "REST Webhooks",
+                "OAuth 2.0",
+                "GitHub Actions",
+                "Azure Pipelines",
+              ].map((item) => (
+                <span
+                  key={item}
+                  className="px-3 py-1 rounded-full text-xs font-medium bg-background/90 border border-border/60 text-muted-foreground hover:text-foreground transition-colors shadow-2xs"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
           </div>
         </section>
 
