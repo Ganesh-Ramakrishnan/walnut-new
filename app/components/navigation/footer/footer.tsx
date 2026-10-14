@@ -130,7 +130,7 @@ export function Footer() {
               RESOURCES
             </h3>
             <Link
-              href="/docs"
+              href="https://docs.walnutai.ai/"
               className="text-sm text-foreground/60 hover:text-orange-500 transition-colors"
             >
               Documentation

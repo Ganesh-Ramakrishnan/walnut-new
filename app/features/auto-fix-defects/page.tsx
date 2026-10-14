@@ -1,84 +1,126 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  ChevronDown,
   FileText,
   Search,
   Wrench,
   CheckCircle,
+  Bug,
+  GitPullRequest,
+  CheckCircle2,
+  Code2,
+  Layers,
+  Sparkles,
+  GitBranch,
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "@/components/ui/accordion";
 
 const achieveItems = [
   {
     kicker: "01",
-    title: "The workboard is already the brief - the agent reads it directly",
+    title: "Direct Workboard Ingestion",
     description:
-      "Every defect logged in WalnutAI’s workboard carries the full context the agent needs: the failing test case, step-by-step reproduction steps, expected vs actual results, screenshots of the failure, and the linked user story. The agent reads all of it automatically - nothing needs to be re-entered or re-explained in a separate tool.",
+      "The agent reads defect reproduction steps, expected vs. actual outcomes, logs, and failure screenshots directly from the workboard item.",
     icon: FileText,
   },
   {
     kicker: "02",
-    title: "Finds the broken code without being told where to look",
+    title: "Root Cause Code Tracing",
     description:
-      "The agent cross-references the defect’s linked story and test case against the indexed codebase to identify which files, functions, and logic paths are responsible for the failure. Developers don’t need to point it at the right file - the agent navigates to the source of the issue on its own.",
+      "Cross-references failing assertions against indexed AST logic paths to locate the exact broken file and function without manual clues.",
     icon: Search,
   },
   {
     kicker: "03",
-    title: "Implements the fix and raises a PR in the same workflow",
+    title: "Automated Fix PR Delivery",
     description:
-      "Once the agent has understood the defect and located the root cause, it implements the fix, creates a dedicated branch, and opens a pull request with a description that references the original defect, the failing test case, and what was changed. The fix is reviewable and traceable before anything is merged.",
+      "Writes the patch, executes regression suites to verify the fix, and opens an isolated pull request with full context linking.",
     icon: Wrench,
   },
   {
     kicker: "04",
-    title: "Closes the loop between test execution and code delivery",
+    title: "Closed-Loop Ticket Sync",
     description:
-      "When a defect is fixed and the PR is merged, the linked test case and workboard item are updated automatically. QA sees the fix status without chasing the developer for an update - the defect-to-fix lifecycle is fully tracked inside WalnutAI from log to close.",
+      "Once the fix PR is merged, the linked defect and test cases transition to closed automatically across your workboard.",
     icon: CheckCircle,
   },
 ];
 
 const faqs = [
   {
-    question: "What is AI defect auto fix?",
+    question: "How does AI defect auto-fix work?",
     answer:
-      "AI defect auto fix is an automated workflow where an AI agent reads a logged defect, understands the failure context, locates the broken code, implements a fix, and raises a pull request - without developer intervention. WalnutAI does this directly from the workboard, using the defect’s existing test case, steps, and screenshots as context.",
+      "The agent ingests the failing test run, logs, and screenshots, searches the codebase for the broken function, writes a patch, and opens a pull request with verified tests.",
   },
   {
-    question: "Does the agent modify production code directly?",
+    question: "Does the auto-fix agent ever push directly to master?",
     answer:
-      "No. The agent creates a new feature branch and opens a pull request on your Git platform. The development team maintains full control over reviewing, editing, and merging the fix.",
+      "No. All automated fixes are delivered as isolated pull requests on a dedicated branch (`walnut-ai/fix-[id]`) for human review and CI verification.",
   },
   {
-    question: "How does the agent find the broken code?",
+    question: "Can developers edit or iterate on the generated fix?",
     answer:
-      "The agent cross-references the defect's steps, expected results, and the failing test case against the indexed codebase. By understanding your folder structures, modules, and data flow, it traces the failure back to the specific functions responsible, much like a human developer would.",
+      "Yes. You can review the PR, checkout the branch locally, or leave review comments. The agent listens to comments and iterates on the fix automatically.",
   },
   {
-    question: "What happens after the fix PR is merged?",
+    question: "What Git and workboard platforms are supported?",
     answer:
-      "WalnutAI's workboard automatically detects the merge, updates the defect's status, and syncs this information with the associated test case. The QA team can instantly see that the fix is delivered, eliminating the need for manual status updates from developers.",
-  },
-  {
-    question: "Can I still edit or override the AI’s fix?",
-    answer:
-      "Yes. Because the fix is delivered as a standard pull request, you can pull the branch locally, push your own adjustments, or leave review comments directly on the PR. The AI will even respond to your review comments to iterate on the fix.",
+      "GitHub, GitLab, Bitbucket, and Azure DevOps are supported, along with Jira and Linear workboard synchronization.",
   },
 ];
 
 export default function AutoFixDefectsPage() {
+  const defectMockups = [
+    {
+      defectId: "DEF-219",
+      severity: "High Severity",
+      severityColor: "text-rose-500 border-rose-500/30 bg-rose-500/10",
+      title: "NullPointerException on checkout when coupon code is empty",
+      fixBranch: "walnut-ai/fix-def-219",
+      summary: "Patched nullable guard in services/checkout.ts:84 and added boundary unit test.",
+      status: "PR #104 Ready for Review",
+    },
+    {
+      defectId: "DEF-304",
+      severity: "Medium Severity",
+      severityColor: "text-amber-500 border-amber-500/30 bg-amber-500/10",
+      title: "Password reset form allows submission with whitespace-only input",
+      fixBranch: "walnut-ai/fix-def-304",
+      summary: "Added .trim() check and updated validation regex in routes/auth.ts:112.",
+      status: "PR #105 Ready for Review",
+    },
+    {
+      defectId: "DEF-412",
+      severity: "Resolved",
+      severityColor: "text-emerald-500 border-emerald-500/30 bg-emerald-500/10",
+      title: "Pagination offset calculation off by one on page 2 table renders",
+      fixBranch: "walnut-ai/fix-def-412",
+      summary: "Corrected 0-indexed offset arithmetic in queries/table.go:42. 12/12 tests green.",
+      status: "Merged & Defect Closed",
+    },
+  ];
+
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground overflow-hidden">
       <main className="flex-1">
         {/* --- Hero Section --- */}
         <section className="relative min-h-[90dvh] pt-20 pb-16 px-4 flex justify-center items-center">
-          {/* Background Decorative Blobs */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl h-[400px] md:h-[600px] opacity-20 pointer-events-none blur-[100px] bg-gradient-to-tr from-orange-500/40 via-orange-500/20 to-orange-500/40 rounded-full" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl h-[400px] md:h-[600px] opacity-20 pointer-events-none blur-[100px] bg-gradient-to-tr from-orange-600/40 via-orange-500/20 to-amber-500/40 rounded-full" />
 
           <div className="container relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-12 items-center">
             {/* Left Column: Copy & CTAs */}
@@ -93,9 +135,8 @@ export default function AutoFixDefectsPage() {
               </h1>
 
               <p className="text-lg text-foreground/60 max-w-2xl mb-8 leading-relaxed">
-                Log a defect in WalnutAI's workboard and the AI agent reads the
-                failure context, finds the broken code, implements the fix, and
-                raises a PR - no copy-pasting into your editor required.
+                Log a bug from your test run or workboard. The AI agent inspects
+                the failure, locates the broken line, implements the fix, and raises a PR.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 mb-8 w-full sm:w-auto">
@@ -117,37 +158,36 @@ export default function AutoFixDefectsPage() {
 
             {/* Right Column: Stats Section */}
             <div className="relative flex flex-col w-full h-full justify-center lg:pl-10 group mt-8 lg:mt-0">
-              {/* Animated Gradient Glow */}
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] sm:w-[95%] aspect-square rounded-full bg-[conic-gradient(from_0deg,#c2410c,#f97316,#000000,#c2410c)] animate-[spin_4s_linear_infinite] blur-[60px] pointer-events-none"></div>
 
               <div className="relative grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-8 w-full p-2 sm:p-8 bg-black/40 backdrop-blur-3xl rounded-[32px] border border-white/10 shadow-2xl">
                 <div className="col-span-2 flex flex-col items-start text-left pb-6 sm:pb-8 border-b border-white/10">
                   <div className="text-4xl md:text-5xl font-bold text-white mb-2 sm:mb-3">
-                    4–8 hrs
+                    0 Min
                   </div>
                   <div className="text-xs sm:text-sm uppercase tracking-wider text-white/80 font-semibold mb-1">
-                    AVERAGE CONTEXT-SWITCH TIME
+                    CONTEXT SWITCH TIME FOR REPRODUCTION
                   </div>
                   <div className="text-xs sm:text-sm text-white/60">
-                    Spent understanding and reproducing a defect
+                    Fixes initiate directly from failing test runs and tickets
                   </div>
                 </div>
 
                 <div className="flex flex-col items-start text-left">
                   <div className="text-2xl sm:text-3xl font-bold text-white mb-1 sm:mb-2">
-                    0
+                    4-8 Hrs
                   </div>
                   <div className="text-[10px] sm:text-xs uppercase tracking-wider text-white/80 font-semibold">
-                    Lines manually explained
+                    Saved per defect investigation
                   </div>
                 </div>
 
                 <div className="flex flex-col items-start text-left">
                   <div className="text-2xl sm:text-3xl font-bold text-white mb-1 sm:mb-2">
-                    1 click
+                    1-Click
                   </div>
                   <div className="text-[10px] sm:text-xs uppercase tracking-wider text-white/80 font-semibold">
-                    To assign a defect
+                    Auto-fix dispatch from workboard
                   </div>
                 </div>
               </div>
@@ -155,151 +195,335 @@ export default function AutoFixDefectsPage() {
           </div>
         </section>
 
-        {/* --- Missing in 5 Minutes / Comparison Section --- */}
-        <section className="py-20 sm:py-32 px-4 border-t border-border/40">
-          <div className="container w-full max-w-7xl mx-auto px-4 sm:px-8 flex flex-col items-center">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-                Stop re-explaining defects to your code editor.{" "}
-                <span className="text-orange-500">
-                  QA already documented it.
+        {/* --- Rapid ROI / Problem vs Solution Section --- */}
+        <section className="py-20 sm:py-24 px-4 bg-orange-500 text-white relative overflow-hidden">
+          <div className="absolute top-0 right-1/4 w-[500px] h-[400px] bg-orange-400/25 rounded-full blur-[120px] pointer-events-none -z-0" />
+          <div className="absolute bottom-0 left-1/4 w-[450px] h-[350px] bg-amber-400/20 rounded-full blur-[110px] pointer-events-none -z-0" />
+
+          <div className="container relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8 text-center">
+            <Badge
+              variant="outline"
+              className="mb-4 text-xs font-semibold text-white border-white/30 bg-white/10 backdrop-blur-sm"
+            >
+              Rapid Remediation
+            </Badge>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-4 text-white tracking-tight">
+              Stop losing sprint momentum to endless bug triage
+            </h2>
+            <p className="text-white/90 text-base sm:text-lg max-w-3xl mx-auto mb-12 font-medium">
+              Defects logged in testing carry all reproduction steps and logs. WalnutAI dispatches an agent to locate the root cause and deliver a pull request in minutes.
+            </p>
+
+            {/* 3 Step Rapid Scan Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+              <div className="p-6 rounded-2xl bg-white text-zinc-900 shadow-xl">
+                <span className="text-orange-500 font-mono text-xs font-bold uppercase block mb-1">
+                  Step 01
                 </span>
-              </h2>
-              <p className="text-foreground/60 text-lg max-w-6xl mx-auto">
-                The traditional defect workflow is a relay race with unnecessary
-                handoffs: QA logs a defect with steps, screenshots, expected vs
-                actual results, and a linked test case - then a developer reads
-                it, switches to their editor, opens an AI assistant, and
-                re-explains the entire thing from scratch. WalnutAI eliminates
-                the relay. The workboard defect already contains everything the
-                AI needs. Assign it to the Cloud Agent and get a fix PR - no
-                copy-paste, no re-explanation, no context loss.
-              </p>
+                <h3 className="font-bold text-lg mb-2 text-zinc-900">
+                  Select Defect
+                </h3>
+                <p className="text-sm text-zinc-600">
+                  Click Auto-Fix on any failed test case or logged workboard bug report.
+                </p>
+              </div>
+              <div className="p-6 rounded-2xl bg-white text-zinc-900 shadow-xl">
+                <span className="text-orange-500 font-mono text-xs font-bold uppercase block mb-1">
+                  Step 02
+                </span>
+                <h3 className="font-bold text-lg mb-2 text-zinc-900">
+                  Trace & Patch
+                </h3>
+                <p className="text-sm text-zinc-600">
+                  AI isolates the root cause in code, applies the patch, and runs tests.
+                </p>
+              </div>
+              <div className="p-6 rounded-2xl bg-white text-zinc-900 shadow-xl">
+                <span className="text-orange-500 font-mono text-xs font-bold uppercase block mb-1">
+                  Step 03
+                </span>
+                <h3 className="font-bold text-lg mb-2 text-zinc-900">
+                  Merge PR
+                </h3>
+                <p className="text-sm text-zinc-600">
+                  Delivers a review-ready pull request that automatically closes the defect on merge.
+                </p>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* --- What Teams Achieve Section (Features Grid) --- */}
-        <section className="py-20 sm:py-32 px-4 border-t border-border/40 relative overflow-hidden">
-          {/* Background glow */}
-          <div className="absolute top-0 right-0 w-full max-w-3xl h-[600px] bg-gradient-to-b from-orange-500/5 to-transparent rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/3" />
-
-          <div className="container relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8">
-            <div className="text-center mb-16 sm:mb-24">
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-                How <span className="text-orange-500">Auto-Fix</span> works
+        {/* --- LIVE PREVIEW SHOWCASE --- */}
+        <section className="py-20 sm:py-28 px-4 border-t border-border/40 bg-gradient-to-b from-blue-500/[0.03] via-background to-muted/20 relative overflow-hidden">
+          <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <Badge
+                variant="outline"
+                className="mb-3 text-xs uppercase tracking-wider text-orange-500 border-orange-500/20"
+              >
+                Auto-Fix Dispatch Telemetry
+              </Badge>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
+                Live Remediation{" "}
+                <span className="text-orange-500">From Defect to Merged PR</span>
               </h2>
-              <h3 className="text-xl font-bold text-foreground/80 max-w-2xl mx-auto">
-                AI that fixes bugs straight from the workboard. No context loss,
-                no manual explanation.
-              </h3>
+              <p className="text-sm sm:text-base text-muted-foreground">
+                Automatic branch creation, regression assertions, and workboard ticket closure.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-              {achieveItems.map((item, idx) => (
-                <div
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {defectMockups.map((defect, idx) => (
+                <Card
                   key={idx}
-                  className="group relative p-8 sm:p-10 rounded-3xl bg-background border border-border/50 shadow-lg hover:shadow-2xl hover:shadow-orange-500/10 transition-all duration-300 hover:-translate-y-1 overflow-hidden"
+                  className="p-6 bg-background/80 backdrop-blur-sm border-border/60 hover:border-orange-500/40 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
                 >
-                  {/* Hover gradient background */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-orange-500/0 via-transparent to-orange-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                  {/* Large background number */}
-                  <div className="absolute -top-6 -right-6 text-[120px] font-black text-foreground/[0.03] group-hover:text-orange-500/[0.05] transition-colors duration-500 pointer-events-none select-none">
-                    {item.kicker}
-                  </div>
-
-                  <div className="relative z-10">
-                    <div className="w-14 h-14 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
-                      {React.createElement(item.icon, {
-                        className: "w-7 h-7 text-orange-500",
-                        strokeWidth: 2,
-                      })}
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <Badge variant="outline" className={`text-xs font-mono ${defect.severityColor}`}>
+                        {defect.severity}
+                      </Badge>
+                      <span className="text-xs font-mono text-muted-foreground">{defect.defectId}</span>
                     </div>
-
-                    <div className="flex items-center gap-3 mb-4">
-                      <span className="text-sm font-bold text-orange-500 tracking-wider">
-                        STEP {item.kicker}
-                      </span>
-                      <div className="h-px flex-1 bg-gradient-to-r from-orange-500/20 to-transparent" />
-                    </div>
-
-                    <h3 className="text-2xl font-bold mb-4 text-foreground group-hover:text-orange-500 transition-colors duration-300">
-                      {item.title}
-                    </h3>
-
-                    <p className="text-foreground/70 text-lg leading-relaxed">
-                      {item.description}
+                    <h3 className="font-bold text-base mb-3 text-foreground">{defect.title}</h3>
+                    <p className="text-xs text-muted-foreground mb-4 leading-relaxed">
+                      {defect.summary}
                     </p>
                   </div>
-                </div>
+                  <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] font-mono text-zinc-400">
+                    <span className="text-emerald-400 font-semibold">// Status:</span>
+                    <br />
+                    {defect.status}
+                  </div>
+                </Card>
               ))}
             </div>
           </div>
         </section>
 
-        {/* --- Security & Control Section --- */}
-        <section className="py-20 sm:py-32 px-4 border-t border-border/40 bg-muted/30">
-          <div className="container w-full max-w-7xl mx-auto px-4 sm:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
-              <div className="order-2 lg:order-1 relative">
-                <div className="w-full aspect-square md:aspect-video lg:aspect-square rounded-[2rem] bg-background border border-border/50 shadow-2xl overflow-hidden relative flex flex-col p-6 sm:p-8">
-                  <div className="absolute top-0 right-0 w-3/4 h-3/4 bg-orange-500/10 rounded-full blur-[80px]" />
-                  <div className="relative z-10 flex items-center gap-4 border-b border-border/50 pb-6 mb-6">
-                    <div className="w-12 h-12 rounded-full bg-green-500/10 flex items-center justify-center shrink-0">
-                      <CheckCircle className="w-6 h-6 text-green-500" />
-                    </div>
-                    <div className="text-left">
-                      <div className="font-bold text-lg text-foreground">
-                        Pull Request Opened
+        {/* --- 4-PHASE TIMELINE --- */}
+        <section className="py-20 sm:py-28 px-4 border-t border-border/40 bg-gradient-to-b from-muted/30 via-background to-muted/10 relative overflow-hidden">
+          <div className="container relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <Badge
+                variant="outline"
+                className="mb-3 text-xs uppercase tracking-wider text-orange-500 border-orange-500/20"
+              >
+                Remediation Lifecycle
+              </Badge>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
+                How <span className="text-orange-500">Auto-Fix</span> Operates
+              </h2>
+              <p className="text-sm sm:text-base text-muted-foreground">
+                Autonomous tracing and remediation that keeps your bug queue empty.
+              </p>
+            </div>
+
+            <div className="relative">
+              <div className="hidden lg:block absolute top-[45px] left-[5%] right-[5%] h-[2px] bg-gradient-to-r from-orange-500/20 via-orange-500/50 to-orange-500/20 -z-0" />
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
+                {achieveItems.map((item, idx) => {
+                  const ItemIcon = item.icon;
+                  return (
+                    <div key={idx} className="flex flex-col items-center text-center group">
+                      <div className="relative mb-5 flex items-center justify-center">
+                        <div className="w-[52px] h-[52px] rounded-2xl bg-background border-2 border-orange-500/30 group-hover:border-orange-500 shadow-md group-hover:shadow-orange-500/20 transition-all duration-300 flex items-center justify-center text-orange-500 group-hover:scale-110">
+                          <ItemIcon className="w-6 h-6" />
+                        </div>
+                        <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-orange-500 text-white font-mono text-[11px] font-bold flex items-center justify-center shadow-sm">
+                          {item.kicker}
+                        </span>
                       </div>
-                      <div className="text-sm text-foreground/60">
-                        walnut-ai created a branch
+
+                      <Card className="w-full h-full p-5 bg-background/80 backdrop-blur-sm border-border/60 group-hover:border-orange-500/30 transition-all duration-300 group-hover:shadow-lg flex flex-col justify-between text-left">
+                        <div>
+                          <span className="text-[10px] font-mono uppercase tracking-wider text-orange-500 font-bold block mb-1">
+                            Phase {item.kicker}
+                          </span>
+                          <CardTitle className="text-base font-bold mb-2 text-foreground group-hover:text-orange-500 transition-colors">
+                            {item.title}
+                          </CardTitle>
+                          <CardDescription className="text-xs leading-relaxed text-muted-foreground">
+                            {item.description}
+                          </CardDescription>
+                        </div>
+
+                        <div className="pt-3 mt-4 border-t border-border/40 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
+                          <span>Stage 0{item.kicker}/04</span>
+                          <span className="text-emerald-500 font-semibold flex items-center gap-1">
+                            ● Automated
+                          </span>
+                        </div>
+                      </Card>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* --- SCOPE OF REMEDIATION (ORANGE BG) --- */}
+        <section className="py-20 sm:py-24 px-4 bg-orange-500 text-white relative overflow-hidden">
+          <div className="absolute top-0 right-1/4 w-[500px] h-[400px] bg-orange-400/25 rounded-full blur-[120px] pointer-events-none -z-0" />
+          <div className="absolute bottom-0 left-1/4 w-[450px] h-[350px] bg-amber-400/20 rounded-full blur-[110px] pointer-events-none -z-0" />
+
+          <div className="container relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <Badge
+                variant="outline"
+                className="mb-3 text-xs uppercase tracking-wider text-white border-white/30 bg-white/10 backdrop-blur-sm"
+              >
+                Comprehensive Coverage
+              </Badge>
+              <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-3 text-white">
+                Supported Remediation Scenarios
+              </h2>
+              <p className="text-sm sm:text-base text-white/90">
+                Fix regressions, boundary errors, missing validation guards, and security leaks.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {[
+                {
+                  title: "Null Pointer & Type Mismatches",
+                  desc: "Resolves missing optional chaining, unhandled exceptions, and runtime crashes.",
+                  badge: "Exceptions",
+                  icon: Bug,
+                  color: "text-rose-600 bg-rose-500/10 border-rose-500/20",
+                },
+                {
+                  title: "Boundary & Payload Validation",
+                  desc: "Patches missing regex sanitizers, string trimmers, and empty payload guards.",
+                  badge: "Validation",
+                  icon: CheckCircle2,
+                  color: "text-emerald-600 bg-emerald-500/10 border-emerald-500/20",
+                },
+                {
+                  title: "Regression Test Auto-Generation",
+                  desc: "Writes a new test asserting the bug never re-occurs before delivering the PR.",
+                  badge: "Test Suite",
+                  icon: Code2,
+                  color: "text-blue-600 bg-blue-500/10 border-blue-500/20",
+                },
+                {
+                  title: "Cross-Service REST Contracts",
+                  desc: "Resolves payload schema drifts between microservice gateways and backend models.",
+                  badge: "Microservices",
+                  icon: GitBranch,
+                  color: "text-purple-600 bg-purple-500/10 border-purple-500/20",
+                },
+                {
+                  title: "Jira & Linear Auto-Close",
+                  desc: "Transitions workboard cards to Done upon PR merge with zero manual ticket updates.",
+                  badge: "Workboards",
+                  icon: Layers,
+                  color: "text-amber-600 bg-amber-500/10 border-amber-500/20",
+                },
+                {
+                  title: "GitLab, GitHub & Bitbucket PRs",
+                  desc: "Employs native Git providers with diff descriptions linking original QA defects.",
+                  badge: "DevOps",
+                  icon: GitPullRequest,
+                  color: "text-orange-600 bg-orange-500/10 border-orange-500/20",
+                },
+              ].map((cap, idx) => {
+                const IconComponent = cap.icon;
+                return (
+                  <div
+                    key={idx}
+                    className="p-6 rounded-2xl bg-white text-zinc-900 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-4">
+                        <div
+                          className={`w-10 h-10 rounded-xl flex items-center justify-center border ${cap.color}`}
+                        >
+                          <IconComponent className="w-5 h-5" />
+                        </div>
+                        <span className="text-[11px] font-semibold tracking-wide uppercase px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-700">
+                          {cap.badge}
+                        </span>
+                      </div>
+                      <h3 className="font-bold text-base mb-2 text-zinc-900">
+                        {cap.title}
+                      </h3>
+                      <p className="text-xs text-zinc-600 leading-relaxed">
+                        {cap.desc}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* --- GOVERNANCE & SAFETY SECTION --- */}
+        <section className="py-20 sm:py-28 px-4 border-t border-border/40 bg-gradient-to-b from-muted/30 via-background to-muted/10 relative overflow-hidden">
+          <div className="container relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+              <div className="relative">
+                <div className="p-6 sm:p-8 rounded-3xl bg-background border border-border/60 shadow-xl">
+                  <div className="flex items-center gap-3 pb-6 border-b border-border/40 mb-6">
+                    <div className="w-10 h-10 rounded-full bg-emerald-500/10 flex items-center justify-center">
+                      <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+                    </div>
+                    <div>
+                      <div className="font-bold text-base text-foreground">
+                        Patch Safety & Verification
+                      </div>
+                      <div className="text-xs text-muted-foreground">
+                        Automated CI sanity testing
                       </div>
                     </div>
                   </div>
-                  <div className="relative z-10 space-y-4">
-                    <div className="h-4 bg-muted rounded-full w-3/4" />
-                    <div className="h-4 bg-muted rounded-full w-1/2" />
-                    <div className="h-4 bg-muted rounded-full w-5/6" />
-                  </div>
-                  <div className="mt-auto relative z-10 flex justify-end gap-3 pt-6 border-t border-border/50">
-                    <div className="px-4 py-2 rounded-lg bg-muted text-sm font-semibold">
-                      Request Changes
+                  <div className="space-y-3 text-xs text-muted-foreground font-mono">
+                    <div className="flex items-center justify-between p-2.5 rounded bg-muted/40">
+                      <span>Regression Suite Status:</span>
+                      <span className="text-emerald-500 font-bold">100% Passing</span>
                     </div>
-                    <div className="px-4 py-2 rounded-lg bg-orange-500 text-white text-sm font-semibold">
-                      Merge Pull Request
+                    <div className="flex items-center justify-between p-2.5 rounded bg-muted/40">
+                      <span>Direct Branch Commit:</span>
+                      <span className="text-rose-500 font-bold">Blocked</span>
+                    </div>
+                    <div className="flex items-center justify-between p-2.5 rounded bg-muted/40">
+                      <span>Pull Request State:</span>
+                      <span className="text-blue-500 font-bold">Review Required</span>
                     </div>
                   </div>
                 </div>
               </div>
-              <div className="order-1 lg:order-2 flex flex-col items-start">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 text-orange-500 text-xs sm:text-sm font-bold tracking-wider uppercase border border-orange-500/20 mb-6">
-                  Zero-Risk Delivery
-                </div>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 leading-tight">
-                  You stay in{" "}
-                  <span className="text-orange-500">complete control.</span>
+
+              <div className="flex flex-col items-start">
+                <Badge
+                  variant="outline"
+                  className="mb-4 text-xs uppercase tracking-wider text-orange-500 border-orange-500/20"
+                >
+                  Quality Governance
+                </Badge>
+                <h2 className="text-3xl sm:text-4xl font-bold mb-4 leading-tight">
+                  Fix defects without{" "}
+                  <span className="text-orange-500">introducing regressions.</span>
                 </h2>
-                <p className="text-lg text-foreground/70 mb-8 leading-relaxed">
-                  WalnutAI never pushes directly to your production branch.
-                  Every fix is submitted as a standard Pull Request on your
-                  existing Git platform. Your team reviews the code, leaves
-                  comments, and merges it just like a contribution from any
-                  other developer.
+                <p className="text-base text-muted-foreground mb-6 leading-relaxed">
+                  Every fix generated by WalnutAI runs through your test suite in an isolated sandbox. Only patches with green test runs are submitted as pull requests.
                 </p>
-                <ul className="space-y-4">
+                <ul className="space-y-3 text-sm">
                   {[
-                    "No auto-merging to main",
-                    "Agent responds to PR review comments",
-                    "Maintains your code style and standards",
-                    "Full audit trail for every fix",
+                    "Isolated feature branch created for each defect",
+                    "Automated regression test runs before PR submission",
+                    "Full diff annotations linking failing steps and screenshots",
+                    "Automatic two-way status sync on merge",
                   ].map((feature, idx) => (
-                    <li key={idx} className="flex items-center gap-3 text-left">
-                      <CheckCircle className="w-5 h-5 text-orange-500 shrink-0" />
-                      <span className="font-semibold text-foreground/80">
-                        {feature}
-                      </span>
+                    <li
+                      key={idx}
+                      className="flex items-center gap-2.5 text-foreground/80 font-medium"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                      <span>{feature}</span>
                     </li>
                   ))}
                 </ul>
@@ -308,54 +532,76 @@ export default function AutoFixDefectsPage() {
           </div>
         </section>
 
-        {/* --- Integrations Section --- */}
-        <section className="py-20 sm:py-32 px-4 border-t border-border/40">
-          <div className="container w-full max-w-7xl mx-auto px-4 sm:px-8 text-center">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-6">
-              Works where you work
-            </h2>
-            <p className="text-lg text-foreground/60 max-w-2xl mx-auto mb-16">
-              Connect WalnutAI to your existing workboards and repositories in
-              minutes. No new tools to learn.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4 sm:gap-8">
-              {["Jira", "Linear", "GitHub", "GitLab", "Bitbucket", "Slack"].map(
-                (integration, idx) => (
-                  <div
-                    key={idx}
-                    className="px-6 py-4 sm:px-8 sm:py-6 rounded-2xl border border-border/50 bg-background shadow-sm hover:shadow-md hover:border-orange-500/30 transition-all font-bold text-lg text-foreground/80 flex items-center justify-center min-w-[140px]"
-                  >
-                    {integration}
-                  </div>
-                ),
-              )}
+        {/* --- FAQ Section --- */}
+        <section className="py-20 sm:py-28 px-4 border-t border-border/40">
+          <div className="container w-full max-w-3xl mx-auto px-4 sm:px-8">
+            <div className="text-center mb-12">
+              <Badge
+                variant="outline"
+                className="mb-3 text-xs uppercase tracking-wider text-orange-500 border-orange-500/20"
+              >
+                FAQ
+              </Badge>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-2">
+                Frequently Asked <span className="text-orange-500">Questions</span>
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                Everything you need to know about WalnutAI defect auto-fix.
+              </p>
             </div>
+            <Accordion className="w-full space-y-3">
+              {faqs.map((faq, idx) => (
+                <AccordionItem
+                  key={idx}
+                  value={`item-${idx}`}
+                  className="border border-border/60 rounded-xl px-5 bg-card/40"
+                >
+                  <AccordionTrigger className="text-left font-semibold text-base py-4 hover:no-underline hover:text-orange-500">
+                    {faq.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-sm text-muted-foreground leading-relaxed pb-4">
+                    {faq.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
           </div>
         </section>
 
-        {/* --- FAQ Section --- */}
-        <section className="py-20 sm:py-32 px-4 border-t border-border/40 bg-muted/30">
-          <div className="container w-full max-w-3xl mx-auto px-4 sm:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-                Frequently Asked{" "}
-                <span className="text-orange-500">Questions</span>
-              </h2>
-            </div>
-            <div className="flex flex-col gap-6">
-              {faqs.map((faq, idx) => (
-                <div
-                  key={idx}
-                  className="bg-background border border-border/50 rounded-2xl p-8 hover:shadow-lg hover:border-orange-500/20 transition-all duration-300"
+        {/* --- CTA SECTION --- */}
+        <section className="py-20 px-4 border-t border-border/40 text-center bg-muted/20">
+          <div className="container mx-auto max-w-3xl px-4">
+            <Badge
+              variant="outline"
+              className="mb-4 text-xs font-semibold border-orange-500/20 text-orange-500"
+            >
+              Zero-Friction Remediation
+            </Badge>
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
+              Fix Defects at Machine Speed
+            </h2>
+            <p className="text-base text-muted-foreground mb-8 max-w-xl mx-auto">
+              Connect your repositories and workboards in minutes. Auto-fix your first defect before sprint close.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <Link href="/signup" className="w-full sm:w-auto">
+                <Button
+                  size="lg"
+                  className="bg-orange-500 hover:bg-orange-600 text-white w-full sm:w-auto h-12 px-8 font-semibold"
                 >
-                  <h3 className="font-bold text-xl mb-4 text-foreground">
-                    {faq.question}
-                  </h3>
-                  <p className="text-foreground/70 text-base leading-relaxed">
-                    {faq.answer}
-                  </p>
-                </div>
-              ))}
+                  Start Free Trial
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </Link>
+              <Link href="/pricing" className="w-full sm:w-auto">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="w-full sm:w-auto h-12 px-8 font-semibold"
+                >
+                  View Pricing
+                </Button>
+              </Link>
             </div>
           </div>
         </section>

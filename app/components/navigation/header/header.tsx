@@ -29,22 +29,47 @@ import {
 import { GROUPS } from "@/app/features/page";
 
 const FEATURE_HREFS: Record<string, string> = {
+  // Requirements Intelligence
   "Intelligence Hub": "/features/intelligence-hub",
+  "intelligence-hub": "/features/intelligence-hub",
   "Code-to-Story": "/features/code-to-story",
+  "code-to-story": "/features/code-to-story",
   "Jira & Azure import": "/features/jira-azure-import",
+  "jira-azure-import": "/features/jira-azure-import",
   "Figma import": "/features/figma-import",
+  "figma-import": "/features/figma-import",
+
+  // Code Generation
   "Cloud Agent": "/features/cloud-agent",
+  "cloud-agent": "/features/cloud-agent",
   "Auto-fix from Workboard": "/features/auto-fix-defects",
+  "auto-fix-defects": "/features/auto-fix-defects",
   "VS Code AI extension": "/features/vscode-extension",
+  "vscode-extension": "/features/vscode-extension",
   "External MCP integration": "/features/mcp-integration",
+  "mcp-integration": "/features/mcp-integration",
+
+  // Test Intelligence
   "AI test case generation": "/features/ai-test-case-generation",
+  "ai-test-case-generation": "/features/ai-test-case-generation",
   "Smart test recording": "/features/smart-test-recording",
+  "smart-test-recording": "/features/smart-test-recording",
   "Traceability matrix": "/features/requirement-traceability-matrix",
+  "requirement-traceability-matrix":
+    "/features/requirement-traceability-matrix",
   "Execution & reporting": "/features/test-execution-reporting",
+  "test-execution-reporting": "/features/test-execution-reporting",
+
+  // Quality & Management Features
   "Gap Analysis": "/features/ai-gap-analysis",
+  "AI Gap Analysis": "/features/ai-gap-analysis",
+  "ai-gap-analysis": "/features/ai-gap-analysis",
   "Analytics & LLM Insights": "/features/analytics-llm-insights",
+  "analytics-llm-insights": "/features/analytics-llm-insights",
   "Multi-Model Config": "/features/multi-model-ai",
+  "multi-model-ai": "/features/multi-model-ai",
   "Access & Audit Logs": "/features/rbac-audit-logs",
+  "rbac-audit-logs": "/features/rbac-audit-logs",
 };
 
 export function Header() {
@@ -68,195 +93,133 @@ export function Header() {
                   Products
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <ul className="grid w-[400px] gap-6 p-6 md:w-[600px] md:grid-cols-2 lg:w-[900px] xl:w-[1280px] xl:max-w-7xl lg:grid-cols-4">
-                    <li>
-                      <NavigationMenuLink
-                        render={
-                          <Link
-                            href="/products/autopilot"
-                            className="group flex flex-col gap-3 outline-none"
-                          />
-                        }
-                      >
-                        <div className="aspect-[1.6] w-full rounded-[10px] bg-orange-500 p-4 relative overflow-hidden flex items-center justify-center">
-                          <div
-                            className="absolute inset-0 opacity-20"
-                            style={{
-                              backgroundImage:
-                                "radial-gradient(circle at 100% 0%, white 0%, transparent 50%), radial-gradient(circle at 0% 100%, white 0%, transparent 50%)",
-                              mixBlendMode: "overlay",
-                            }}
-                          ></div>
-                          <svg
-                            className="absolute inset-0 w-full h-full opacity-30"
-                            viewBox="0 0 100 100"
-                            preserveAspectRatio="none"
+                  <ul className="grid w-[400px] gap-6 p-6 md:w-[640px] md:grid-cols-2 lg:w-[940px] xl:w-[1240px] xl:max-w-7xl lg:grid-cols-4">
+                    {[
+                      {
+                        title: "Autopilot",
+                        href: "/products/autopilot",
+                        badge: "Autonomous",
+                        badgeColor:
+                          "text-orange-500 bg-orange-500/10 border-orange-500/20",
+                        desc: "Autonomous AI agents for executing, triage, and self-healing tests.",
+                        action: "Explore Autopilot",
+                        icon: Bot,
+                        iconColor: "text-orange-500",
+                        gradient: "from-orange-500 via-amber-500 to-orange-600",
+                        hoverBorder: "group-hover:border-orange-500/50",
+                        hoverText: "group-hover:text-orange-500",
+                        glowColor: "group-hover:shadow-orange-500/20",
+                      },
+                      {
+                        title: "Intelligence Hub",
+                        href: "/products/intelligence-hub",
+                        badge: "Knowledge Base",
+                        badgeColor:
+                          "text-blue-500 bg-blue-500/10 border-blue-500/20",
+                        desc: "Centralized test intelligence, flake diagnostics, and failure insights.",
+                        action: "Explore Hub",
+                        icon: BrainCircuit,
+                        iconColor: "text-blue-500",
+                        gradient: "from-blue-600 via-indigo-500 to-cyan-500",
+                        hoverBorder: "group-hover:border-blue-500/50",
+                        hoverText: "group-hover:text-blue-500",
+                        glowColor: "group-hover:shadow-blue-500/20",
+                      },
+                      {
+                        title: "Jira & Azure",
+                        href: "/products/jira-and-azure",
+                        badge: "Integration",
+                        badgeColor:
+                          "text-emerald-500 bg-emerald-500/10 border-emerald-500/20",
+                        desc: "Bi-directional story-to-test mapping and automated requirement sync.",
+                        action: "View Integration",
+                        icon: Kanban,
+                        iconColor: "text-emerald-500",
+                        gradient: "from-emerald-600 via-teal-500 to-green-500",
+                        hoverBorder: "group-hover:border-emerald-500/50",
+                        hoverText: "group-hover:text-emerald-500",
+                        glowColor: "group-hover:shadow-emerald-500/20",
+                      },
+                      {
+                        title: "VS Code",
+                        href: "/products/vs-code",
+                        badge: "IDE Extension",
+                        badgeColor:
+                          "text-purple-500 bg-purple-500/10 border-purple-500/20",
+                        desc: "AST-aware test generation and live agent triage right in your IDE.",
+                        action: "Get Extension",
+                        icon: Code2,
+                        iconColor: "text-purple-500",
+                        gradient:
+                          "from-purple-600 via-violet-500 to-fuchsia-500",
+                        hoverBorder: "group-hover:border-purple-500/50",
+                        hoverText: "group-hover:text-purple-500",
+                        glowColor: "group-hover:shadow-purple-500/20",
+                      },
+                    ].map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <li key={item.title}>
+                          <NavigationMenuLink
+                            render={
+                              <Link
+                                href={item.href}
+                                className={`group flex flex-col gap-3.5 p-3 rounded-xl border border-border/60 bg-card/60 backdrop-blur-md transition-all duration-300 hover:bg-card hover:-translate-y-1 hover:shadow-xl ${item.hoverBorder} ${item.glowColor} outline-none`}
+                              />
+                            }
                           >
-                            <path
-                              d="M0,100 Q50,50 100,0 M0,90 Q50,45 100,-10 M0,80 Q50,40 100,-20 M0,110 Q50,55 100,10 M0,70 Q50,35 100,-30 M0,120 Q50,65 100,20"
-                              stroke="white"
-                              strokeWidth="1"
-                              fill="none"
-                            />
-                          </svg>
-                          <div className="bg-background/95 border border-white/20 dark:border-white/10 backdrop-blur-md rounded-[12px] w-16 h-16 shadow-xl relative z-10 flex items-center justify-center">
-                            <Bot className="text-orange-500 w-8 h-8 drop-shadow-md" />
-                          </div>
-                        </div>
-                        <div className="flex flex-col gap-1.5 mt-1">
-                          <p className="text-[14px] font-semibold text-foreground leading-[1.3]">
-                            Autopilot
-                          </p>
-                          <p className="line-clamp-2 text-[12px] leading-snug text-muted-foreground">
-                            Autonomous AI agents for your codebase.
-                          </p>
-                          <span className="text-[13px] font-medium text-muted-foreground flex items-center gap-1 mt-1 group-hover:text-orange-500 transition-colors">
-                            Explore Autopilot <ChevronRight size={14} />
-                          </span>
-                        </div>
-                      </NavigationMenuLink>
-                    </li>
-                    <li>
-                      <NavigationMenuLink
-                        render={
-                          <Link
-                            href="/products/intelligence-hub"
-                            className="group flex flex-col gap-3 outline-none"
-                          />
-                        }
-                      >
-                        <div className="aspect-[1.6] w-full rounded-[10px] bg-blue-600 p-4 relative overflow-hidden flex items-center justify-center">
-                          <div
-                            className="absolute inset-0 opacity-20"
-                            style={{
-                              backgroundImage:
-                                "radial-gradient(circle at 100% 0%, white 0%, transparent 50%), radial-gradient(circle at 0% 100%, white 0%, transparent 50%)",
-                              mixBlendMode: "overlay",
-                            }}
-                          ></div>
-                          <svg
-                            className="absolute inset-0 w-full h-full opacity-30"
-                            viewBox="0 0 100 100"
-                            preserveAspectRatio="none"
-                          >
-                            <path
-                              d="M0,100 Q50,50 100,0 M0,90 Q50,45 100,-10 M0,80 Q50,40 100,-20 M0,110 Q50,55 100,10 M0,70 Q50,35 100,-30 M0,120 Q50,65 100,20"
-                              stroke="white"
-                              strokeWidth="1"
-                              fill="none"
-                            />
-                          </svg>
-                          <div className="bg-background/95 border border-white/20 dark:border-white/10 backdrop-blur-md rounded-[12px] w-16 h-16 shadow-xl relative z-10 flex items-center justify-center">
-                            <BrainCircuit className="text-blue-600 w-8 h-8 drop-shadow-md" />
-                          </div>
-                        </div>
-                        <div className="flex flex-col gap-1.5 mt-1">
-                          <p className="text-[14px] font-semibold text-foreground leading-[1.3]">
-                            Intelligence Hub
-                          </p>
-                          <p className="line-clamp-2 text-[12px] leading-snug text-muted-foreground">
-                            Centralized AI knowledge base.
-                          </p>
-                          <span className="text-[13px] font-medium text-muted-foreground flex items-center gap-1 mt-1 group-hover:text-blue-600 transition-colors">
-                            Explore Hub <ChevronRight size={14} />
-                          </span>
-                        </div>
-                      </NavigationMenuLink>
-                    </li>
-                    <li>
-                      <NavigationMenuLink
-                        render={
-                          <Link
-                            href="/products/jira-and-azure"
-                            className="group flex flex-col gap-3 outline-none"
-                          />
-                        }
-                      >
-                        <div className="aspect-[1.6] w-full rounded-[10px] bg-green-600 p-4 relative overflow-hidden flex items-center justify-center">
-                          <div
-                            className="absolute inset-0 opacity-20"
-                            style={{
-                              backgroundImage:
-                                "radial-gradient(circle at 100% 0%, white 0%, transparent 50%), radial-gradient(circle at 0% 100%, white 0%, transparent 50%)",
-                              mixBlendMode: "overlay",
-                            }}
-                          ></div>
-                          <svg
-                            className="absolute inset-0 w-full h-full opacity-30"
-                            viewBox="0 0 100 100"
-                            preserveAspectRatio="none"
-                          >
-                            <path
-                              d="M0,100 Q50,50 100,0 M0,90 Q50,45 100,-10 M0,80 Q50,40 100,-20 M0,110 Q50,55 100,10 M0,70 Q50,35 100,-30 M0,120 Q50,65 100,20"
-                              stroke="white"
-                              strokeWidth="1"
-                              fill="none"
-                            />
-                          </svg>
-                          <div className="bg-background/95 border border-white/20 dark:border-white/10 backdrop-blur-md rounded-[12px] w-16 h-16 shadow-xl relative z-10 flex items-center justify-center">
-                            <Kanban className="text-green-600 w-8 h-8 drop-shadow-md" />
-                          </div>
-                        </div>
-                        <div className="flex flex-col gap-1.5 mt-1">
-                          <p className="text-[14px] font-semibold text-foreground leading-[1.3]">
-                            Jira & Azure
-                          </p>
-                          <p className="line-clamp-2 text-[12px] leading-snug text-muted-foreground">
-                            Seamless project management integration.
-                          </p>
-                          <span className="text-[13px] font-medium text-muted-foreground flex items-center gap-1 mt-1 group-hover:text-green-600 transition-colors">
-                            View Integration <ChevronRight size={14} />
-                          </span>
-                        </div>
-                      </NavigationMenuLink>
-                    </li>
-                    <li>
-                      <NavigationMenuLink
-                        render={
-                          <Link
-                            href="/products/vs-code"
-                            className="group flex flex-col gap-3 outline-none"
-                          />
-                        }
-                      >
-                        <div className="aspect-[1.6] w-full rounded-[10px] bg-purple-600 p-4 relative overflow-hidden flex items-center justify-center">
-                          <div
-                            className="absolute inset-0 opacity-20"
-                            style={{
-                              backgroundImage:
-                                "radial-gradient(circle at 100% 0%, white 0%, transparent 50%), radial-gradient(circle at 0% 100%, white 0%, transparent 50%)",
-                              mixBlendMode: "overlay",
-                            }}
-                          ></div>
-                          <svg
-                            className="absolute inset-0 w-full h-full opacity-30"
-                            viewBox="0 0 100 100"
-                            preserveAspectRatio="none"
-                          >
-                            <path
-                              d="M0,100 Q50,50 100,0 M0,90 Q50,45 100,-10 M0,80 Q50,40 100,-20 M0,110 Q50,55 100,10 M0,70 Q50,35 100,-30 M0,120 Q50,65 100,20"
-                              stroke="white"
-                              strokeWidth="1"
-                              fill="none"
-                            />
-                          </svg>
-                          <div className="bg-background/95 border border-white/20 dark:border-white/10 backdrop-blur-md rounded-[12px] w-16 h-16 shadow-xl relative z-10 flex items-center justify-center">
-                            <Code2 className="text-purple-600 w-8 h-8 drop-shadow-md" />
-                          </div>
-                        </div>
-                        <div className="flex flex-col gap-1.5 mt-1">
-                          <p className="text-[14px] font-semibold text-foreground leading-[1.3]">
-                            VS Code
-                          </p>
-                          <p className="line-clamp-2 text-[12px] leading-snug text-muted-foreground">
-                            IDE extension for developer workflows.
-                          </p>
-                          <span className="text-[13px] font-medium text-muted-foreground flex items-center gap-1 mt-1 group-hover:text-purple-600 transition-colors">
-                            Get Extension <ChevronRight size={14} />
-                          </span>
-                        </div>
-                      </NavigationMenuLink>
-                    </li>
+                            {/* Card Visual Banner */}
+                            <div
+                              className={`aspect-[1.7] w-full rounded-lg bg-gradient-to-br ${item.gradient} p-4 relative overflow-hidden flex items-center justify-center shadow-inner`}
+                            >
+                              <div
+                                className="absolute inset-0 opacity-25"
+                                style={{
+                                  backgroundImage:
+                                    "radial-gradient(circle at 100% 0%, white 0%, transparent 60%), radial-gradient(circle at 0% 100%, white 0%, transparent 60%)",
+                                  mixBlendMode: "overlay",
+                                }}
+                              />
+                              {/* Grid pattern overlay */}
+                              <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff15_1px,transparent_1px),linear-gradient(to_bottom,#ffffff15_1px,transparent_1px)] bg-[size:14px_14px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
+
+                              {/* Center Floating Icon Pill */}
+                              <div className="bg-background/95 border border-white/20 dark:border-white/10 backdrop-blur-md rounded-xl w-14 h-14 shadow-2xl relative z-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                                <Icon
+                                  className={`${item.iconColor} w-7 h-7 drop-shadow-md`}
+                                />
+                              </div>
+                            </div>
+
+                            {/* Card Info Content */}
+                            <div className="flex flex-col gap-1.5 px-1">
+                              <div className="flex items-center justify-between gap-2">
+                                <p className="text-[14px] font-semibold text-foreground tracking-tight">
+                                  {item.title}
+                                </p>
+                                <span
+                                  className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${item.badgeColor}`}
+                                >
+                                  {item.badge}
+                                </span>
+                              </div>
+                              <p className="line-clamp-2 text-[12px] leading-relaxed text-muted-foreground">
+                                {item.desc}
+                              </p>
+                              <span
+                                className={`text-[12px] font-semibold text-foreground/80 flex items-center gap-1 mt-1 transition-colors ${item.hoverText}`}
+                              >
+                                {item.action}
+                                <ChevronRight
+                                  size={13}
+                                  className="transition-transform group-hover:translate-x-0.5"
+                                />
+                              </span>
+                            </div>
+                          </NavigationMenuLink>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </NavigationMenuContent>
               </NavigationMenuItem>
@@ -383,7 +346,7 @@ export function Header() {
                       },
                       {
                         title: "Docs",
-                        href: "/docs",
+                        href: "https://docs.walnutai.ai/",
                         desc: "Explore our guides and API reference.",
                         icon: BookOpen,
                         color: "text-blue-500",
@@ -609,7 +572,7 @@ export function Header() {
               <h4 className="font-semibold text-foreground">Resources</h4>
               {[
                 { title: "Changelog", href: "/changelog" },
-                { title: "Docs", href: "/docs" },
+                { title: "Docs", href: "https://docs.walnutai.ai/" },
                 { title: "Integrations", href: "/integrations" },
                 { title: "Blog", href: "/blog" },
                 { title: "Reports", href: "/reports" },
