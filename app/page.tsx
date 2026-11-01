@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
+import { RibbonBackground } from "@/components/RibbonBackground";
 
 const coverageItems = [
   "Requirements",
@@ -109,8 +110,11 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground overflow-hidden">
-      <main className="flex-1">
+    <div className="relative min-h-screen flex flex-col bg-transparent text-foreground overflow-hidden">
+      {/* Full-width Ribbon Animation Background */}
+      <RibbonBackground className="opacity-[0.12]" />
+
+      <main className="flex-1 relative z-10">
         {/* --- Hero Section --- */}
         <section className="relative min-h-[100dvh] pt-12 pb-8 md:pt-16 md:pb-12 lg:pt-20 lg:pb-16 px-4 flex justify-center items-center">
           {/* Background Decorative Blobs */}
@@ -156,7 +160,7 @@ export default function Home() {
                   href="https://www.youtube.com/@walnutai_ai"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full sm:w-auto items-center justify-center px-8 py-4 rounded-full bg-background border border-border text-foreground font-semibold text-lg hover:bg-muted transition-colors"
+                  className="inline-flex w-full sm:w-auto items-center justify-center px-8 py-4 rounded-full bg-transparent border border-border text-foreground font-semibold text-lg hover:bg-muted transition-colors"
                 >
                   <svg
                     className="w-5 h-5 mr-2 text-foreground/70"
@@ -458,7 +462,7 @@ export default function Home() {
               </div>
 
               {/* Right Side: Active Content Display */}
-              <div className="w-full lg:w-[65%] bg-background/90 backdrop-blur-md border border-border/50 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden h-full flex flex-col justify-center">
+              <div className="w-full lg:w-[65%] bg-transparent/90 backdrop-blur-md border border-border/50 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden h-full flex flex-col justify-center">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeAchieveTab}
@@ -518,7 +522,7 @@ export default function Home() {
             {/* Categorized Tech Stack Bento Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
               {/* Category 1: AI & Agentic Core */}
-              <div className="rounded-2xl border border-border/60 bg-background/80 backdrop-blur-sm p-6 shadow-sm hover:shadow-md hover:border-orange-500/30 transition-all duration-300 flex flex-col justify-between group">
+              <div className="rounded-2xl border border-border/60 bg-transparent/80 backdrop-blur-sm p-6 shadow-sm hover:shadow-md hover:border-orange-500/30 transition-all duration-300 flex flex-col justify-between group">
                 <div>
                   <div className="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                     <Sparkles className="w-5 h-5" />
@@ -546,7 +550,7 @@ export default function Home() {
               </div>
 
               {/* Category 2: Async Streaming & Queueing */}
-              <div className="rounded-2xl border border-border/60 bg-background/80 backdrop-blur-sm p-6 shadow-sm hover:shadow-md hover:border-blue-500/30 transition-all duration-300 flex flex-col justify-between group">
+              <div className="rounded-2xl border border-border/60 bg-transparent/80 backdrop-blur-sm p-6 shadow-sm hover:shadow-md hover:border-blue-500/30 transition-all duration-300 flex flex-col justify-between group">
                 <div>
                   <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                     <Workflow className="w-5 h-5" />
@@ -572,7 +576,7 @@ export default function Home() {
               </div>
 
               {/* Category 3: Data & Traceability Engine */}
-              <div className="rounded-2xl border border-border/60 bg-background/80 backdrop-blur-sm p-6 shadow-sm hover:shadow-md hover:border-emerald-500/30 transition-all duration-300 flex flex-col justify-between group">
+              <div className="rounded-2xl border border-border/60 bg-transparent/80 backdrop-blur-sm p-6 shadow-sm hover:shadow-md hover:border-emerald-500/30 transition-all duration-300 flex flex-col justify-between group">
                 <div>
                   <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                     <Database className="w-5 h-5" />
@@ -600,7 +604,7 @@ export default function Home() {
               </div>
 
               {/* Category 4: Cloud & Sandboxed Execution */}
-              <div className="rounded-2xl border border-border/60 bg-background/80 backdrop-blur-sm p-6 shadow-sm hover:shadow-md hover:border-indigo-500/30 transition-all duration-300 flex flex-col justify-between group">
+              <div className="rounded-2xl border border-border/60 bg-transparent/80 backdrop-blur-sm p-6 shadow-sm hover:shadow-md hover:border-indigo-500/30 transition-all duration-300 flex flex-col justify-between group">
                 <div>
                   <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                     <Cloud className="w-5 h-5" />
@@ -643,7 +647,7 @@ export default function Home() {
               ].map((item) => (
                 <span
                   key={item}
-                  className="px-3 py-1 rounded-full text-xs font-medium bg-background/90 border border-border/60 text-muted-foreground hover:text-foreground transition-colors shadow-2xs"
+                  className="px-3 py-1 rounded-full text-xs font-medium bg-transparent/90 border border-border/60 text-muted-foreground hover:text-foreground transition-colors shadow-2xs"
                 >
                   {item}
                 </span>

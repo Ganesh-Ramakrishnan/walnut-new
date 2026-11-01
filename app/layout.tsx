@@ -5,15 +5,26 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import { Header } from "./components/navigation/header/header";
 import { Footer } from "./components/navigation/footer/footer";
 import { ThemeProvider } from "@/components/theme-provider";
+import { RibbonBackground } from "@/components/RibbonBackground";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.walnutai.ai";
+
 export const metadata: Metadata = {
-  title: "AI Software Development Platform",
-  description: "Build intelligent applications with ease",
+  metadataBase: new URL(siteUrl),
+  title: {
+    template: "%s | WalnutAI",
+    default: "WalnutAI | Autonomous Quality Engineering & AI SDLC Platform",
+  },
+  description:
+    "WalnutAI connects your entire SDLC with AI agents that generate tests, detect code gaps, engineer requirements, and automate releases.",
+  alternates: {
+    canonical: "/",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -36,7 +47,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         />
         {/* End Google Tag Manager */}
       </head>
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col relative">
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe
@@ -52,9 +63,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           defaultTheme="light"
           disableTransitionOnChange
         >
-          <Header />
-          {children}
-          <Footer />
+          {/* Site-wide full-screen animated background (12% opacity) */}
+          <RibbonBackground />
+
+          <div className="relative z-10 flex flex-col min-h-screen">
+            <Header />
+            <div className="flex-1">{children}</div>
+            <Footer />
+          </div>
         </ThemeProvider>
       </body>
     </html>

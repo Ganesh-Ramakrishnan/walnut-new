@@ -121,7 +121,7 @@ export default function CodeToStoryPage() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground overflow-hidden">
+    <div className="min-h-screen flex flex-col bg-transparent text-foreground overflow-hidden">
       <main className="flex-1">
         {/* --- Hero Section --- */}
         <section className="relative min-h-[90dvh] pt-20 pb-16 px-4 flex justify-center items-center">

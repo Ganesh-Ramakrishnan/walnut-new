@@ -4,6 +4,9 @@ export const metadata: Metadata = {
   title: "Smart Test Recording | WalnutAI",
   description:
     "Record real user actions in browser sessions and automatically convert them into maintainable, selector-resilient Playwright & Cypress test suites.",
+  alternates: {
+    canonical: "/features/smart-test-recording",
+  },
 };
 
 export default function SmartTestRecordingLayout({

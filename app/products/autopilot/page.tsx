@@ -293,7 +293,7 @@ const TerminalAnimation = () => {
 
 export default function AutopilotPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-hidden">
+    <div className="min-h-screen bg-transparent text-foreground overflow-hidden">
       {/* --- HERO SECTION --- */}
       <section className="relative min-h-[calc(100vh-4rem)] lg:min-h-[90vh] py-12 lg:py-0 px-4 sm:px-6 lg:px-8 flex items-center justify-center overflow-hidden">
         <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange-500/15 rounded-full blur-[140px] -z-10 pointer-events-none" />
@@ -657,7 +657,7 @@ export default function AutopilotPage() {
               return (
                 <Card
                   key={idx}
-                  className="p-6 bg-background/80 backdrop-blur-sm border-border/60 hover:border-orange-500/30 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between"
+                  className="p-6 bg-transparent/80 backdrop-blur-sm border-border/60 hover:border-orange-500/30 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between"
                 >
                   <CardHeader className="p-0 gap-3 mb-3">
                     <div className="flex items-center justify-between">

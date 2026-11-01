@@ -732,7 +732,7 @@ export default function ChangelogPage() {
   });
 
   return (
-    <main className="flex flex-col min-h-screen pt-24 pb-20 relative overflow-hidden bg-background">
+    <main className="flex flex-col min-h-screen pt-24 pb-20 relative overflow-hidden bg-transparent">
       {/* Background decorations */}
       <div className="absolute top-0 inset-x-0 h-[450px] bg-gradient-to-b from-orange-500/10 via-background to-transparent -z-10 pointer-events-none" />
       <div className="absolute top-10 right-0 -mr-32 w-96 h-96 bg-orange-500/15 rounded-full blur-3xl opacity-60 pointer-events-none" />

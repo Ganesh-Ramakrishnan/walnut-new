@@ -4,6 +4,9 @@ export const metadata: Metadata = {
   title: "Requirements Traceability Matrix (RTM) | WalnutAI",
   description:
     "Interactive D3.js visualization mapping Epic to Feature, Story, Test Case, and Defect relationships automatically as your project evolves.",
+  alternates: {
+    canonical: "/features/requirement-traceability-matrix",
+  },
 };
 
 export default function RTMLayout({

@@ -11,7 +11,7 @@ export function Footer() {
           >
             WalnutAI
           </Link>
-          <p className="text-foreground/60 text-sm mb-6 leading-relaxed">
+          <p className="text-foreground/60 text-sm font-semibold mb-6 leading-relaxed">
             From intent to release. Built fast. Miss Nothing.
           </p>
           <div className="flex gap-4">
@@ -62,105 +62,105 @@ export function Footer() {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-16 w-full">
           <div className="flex flex-col gap-4">
-            <h3 className="font-bold text-sm tracking-widest text-foreground">
+            <h3 className="font-bold text-sm font-semibold tracking-widest text-foreground">
               PRODUCT
             </h3>
             <Link
               href="/features"
-              className="text-sm text-foreground/60 hover:text-orange-500 transition-colors"
+              className="text-sm font-semibold text-foreground/60 hover:text-orange-500 transition-colors"
             >
               Features
             </Link>
             <Link
               href="/pricing"
-              className="text-sm text-foreground/60 hover:text-orange-500 transition-colors"
+              className="text-sm font-semibold text-foreground/60 hover:text-orange-500 transition-colors"
             >
               Pricing
             </Link>
             <Link
               href="/integrations"
-              className="text-sm text-foreground/60 hover:text-orange-500 transition-colors"
+              className="text-sm font-semibold text-foreground/60 hover:text-orange-500 transition-colors"
             >
               Integrations
             </Link>
             <Link
               href="/compare"
-              className="text-sm text-foreground/60 hover:text-orange-500 transition-colors"
+              className="text-sm font-semibold text-foreground/60 hover:text-orange-500 transition-colors"
             >
               Compare
             </Link>
             <Link
               href="/changelog"
-              className="text-sm text-foreground/60 hover:text-orange-500 transition-colors"
+              className="text-sm font-semibold text-foreground/60 hover:text-orange-500 transition-colors"
             >
               Changelog
             </Link>
           </div>
           <div className="flex flex-col gap-4">
-            <h3 className="font-bold text-sm tracking-widest text-foreground">
+            <h3 className="font-bold text-sm font-semibold tracking-widest text-foreground">
               COMPANY
             </h3>
             <Link
               href="/about"
-              className="text-sm text-foreground/60 hover:text-orange-500 transition-colors"
+              className="text-sm font-semibold text-foreground/60 hover:text-orange-500 transition-colors"
             >
               About
             </Link>
             <Link
               href="/blog"
-              className="text-sm text-foreground/60 hover:text-orange-500 transition-colors"
+              className="text-sm font-semibold text-foreground/60 hover:text-orange-500 transition-colors"
             >
               Blog
             </Link>
             <Link
               href="/careers"
-              className="text-sm text-foreground/60 hover:text-orange-500 transition-colors"
+              className="text-sm font-semibold text-foreground/60 hover:text-orange-500 transition-colors"
             >
               Careers
             </Link>
             <Link
               href="/contact"
-              className="text-sm text-foreground/60 hover:text-orange-500 transition-colors"
+              className="text-sm font-semibold text-foreground/60 hover:text-orange-500 transition-colors"
             >
               Contact
             </Link>
           </div>
           <div className="flex flex-col gap-4">
-            <h3 className="font-bold text-sm tracking-widest text-foreground">
+            <h3 className="font-bold text-sm font-semibold tracking-widest text-foreground">
               RESOURCES
             </h3>
             <Link
               href="https://docs.walnutai.ai/"
-              className="text-sm text-foreground/60 hover:text-orange-500 transition-colors"
+              className="text-sm font-semibold text-foreground/60 hover:text-orange-500 transition-colors"
             >
               Documentation
             </Link>
             <Link
               href="/community"
-              className="text-sm text-foreground/60 hover:text-orange-500 transition-colors"
+              className="text-sm font-semibold text-foreground/60 hover:text-orange-500 transition-colors"
             >
               Community
             </Link>
           </div>
           <div className="flex flex-col gap-4">
-            <h3 className="font-bold text-sm tracking-widest text-foreground">
+            <h3 className="font-bold text-sm font-semibold tracking-widest text-foreground">
               LEGAL
             </h3>
             <Link
               href="/privacy-policy"
-              className="text-sm text-foreground/60 hover:text-orange-500 transition-colors"
+              className="text-sm font-semibold text-foreground/60 hover:text-orange-500 transition-colors"
             >
               Privacy Policy
             </Link>
             <Link
               href="/terms-and-conditions"
-              className="text-sm text-foreground/60 hover:text-orange-500 transition-colors"
+              className="text-sm font-semibold text-foreground/60 hover:text-orange-500 transition-colors"
             >
               Terms & Conditions
             </Link>
             <Link
               href="/security"
-              className="text-sm text-foreground/60 hover:text-orange-500 transition-colors"
+              className="text-sm font-semibold text-foreground/60 hover:text-orange-500 transition-colors"
             >
               Security Policy
             </Link>

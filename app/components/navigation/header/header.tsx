@@ -80,7 +80,7 @@ export function Header() {
       <div className="container flex h-14 items-center justify-between px-4 sm:px-8 max-w-7xl mx-auto relative">
         <div className="flex items-center gap-6 md:gap-8">
           <Link href="/" className="flex items-center space-x-2">
-            <span className="font-semibold text-lg">WalnutAI</span>
+            <span className="font-semibold text-lg">Walnut AI</span>
           </Link>
         </div>
 

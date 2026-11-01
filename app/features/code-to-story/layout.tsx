@@ -4,6 +4,9 @@ export const metadata: Metadata = {
   title: "Code-to-Story Reverse Engineering | WalnutAI",
   description:
     "Reverse engineer existing codebases into structured user stories, acceptance criteria, and architecture documentation automatically.",
+  alternates: {
+    canonical: "/features/code-to-story",
+  },
 };
 
 export default function CodeToStoryLayout({

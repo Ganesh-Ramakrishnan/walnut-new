@@ -23,7 +23,7 @@ import {
 
 export default function ReportsPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground">
+    <div className="flex flex-col min-h-screen bg-transparent text-foreground">
       {/* Background Decorative Blur */}
       <div className="absolute top-20 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[350px] opacity-20 pointer-events-none blur-[120px] bg-gradient-to-tr from-orange-500/40 via-amber-500/20 to-orange-600/40 rounded-full" />
 

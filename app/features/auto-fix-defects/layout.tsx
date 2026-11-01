@@ -4,6 +4,9 @@ export const metadata: Metadata = {
   title: "Auto-Fix Defects | WalnutAI",
   description:
     "Autonomous defect remediation. WalnutAI detects test failures, localizes root causes, and generates verified code fixes with regression testing.",
+  alternates: {
+    canonical: "/features/auto-fix-defects",
+  },
 };
 
 export default function AutoFixDefectsLayout({

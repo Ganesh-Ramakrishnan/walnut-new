@@ -343,7 +343,7 @@ export const SOLO = [
 
 export default function WalnutAIBento() {
   return (
-    <div className="min-h-screen w-full bg-background text-foreground">
+    <div className="min-h-screen w-full bg-transparent text-foreground">
       {/* ---------------- Hero Section ---------------- */}
       <section className="mx-auto max-w-6xl px-6 py-16 md:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">

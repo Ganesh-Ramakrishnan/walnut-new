@@ -15,11 +15,40 @@ export async function GET(req: NextRequest) {
   const cat = (searchParams.get("cat") || "").trim();
   const q = (searchParams.get("q") || "").trim().toLowerCase();
 
-  try {
-    if (!process.env.MONGODB_URI) {
-      throw new Error("MONGODB_URI not defined");
+  // If MONGODB_URI is not set, silently serve fallback mock posts
+  if (!process.env.MONGODB_URI) {
+    let filtered = [...blogPosts];
+
+    if (cat && cat.toLowerCase() !== "latest" && cat.toLowerCase() !== "all") {
+      filtered = filtered.filter(
+        (p) => p.category.toLowerCase() === cat.toLowerCase()
+      );
     }
 
+    if (q) {
+      filtered = filtered.filter(
+        (p) =>
+          p.title.toLowerCase().includes(q) ||
+          p.excerpt.toLowerCase().includes(q) ||
+          (p.tags && p.tags.some((t) => t.toLowerCase().includes(q)))
+      );
+    }
+
+    const total = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total / limit));
+    const safePage = Math.min(page, totalPages);
+    const paginated = filtered.slice((safePage - 1) * limit, safePage * limit);
+
+    return NextResponse.json({
+      posts: paginated,
+      total,
+      page: safePage,
+      limit,
+      totalPages,
+    });
+  }
+
+  try {
     await connectDB();
 
     if (searchParams.get("all") === "1") {
@@ -66,7 +95,7 @@ export async function GET(req: NextRequest) {
       totalPages,
     });
   } catch (error) {
-    console.warn("MongoDB unavailable in /api/blogs, falling back to static posts:", error);
+    console.warn("MongoDB query failed, falling back to static posts:", error);
 
     // Fallback gracefully to static data
     let filtered = [...blogPosts];

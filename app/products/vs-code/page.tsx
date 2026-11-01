@@ -374,7 +374,7 @@ const VSCodeAnimation = () => {
 
 export default function VSCodeExtensionPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-hidden">
+    <div className="min-h-screen bg-transparent text-foreground overflow-hidden">
       {/* --- HERO SECTION (Viewport Fitting) --- */}
       <section className="relative min-h-[calc(100vh-4rem)] lg:min-h-[90vh] py-12 lg:py-0 px-4 sm:px-6 lg:px-8 flex items-center justify-center overflow-hidden">
         <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange-600/15 rounded-full blur-[140px] -z-10 pointer-events-none" />
@@ -772,7 +772,7 @@ export default function VSCodeExtensionPage() {
                   >
                     {/* Stepper Node */}
                     <div className="relative mb-5 flex items-center justify-center">
-                      <div className="w-[52px] h-[52px] rounded-2xl bg-background border-2 border-orange-500/30 group-hover:border-orange-500 shadow-md group-hover:shadow-orange-500/20 transition-all duration-300 flex items-center justify-center text-orange-500 group-hover:scale-110">
+                      <div className="w-[52px] h-[52px] rounded-2xl bg-transparent border-2 border-orange-500/30 group-hover:border-orange-500 shadow-md group-hover:shadow-orange-500/20 transition-all duration-300 flex items-center justify-center text-orange-500 group-hover:scale-110">
                         <StepIcon className="w-6 h-6" />
                       </div>
                       <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-orange-500 text-white font-mono text-[11px] font-bold flex items-center justify-center shadow-sm">
@@ -781,7 +781,7 @@ export default function VSCodeExtensionPage() {
                     </div>
 
                     {/* Step Card */}
-                    <Card className="w-full h-full p-5 bg-background/80 backdrop-blur-sm border-border/60 group-hover:border-orange-500/30 transition-all duration-300 group-hover:shadow-lg flex flex-col justify-between text-left">
+                    <Card className="w-full h-full p-5 bg-transparent/80 backdrop-blur-sm border-border/60 group-hover:border-orange-500/30 transition-all duration-300 group-hover:shadow-lg flex flex-col justify-between text-left">
                       <div>
                         <span className="text-[10px] font-mono uppercase tracking-wider text-orange-500 font-bold block mb-1">
                           Step {step.num} · {step.phase}
@@ -838,7 +838,7 @@ export default function VSCodeExtensionPage() {
               return (
                 <Card
                   key={idx}
-                  className="p-6 bg-background/80 backdrop-blur-sm border-border/60 hover:border-orange-500/30 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between"
+                  className="p-6 bg-transparent/80 backdrop-blur-sm border-border/60 hover:border-orange-500/30 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between"
                 >
                   <CardHeader className="p-0 gap-3 mb-3">
                     <div className="flex items-center justify-between">

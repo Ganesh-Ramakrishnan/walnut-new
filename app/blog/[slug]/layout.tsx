@@ -59,6 +59,39 @@ export async function generateMetadata({
   };
 }
 
-export default function BlogPostLayout({ children }: BlogPostLayoutProps) {
-  return <>{children}</>;
+export default async function BlogPostLayout({
+  children,
+  params,
+}: BlogPostLayoutProps) {
+  const { slug } = await params;
+  const post = await getPostBySlugFromDB(slug);
+
+  const hasFaqs = post?.faqs && post.faqs.length > 0;
+
+  const faqSchema = hasFaqs
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: post!.faqs!.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      }
+    : null;
+
+  return (
+    <>
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
+      {children}
+    </>
+  );
 }

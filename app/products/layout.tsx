@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Products | WalnutAI",
   description: "Explore our suite of AI-powered tools.",
+  alternates: {
+    canonical: "/products",
+  },
 };
 
 export default function ProductsLayout({

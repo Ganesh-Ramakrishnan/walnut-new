@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Intelligence Hub | WalnutAI",
   description: "AI-Powered Insights for Intelligent Decision-Making",
+  alternates: {
+    canonical: "/products/intelligence-hub",
+  },
 };
 
 export default function AutopilotLayout({

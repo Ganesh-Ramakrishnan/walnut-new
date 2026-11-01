@@ -4,6 +4,9 @@ export const metadata: Metadata = {
   title: "Jira & Azure DevOps Import | WalnutAI",
   description:
     "Synchronize stories and requirements bidirectionally with Jira and Azure DevOps. Custom field mapping with zero manual re-entry.",
+  alternates: {
+    canonical: "/features/jira-azure-import",
+  },
 };
 
 export default function JiraAzureImportLayout({

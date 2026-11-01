@@ -4,6 +4,9 @@ export const metadata: Metadata = {
   title: "Test Execution & Reporting | WalnutAI",
   description:
     "Unified test execution metrics, automated pass/fail rollups, and flaky test detection across unit, integration, and E2E pipelines.",
+  alternates: {
+    canonical: "/features/test-execution-reporting",
+  },
 };
 
 export default function TestExecutionReportingLayout({
