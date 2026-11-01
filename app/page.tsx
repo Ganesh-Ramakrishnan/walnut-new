@@ -119,20 +119,6 @@ export default function Home() {
           <div className="container relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-12 items-center">
             {/* Left Column: Copy & CTAs */}
             <div className="flex flex-col items-start text-left">
-              <Link
-                href="/hackathon"
-                className="inline-flex items-start sm:items-center gap-2 px-4 py-2 sm:py-1.5 rounded-2xl sm:rounded-full bg-black text-white text-xs sm:text-sm font-medium border border-transparent hover:bg-gray-900 transition-colors mb-6 text-left leading-relaxed sm:leading-normal max-w-full"
-              >
-                <span className="flex-1">
-                  Hackathon 26–27 September 2026{" "}
-                  <span className="inline-block sm:inline mx-1">·</span> ₹1
-                  Lakh+ prize pool
-                  <span className="font-semibold underline ml-1 whitespace-nowrap block mt-1 sm:mt-0 sm:inline">
-                    Register now &rarr;
-                  </span>
-                </span>
-              </Link>
-
               <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-orange-500">
                 AI-Powered SDLC Automation
               </h1>
