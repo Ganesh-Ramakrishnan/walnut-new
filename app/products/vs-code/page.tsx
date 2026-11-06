@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatedHeading } from "@/components/AnimatedHeading";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -391,12 +392,12 @@ export default function VSCodeExtensionPage() {
               VS Code Extension
             </Badge>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-5 leading-[1.1]">
+            <AnimatedHeading as="h1" className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-5 leading-[1.1]">
               Your AI Coding Assistant <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-amber-400 to-orange-600 drop-shadow-sm">
                 Lives in VS Code Now.
               </span>
-            </h1>
+            </AnimatedHeading>
 
             <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed">
               Ask, Plan, and Agent modes directly in your IDE. Query your

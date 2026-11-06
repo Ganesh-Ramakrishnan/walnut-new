@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatedHeading } from "@/components/AnimatedHeading";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -356,12 +357,12 @@ export default function JiraAndAzurePage() {
               Jira & Azure DevOps Integration
             </Badge>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-5 leading-[1.1]">
+            <AnimatedHeading as="h1" className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-5 leading-[1.1]">
               Sync Stories Automatically. <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-orange-400 to-amber-500 drop-shadow-sm">
                 Your Stories Are Already There.
               </span>
-            </h1>
+            </AnimatedHeading>
 
             <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed">
               Import user stories and work items from Jira or Azure DevOps with

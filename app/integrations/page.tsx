@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatedHeading } from "@/components/AnimatedHeading";
 import React from "react";
 import Link from "next/link";
 import {
@@ -102,9 +103,9 @@ export default function IntegrationsPage() {
           <div className="inline-flex items-center justify-center p-3 bg-orange-500/10 text-orange-600 rounded-2xl mb-6">
             <Puzzle className="w-8 h-8" />
           </div>
-          <h1 className="text-sm font-semibold tracking-wide text-orange-500 uppercase mb-3">
+          <AnimatedHeading as="h1" className="text-sm font-semibold tracking-wide text-orange-500 uppercase mb-3">
             Integrations
-          </h1>
+          </AnimatedHeading>
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6 text-foreground">
             Integrations for all your needs
           </h2>

@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatedHeading } from "@/components/AnimatedHeading";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -40,10 +41,10 @@ export default function VSCodeExtensionPage() {
               Developer Tooling
             </div>
 
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6">
+            <AnimatedHeading as="h1" className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6">
               AI Coding Assistant.{" "}
               <span className="text-orange-500">Right Inside VS Code.</span>
-            </h1>
+            </AnimatedHeading>
 
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-8 max-w-xl">
               Write, debug, and heal tests directly within your editor. WalnutAI

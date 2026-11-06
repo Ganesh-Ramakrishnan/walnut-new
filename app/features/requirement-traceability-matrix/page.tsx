@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatedHeading } from "@/components/AnimatedHeading";
 import React from "react";
 import Link from "next/link";
 import {
@@ -123,10 +124,10 @@ export default function RTMPage() {
                 Requirement Traceability Matrix
               </div>
 
-              <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-foreground leading-[1.1]">
+              <AnimatedHeading as="h1" className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-foreground leading-[1.1]">
                 Total Traceability.{" "}
                 <span className="text-orange-500">From Epic to Defect.</span>
-              </h1>
+              </AnimatedHeading>
 
               <p className="text-lg text-foreground/60 max-w-2xl mb-8 leading-relaxed">
                 Connect every requirement, test case, code commit, and bug in an

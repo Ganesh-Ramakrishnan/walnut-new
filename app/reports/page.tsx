@@ -1,3 +1,4 @@
+import { AnimatedHeading } from "@/components/AnimatedHeading";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -37,9 +38,9 @@ export default function ReportsPage() {
             <ShieldCheck className="h-3.5 w-3.5" />
             Trust & Security Center
           </Badge>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground mb-4">
+          <AnimatedHeading as="h1" className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground mb-4">
             Compliance &amp; Security Reports
-          </h1>
+          </AnimatedHeading>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
             We are committed to the highest standards of data security, privacy,
             and regulatory compliance. Access and download official verification

@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { cdnUrl } from "@/lib/cdn";
 import { BlogBreadcrumbs } from "@/components/BlogBreadcrumbs";
+import { AnimatedHeading } from "@/components/AnimatedHeading";
 
 interface BlogPostItem {
   slug: string;
@@ -147,9 +148,12 @@ function BlogListingContent() {
 
       {/* Header */}
       <header className="text-left max-w-3xl mb-14">
-        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-foreground mb-4">
+        <AnimatedHeading
+          as="h1"
+          className="text-4xl sm:text-6xl font-extrabold tracking-tight text-foreground mb-4"
+        >
           WalnutAI Blog
-        </h1>
+        </AnimatedHeading>
         <p className="text-lg text-muted-foreground">
           Insights, deep-dives, and updates on AI-driven quality engineering,
           autonomous test generation, and modern developer workflows.

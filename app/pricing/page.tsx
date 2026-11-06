@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatedHeading } from "@/components/AnimatedHeading";
 import React, { useState } from "react";
 import Link from "next/link";
 import { Check, Info, Sparkles, Plus, Minus, ArrowRight } from "lucide-react";
@@ -273,9 +274,9 @@ export default function PricingPage() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
+          <AnimatedHeading as="h1" className="text-4xl md:text-5xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
             Plans That Pay for Themselves
-          </h1>
+          </AnimatedHeading>
           <p className="text-lg text-muted-foreground mb-10">
             Start free. Upgrade when WalnutAI starts saving you real release
             risk. Every plan includes a 14-day trial.

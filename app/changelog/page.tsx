@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatedHeading } from "@/components/AnimatedHeading";
 import React, { useState, useEffect, useRef } from "react";
 import {
   Search,
@@ -743,10 +744,10 @@ export default function ChangelogPage() {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 text-orange-500 text-xs font-bold tracking-wider uppercase border border-orange-500/20 mb-4">
             <History className="w-3.5 h-3.5" /> Changelog
           </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-foreground">
+          <AnimatedHeading as="h1" className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-foreground">
             Product Updates &{" "}
             <span className="text-orange-500">Release Notes</span>
-          </h1>
+          </AnimatedHeading>
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
             Follow along as we build the AI ecosystem for software delivery -
             new features, improvements, and platform updates, day by day.

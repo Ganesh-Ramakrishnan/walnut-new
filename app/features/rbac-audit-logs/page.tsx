@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatedHeading } from "@/components/AnimatedHeading";
 import React from "react";
 import Link from "next/link";
 import {
@@ -131,10 +132,10 @@ export default function RBACAuditLogsPage() {
                 RBAC & Audit Logs
               </div>
 
-              <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-foreground leading-[1.1]">
+              <AnimatedHeading as="h1" className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-foreground leading-[1.1]">
                 Enterprise Access.{" "}
                 <span className="text-orange-500">Immutable Audit Trails.</span>
-              </h1>
+              </AnimatedHeading>
 
               <p className="text-lg text-foreground/60 max-w-2xl mb-8 leading-relaxed">
                 Granular role-based access control, multi-tenant workspace isolation,

@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatedHeading } from "@/components/AnimatedHeading";
 import React from "react";
 import Link from "next/link";
 import {
@@ -129,10 +130,10 @@ export default function AutoFixDefectsPage() {
                 Auto-Fix Defects
               </div>
 
-              <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-foreground leading-[1.1]">
+              <AnimatedHeading as="h1" className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-foreground leading-[1.1]">
                 Log the Defect.{" "}
                 <span className="text-orange-500">The AI Fixes the Code.</span>
-              </h1>
+              </AnimatedHeading>
 
               <p className="text-lg text-foreground/60 max-w-2xl mb-8 leading-relaxed">
                 Log a bug from your test run or workboard. The AI agent inspects

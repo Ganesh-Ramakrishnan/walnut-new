@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatedHeading } from "@/components/AnimatedHeading";
 import React from "react";
 import Link from "next/link";
 import {
@@ -136,10 +137,10 @@ export default function JiraAzureImportPage() {
                 Jira & Azure DevOps Import
               </div>
 
-              <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-foreground leading-[1.1]">
+              <AnimatedHeading as="h1" className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-foreground leading-[1.1]">
                 Your Stories in Jira.{" "}
                 <span className="text-orange-500">Supercharged by AI.</span>
-              </h1>
+              </AnimatedHeading>
 
               <p className="text-lg text-foreground/60 max-w-2xl mb-8 leading-relaxed">
                 Import user stories with full custom field mapping and bidirectional sync.

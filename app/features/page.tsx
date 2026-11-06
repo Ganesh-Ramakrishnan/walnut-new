@@ -1,3 +1,4 @@
+import { AnimatedHeading } from "@/components/AnimatedHeading";
 import React from "react";
 import {
   FileStack,
@@ -351,9 +352,9 @@ export default function WalnutAIBento() {
             <p className="text-xs text-muted-foreground font-mono">
               DOC. WALNUTAI-01 · REV 5
             </p>
-            <h1 className="mt-4 text-4xl lg:text-5xl font-semibold leading-[1.1] tracking-tight">
+            <AnimatedHeading as="h1" className="mt-4 text-4xl lg:text-5xl font-semibold leading-[1.1] tracking-tight">
               From requirements to tested code, without the handoffs.
-            </h1>
+            </AnimatedHeading>
             <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-muted-foreground">
               Most teams manage requirements in one tool, build in another, and
               test in a third. WalnutAI connects all three in a single

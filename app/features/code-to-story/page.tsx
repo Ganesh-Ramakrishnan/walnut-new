@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatedHeading } from "@/components/AnimatedHeading";
 import React from "react";
 import Link from "next/link";
 import {
@@ -130,10 +131,10 @@ export default function CodeToStoryPage() {
                 Code-to-Story
               </div>
 
-              <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-foreground leading-[1.1]">
+              <AnimatedHeading as="h1" className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-foreground leading-[1.1]">
                 Turn Raw Code into{" "}
                 <span className="text-orange-500">Living Requirements.</span>
-              </h1>
+              </AnimatedHeading>
 
               <p className="text-lg text-foreground/60 max-w-2xl mb-8 leading-relaxed">
                 AST-parse your existing repository into structured Epics,

@@ -1,4 +1,5 @@
 "use client";
+import { AnimatedHeading } from "@/components/AnimatedHeading";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
@@ -113,9 +114,9 @@ export default function ProductsPage() {
               <ChevronRight className="w-3 h-3" />
             </div>
 
-            <h1 className="text-5xl lg:text-[4rem] font-extrabold tracking-tight text-orange-500 leading-[1.05] mb-6">
+            <AnimatedHeading as="h1" className="text-5xl lg:text-[4rem] font-extrabold tracking-tight text-orange-500 leading-[1.05] mb-6">
               The AI operating system for engineering teams
-            </h1>
+            </AnimatedHeading>
 
             <p className="text-xl text-muted-foreground mb-10 max-w-[480px]">
               Autonomous agents for{" "}

@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatedHeading } from "@/components/AnimatedHeading";
 import React, { useState } from "react";
 import Link from "next/link";
 import {
@@ -97,10 +98,10 @@ export default function AIGapAnalysisPage() {
                 AI Gap Analysis
               </div>
 
-              <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-foreground leading-[1.1]">
+              <AnimatedHeading as="h1" className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-foreground leading-[1.1]">
                 Find What's Built,{" "}
                 <span className="text-orange-500">Missing, and Broken.</span>
-              </h1>
+              </AnimatedHeading>
 
               <p className="text-lg text-foreground/60 max-w-2xl mb-8 leading-relaxed">
                 WalnutAI semantically audits requirements against
