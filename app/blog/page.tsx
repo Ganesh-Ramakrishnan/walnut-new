@@ -4,7 +4,14 @@ import { Suspense, useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useSearchParams, useRouter } from "next/navigation";
-import { Calendar, User, Search, ChevronLeft, ChevronRight, Tag } from "lucide-react";
+import {
+  Calendar,
+  User,
+  Search,
+  ChevronLeft,
+  ChevronRight,
+  Tag,
+} from "lucide-react";
 import { cdnUrl } from "@/lib/cdn";
 import { BlogBreadcrumbs } from "@/components/BlogBreadcrumbs";
 
@@ -134,17 +141,18 @@ function BlogListingContent() {
   return (
     <div className="min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       {/* Breadcrumbs */}
-      <div className="flex justify-center mb-6">
+      <div className="flex justify-start mb-6">
         <BlogBreadcrumbs />
       </div>
 
       {/* Header */}
-      <header className="text-center max-w-3xl mx-auto mb-14">
+      <header className="text-left max-w-3xl mb-14">
         <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-foreground mb-4">
           WalnutAI Blog
         </h1>
         <p className="text-lg text-muted-foreground">
-          Insights, deep-dives, and updates on AI-driven quality engineering, autonomous test generation, and modern developer workflows.
+          Insights, deep-dives, and updates on AI-driven quality engineering,
+          autonomous test generation, and modern developer workflows.
         </p>
       </header>
 
@@ -202,9 +210,12 @@ function BlogListingContent() {
         </div>
       ) : posts.length === 0 ? (
         <div className="text-center py-24 rounded-2xl border border-dashed border-border p-12">
-          <p className="text-lg font-medium text-foreground mb-1">No articles found</p>
+          <p className="text-lg font-medium text-foreground mb-1">
+            No articles found
+          </p>
           <p className="text-sm text-muted-foreground">
-            Try adjusting your search criteria or selecting a different category.
+            Try adjusting your search criteria or selecting a different
+            category.
           </p>
         </div>
       ) : (
@@ -217,7 +228,10 @@ function BlogListingContent() {
                 className="group rounded-2xl border border-border bg-card hover:border-primary/40 hover:shadow-lg transition-all duration-300 flex flex-col overflow-hidden"
               >
                 {img ? (
-                  <Link href={`/blog/${post.slug}`} className="relative aspect-video w-full overflow-hidden bg-muted">
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="relative aspect-video w-full overflow-hidden bg-muted"
+                  >
                     <Image
                       src={img}
                       alt={post.title}
@@ -300,11 +314,14 @@ export default function BlogListingPage() {
     <Suspense
       fallback={
         <div className="min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto animate-pulse">
-          <div className="h-10 bg-muted rounded w-1/4 mx-auto mb-6" />
-          <div className="h-6 bg-muted rounded w-1/2 mx-auto mb-14" />
+          <div className="h-10 bg-muted rounded w-1/4 mb-6" />
+          <div className="h-6 bg-muted rounded w-1/2 mb-14" />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[1, 2, 3, 4, 5, 6].map((n) => (
-              <div key={n} className="rounded-2xl border border-border bg-card p-6 h-96" />
+              <div
+                key={n}
+                className="rounded-2xl border border-border bg-card p-6 h-96"
+              />
             ))}
           </div>
         </div>
@@ -314,5 +331,3 @@ export default function BlogListingPage() {
     </Suspense>
   );
 }
-
-

@@ -17,11 +17,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
+import { Card, CardTitle, CardDescription } from "@/components/ui/card";
 import {
   Accordion,
   AccordionItem,
@@ -41,7 +37,7 @@ const achieveItems = [
     kicker: "02",
     title: "Real-Time Mobile Device Feed",
     description:
-      "Stream live iOS and Android sessions directly in the browser—every swipe, tap, and input is captured with visual evidence.",
+      "Stream live iOS and Android sessions directly in the browser-every swipe, tap, and input is captured with visual evidence.",
     icon: Smartphone,
   },
   {
@@ -131,8 +127,9 @@ export default function SmartTestRecordingPage() {
               </h1>
 
               <p className="text-lg text-foreground/60 max-w-2xl mb-8 leading-relaxed">
-                Interact with your web or mobile app. WalnutAI captures every click, gesture,
-                and network call—converting sessions into structured manual tests and automated scripts.
+                Interact with your web or mobile app. WalnutAI captures every
+                click, gesture, and network call-converting sessions into
+                structured manual tests and automated scripts.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 mb-8 w-full sm:w-auto">
@@ -207,7 +204,9 @@ export default function SmartTestRecordingPage() {
               Stop writing fragile UI test automation locators by hand
             </h2>
             <p className="text-white/90 text-base sm:text-lg max-w-3xl mx-auto mb-12 font-medium">
-              Writing test scripts line by line takes days. WalnutAI captures your live browser or mobile actions and generates resilient test cases with smart self-healing locators.
+              Writing test scripts line by line takes days. WalnutAI captures
+              your live browser or mobile actions and generates resilient test
+              cases with smart self-healing locators.
             </p>
 
             {/* 3 Step Rapid Scan Cards */}
@@ -220,7 +219,8 @@ export default function SmartTestRecordingPage() {
                   Launch App
                 </h3>
                 <p className="text-sm text-zinc-600">
-                  Open any web URL or start a live Android / iOS mobile recording session.
+                  Open any web URL or start a live Android / iOS mobile
+                  recording session.
                 </p>
               </div>
               <div className="p-6 rounded-2xl bg-white text-zinc-900 shadow-xl">
@@ -231,7 +231,8 @@ export default function SmartTestRecordingPage() {
                   Perform Actions
                 </h3>
                 <p className="text-sm text-zinc-600">
-                  Click, input values, and navigate naturally while WalnutAI records in the background.
+                  Click, input values, and navigate naturally while WalnutAI
+                  records in the background.
                 </p>
               </div>
               <div className="p-6 rounded-2xl bg-white text-zinc-900 shadow-xl">
@@ -242,7 +243,8 @@ export default function SmartTestRecordingPage() {
                   Export Tests
                 </h3>
                 <p className="text-sm text-zinc-600">
-                  Outputs Given-When-Then manual tests and production-ready Playwright code.
+                  Outputs Given-When-Then manual tests and production-ready
+                  Playwright code.
                 </p>
               </div>
             </div>
@@ -264,7 +266,8 @@ export default function SmartTestRecordingPage() {
                 <span className="text-orange-500">Converted to Automation</span>
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground">
-                Automatic step structuring, screenshot capture, and resilient selector synthesis.
+                Automatic step structuring, screenshot capture, and resilient
+                selector synthesis.
               </p>
             </div>
 
@@ -276,18 +279,27 @@ export default function SmartTestRecordingPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <Badge variant="outline" className={`text-xs font-mono ${rec.statusColor}`}>
+                      <Badge
+                        variant="outline"
+                        className={`text-xs font-mono ${rec.statusColor}`}
+                      >
                         {rec.status}
                       </Badge>
-                      <span className="text-xs font-mono text-muted-foreground">{rec.platform}</span>
+                      <span className="text-xs font-mono text-muted-foreground">
+                        {rec.platform}
+                      </span>
                     </div>
                     <span className="text-xs font-mono text-orange-500 font-semibold block mb-1">
                       {rec.session}
                     </span>
-                    <h3 className="font-bold text-base mb-3 text-foreground">{rec.scenario}</h3>
+                    <h3 className="font-bold text-base mb-3 text-foreground">
+                      {rec.scenario}
+                    </h3>
                   </div>
                   <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] font-mono text-zinc-400">
-                    <span className="text-emerald-400 font-semibold">// Generated Artifact:</span>
+                    <span className="text-emerald-400 font-semibold">
+                      // Generated Artifact:
+                    </span>
                     <br />
                     {rec.stats}
                   </div>
@@ -308,10 +320,12 @@ export default function SmartTestRecordingPage() {
                 Recording Pipeline
               </Badge>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
-                How <span className="text-orange-500">Smart Recording</span> Works
+                How <span className="text-orange-500">Smart Recording</span>{" "}
+                Works
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground">
-                Turning live human interactions into clean, automated test scripts in four steps.
+                Turning live human interactions into clean, automated test
+                scripts in four steps.
               </p>
             </div>
 
@@ -322,7 +336,10 @@ export default function SmartTestRecordingPage() {
                 {achieveItems.map((item, idx) => {
                   const ItemIcon = item.icon;
                   return (
-                    <div key={idx} className="flex flex-col items-center text-center group">
+                    <div
+                      key={idx}
+                      className="flex flex-col items-center text-center group"
+                    >
                       <div className="relative mb-5 flex items-center justify-center">
                         <div className="w-[52px] h-[52px] rounded-2xl bg-background border-2 border-orange-500/30 group-hover:border-orange-500 shadow-md group-hover:shadow-orange-500/20 transition-all duration-300 flex items-center justify-center text-orange-500 group-hover:scale-110">
                           <ItemIcon className="w-6 h-6" />
@@ -377,7 +394,8 @@ export default function SmartTestRecordingPage() {
                 Supported Recording Targets
               </h2>
               <p className="text-sm sm:text-base text-white/90">
-                Single test creation platform across modern web, mobile apps, and enterprise backends.
+                Single test creation platform across modern web, mobile apps,
+                and enterprise backends.
               </p>
             </div>
 
@@ -395,14 +413,16 @@ export default function SmartTestRecordingPage() {
                   desc: "Streams real physical and virtual device screens with tap, scroll, and pinch detection.",
                   badge: "Mobile",
                   icon: Smartphone,
-                  color: "text-emerald-600 bg-emerald-500/10 border-emerald-500/20",
+                  color:
+                    "text-emerald-600 bg-emerald-500/10 border-emerald-500/20",
                 },
                 {
                   title: "REST & GraphQL APIs",
                   desc: "Captures in-flight HTTP request payloads, headers, and status code assertions.",
                   badge: "APIs",
                   icon: Terminal,
-                  color: "text-purple-600 bg-purple-500/10 border-purple-500/20",
+                  color:
+                    "text-purple-600 bg-purple-500/10 border-purple-500/20",
                 },
                 {
                   title: "Database State Verification",
@@ -423,7 +443,8 @@ export default function SmartTestRecordingPage() {
                   desc: "Combines data attributes, ARIA roles, and visual position to prevent brittle test failures.",
                   badge: "Resilience",
                   icon: Wand2,
-                  color: "text-orange-600 bg-orange-500/10 border-orange-500/20",
+                  color:
+                    "text-orange-600 bg-orange-500/10 border-orange-500/20",
                 },
               ].map((cap, idx) => {
                 const IconComponent = cap.icon;
@@ -479,15 +500,21 @@ export default function SmartTestRecordingPage() {
                   <div className="space-y-3 text-xs text-muted-foreground font-mono">
                     <div className="flex items-center justify-between p-2.5 rounded bg-muted/40">
                       <span>Locator Resilience:</span>
-                      <span className="text-emerald-500 font-bold">100% Multi-Strategy</span>
+                      <span className="text-emerald-500 font-bold">
+                        100% Multi-Strategy
+                      </span>
                     </div>
                     <div className="flex items-center justify-between p-2.5 rounded bg-muted/40">
                       <span>Assertions Extracted:</span>
-                      <span className="text-blue-500 font-bold">7 Steps Verified</span>
+                      <span className="text-blue-500 font-bold">
+                        7 Steps Verified
+                      </span>
                     </div>
                     <div className="flex items-center justify-between p-2.5 rounded bg-muted/40">
                       <span>Export Compatibility:</span>
-                      <span className="text-emerald-500 font-bold">Playwright / Jira Ready</span>
+                      <span className="text-emerald-500 font-bold">
+                        Playwright / Jira Ready
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -502,10 +529,14 @@ export default function SmartTestRecordingPage() {
                 </Badge>
                 <h2 className="text-3xl sm:text-4xl font-bold mb-4 leading-tight">
                   Anyone can create tests.{" "}
-                  <span className="text-orange-500">Engineers can trust them.</span>
+                  <span className="text-orange-500">
+                    Engineers can trust them.
+                  </span>
                 </h2>
                 <p className="text-base text-muted-foreground mb-6 leading-relaxed">
-                  Bridge the gap between manual testers and automation engineers. WalnutAI turns manual exploratory sessions into clean, version-controlled scripts with robust locators.
+                  Bridge the gap between manual testers and automation
+                  engineers. WalnutAI turns manual exploratory sessions into
+                  clean, version-controlled scripts with robust locators.
                 </p>
                 <ul className="space-y-3 text-sm">
                   {[
@@ -539,7 +570,8 @@ export default function SmartTestRecordingPage() {
                 FAQ
               </Badge>
               <h2 className="text-3xl sm:text-4xl font-bold mb-2">
-                Frequently Asked <span className="text-orange-500">Questions</span>
+                Frequently Asked{" "}
+                <span className="text-orange-500">Questions</span>
               </h2>
               <p className="text-sm text-muted-foreground">
                 Everything you need to know about WalnutAI smart test recording.
@@ -577,7 +609,8 @@ export default function SmartTestRecordingPage() {
               Record Your First Automated Test Today
             </h2>
             <p className="text-base text-muted-foreground mb-8 max-w-xl mx-auto">
-              Launch a live recording session in seconds and export complete Playwright suites.
+              Launch a live recording session in seconds and export complete
+              Playwright suites.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link href="/signup" className="w-full sm:w-auto">

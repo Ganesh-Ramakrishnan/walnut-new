@@ -17,11 +17,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
+import { Card, CardTitle, CardDescription } from "@/components/ui/card";
 import {
   Accordion,
   AccordionItem,
@@ -34,7 +30,7 @@ const achieveItems = [
     kicker: "01",
     title: "Universal Document Parsing",
     description:
-      "Ingests PDFs, Word docs, Excel spreadsheets, CSVs, and slide decks—standardizing messy files into structured requirement sets.",
+      "Ingests PDFs, Word docs, Excel spreadsheets, CSVs, and slide decks-standardizing messy files into structured requirement sets.",
     icon: Files,
   },
   {
@@ -144,7 +140,8 @@ export default function IntelligenceHubPage() {
 
               <p className="text-lg text-foreground/60 max-w-2xl mb-8 leading-relaxed">
                 Upload Word documents, PDFs, Excel sheets, or slide decks.
-                WalnutAI extracts structured Epics, User Stories, and Given-When-Then criteria in minutes.
+                WalnutAI extracts structured Epics, User Stories, and
+                Given-When-Then criteria in minutes.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 mb-8 w-full sm:w-auto">
@@ -219,7 +216,9 @@ export default function IntelligenceHubPage() {
               Stop manually converting specification documents into Jira cards
             </h2>
             <p className="text-white/90 text-base sm:text-lg max-w-3xl mx-auto mb-12 font-medium">
-              Product and engineering teams waste dozens of hours copying requirements between legacy documents and trackers. WalnutAI extracts structured stories instantly.
+              Product and engineering teams waste dozens of hours copying
+              requirements between legacy documents and trackers. WalnutAI
+              extracts structured stories instantly.
             </p>
 
             {/* 3 Step Rapid Scan Cards */}
@@ -232,7 +231,8 @@ export default function IntelligenceHubPage() {
                   Upload Docs
                 </h3>
                 <p className="text-sm text-zinc-600">
-                  Drop PDFs, Word files, Excel sheets, or PRDs into the ingestion queue.
+                  Drop PDFs, Word files, Excel sheets, or PRDs into the
+                  ingestion queue.
                 </p>
               </div>
               <div className="p-6 rounded-2xl bg-white text-zinc-900 shadow-xl">
@@ -243,7 +243,8 @@ export default function IntelligenceHubPage() {
                   RAG Extraction
                 </h3>
                 <p className="text-sm text-zinc-600">
-                  Vectorizes content and constructs hierarchy with acceptance criteria.
+                  Vectorizes content and constructs hierarchy with acceptance
+                  criteria.
                 </p>
               </div>
               <div className="p-6 rounded-2xl bg-white text-zinc-900 shadow-xl">
@@ -254,7 +255,8 @@ export default function IntelligenceHubPage() {
                   Approve & Export
                 </h3>
                 <p className="text-sm text-zinc-600">
-                  Review extracted stories and push directly to Jira, Azure DevOps, or Linear.
+                  Review extracted stories and push directly to Jira, Azure
+                  DevOps, or Linear.
                 </p>
               </div>
             </div>
@@ -276,7 +278,8 @@ export default function IntelligenceHubPage() {
                 <span className="text-orange-500">Across Diverse Formats</span>
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground">
-                Preserves context, cross-references, and edge scenarios from complex documentation.
+                Preserves context, cross-references, and edge scenarios from
+                complex documentation.
               </p>
             </div>
 
@@ -288,18 +291,28 @@ export default function IntelligenceHubPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <Badge variant="outline" className={`text-xs font-mono ${doc.typeColor}`}>
+                      <Badge
+                        variant="outline"
+                        className={`text-xs font-mono ${doc.typeColor}`}
+                      >
                         {doc.type}
                       </Badge>
-                      <span className="text-xs font-mono text-muted-foreground">{doc.extractedCount}</span>
+                      <span className="text-xs font-mono text-muted-foreground">
+                        {doc.extractedCount}
+                      </span>
                     </div>
                     <span className="text-xs font-mono text-orange-500 font-semibold block mb-1">
                       {doc.source}
                     </span>
-                    <h3 className="font-bold text-base mb-3 text-foreground">{doc.title}</h3>
+                    <h3 className="font-bold text-base mb-3 text-foreground">
+                      {doc.title}
+                    </h3>
                     <div className="space-y-1.5 mb-4">
                       {doc.highlights.map((h, hIdx) => (
-                        <div key={hIdx} className="text-xs text-muted-foreground flex items-start gap-2">
+                        <div
+                          key={hIdx}
+                          className="text-xs text-muted-foreground flex items-start gap-2"
+                        >
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
                           <span>{h}</span>
                         </div>
@@ -307,7 +320,9 @@ export default function IntelligenceHubPage() {
                     </div>
                   </div>
                   <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] font-mono text-zinc-400">
-                    <span className="text-emerald-400 font-semibold">// Pipeline Outcome:</span>
+                    <span className="text-emerald-400 font-semibold">
+                      // Pipeline Outcome:
+                    </span>
                     <br />
                     Hierarchy structured & ready for workboard export.
                   </div>
@@ -328,10 +343,12 @@ export default function IntelligenceHubPage() {
                 Extraction Architecture
               </Badge>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
-                How <span className="text-orange-500">Intelligence Hub</span> Operates
+                How <span className="text-orange-500">Intelligence Hub</span>{" "}
+                Operates
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground">
-                A stateful multi-stage pipeline designed for mission-critical specifications.
+                A stateful multi-stage pipeline designed for mission-critical
+                specifications.
               </p>
             </div>
 
@@ -342,7 +359,10 @@ export default function IntelligenceHubPage() {
                 {achieveItems.map((item, idx) => {
                   const ItemIcon = item.icon;
                   return (
-                    <div key={idx} className="flex flex-col items-center text-center group">
+                    <div
+                      key={idx}
+                      className="flex flex-col items-center text-center group"
+                    >
                       <div className="relative mb-5 flex items-center justify-center">
                         <div className="w-[52px] h-[52px] rounded-2xl bg-background border-2 border-orange-500/30 group-hover:border-orange-500 shadow-md group-hover:shadow-orange-500/20 transition-all duration-300 flex items-center justify-center text-orange-500 group-hover:scale-110">
                           <ItemIcon className="w-6 h-6" />
@@ -397,7 +417,8 @@ export default function IntelligenceHubPage() {
                 Supported Ingestion Formats
               </h2>
               <p className="text-sm sm:text-base text-white/90">
-                WalnutAI processes complex, unstructured documents without format limitations.
+                WalnutAI processes complex, unstructured documents without
+                format limitations.
               </p>
             </div>
 
@@ -422,7 +443,8 @@ export default function IntelligenceHubPage() {
                   desc: "Converts tabular spreadsheets and test matrices into discrete Given-When-Then rules.",
                   badge: "Sheets",
                   icon: FileCheck2,
-                  color: "text-emerald-600 bg-emerald-500/10 border-emerald-500/20",
+                  color:
+                    "text-emerald-600 bg-emerald-500/10 border-emerald-500/20",
                 },
                 {
                   title: "Jira & Azure DevOps Exports",
@@ -436,14 +458,16 @@ export default function IntelligenceHubPage() {
                   desc: "LangGraph checkpointing guarantees zero lost progress on 500+ page documents.",
                   badge: "Resilience",
                   icon: RefreshCcw,
-                  color: "text-purple-600 bg-purple-500/10 border-purple-500/20",
+                  color:
+                    "text-purple-600 bg-purple-500/10 border-purple-500/20",
                 },
                 {
                   title: "Interactive AI Chat Refinement",
                   desc: "Query and groom extracted stories using an integrated copilot before committing.",
                   badge: "Copilot",
                   icon: Bot,
-                  color: "text-orange-600 bg-orange-500/10 border-orange-500/20",
+                  color:
+                    "text-orange-600 bg-orange-500/10 border-orange-500/20",
                 },
               ].map((cap, idx) => {
                 const IconComponent = cap.icon;
@@ -499,15 +523,21 @@ export default function IntelligenceHubPage() {
                   <div className="space-y-3 text-xs text-muted-foreground font-mono">
                     <div className="flex items-center justify-between p-2.5 rounded bg-muted/40">
                       <span>RAG Grounding Score:</span>
-                      <span className="text-emerald-500 font-bold">99.2% Relevance</span>
+                      <span className="text-emerald-500 font-bold">
+                        99.2% Relevance
+                      </span>
                     </div>
                     <div className="flex items-center justify-between p-2.5 rounded bg-muted/40">
                       <span>Review State:</span>
-                      <span className="text-blue-500 font-bold">14 Stories Pending Review</span>
+                      <span className="text-blue-500 font-bold">
+                        14 Stories Pending Review
+                      </span>
                     </div>
                     <div className="flex items-center justify-between p-2.5 rounded bg-muted/40">
                       <span>Sync Destination:</span>
-                      <span className="text-emerald-500 font-bold">Jira / WalnutAI Workboard</span>
+                      <span className="text-emerald-500 font-bold">
+                        Jira / WalnutAI Workboard
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -525,7 +555,9 @@ export default function IntelligenceHubPage() {
                   <span className="text-orange-500">extracted criteria.</span>
                 </h2>
                 <p className="text-base text-muted-foreground mb-6 leading-relaxed">
-                  Never commit unverified AI output to your project. Use the built-in review queue and chat panel to refine, groom, and edit stories before pushing to developers.
+                  Never commit unverified AI output to your project. Use the
+                  built-in review queue and chat panel to refine, groom, and
+                  edit stories before pushing to developers.
                 </p>
                 <ul className="space-y-3 text-sm">
                   {[
@@ -559,7 +591,8 @@ export default function IntelligenceHubPage() {
                 FAQ
               </Badge>
               <h2 className="text-3xl sm:text-4xl font-bold mb-2">
-                Frequently Asked <span className="text-orange-500">Questions</span>
+                Frequently Asked{" "}
+                <span className="text-orange-500">Questions</span>
               </h2>
               <p className="text-sm text-muted-foreground">
                 Everything you need to know about WalnutAI Intelligence Hub.
@@ -597,7 +630,8 @@ export default function IntelligenceHubPage() {
               Unlock the Requirements Trapped in Your Docs
             </h2>
             <p className="text-base text-muted-foreground mb-8 max-w-xl mx-auto">
-              Upload your first specification document in seconds and generate clear, structured user stories.
+              Upload your first specification document in seconds and generate
+              clear, structured user stories.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link href="/signup" className="w-full sm:w-auto">

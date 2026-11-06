@@ -213,7 +213,7 @@ export default function AnalyticsLLMInsightsPage() {
             </h2>
             <p className="text-white/90 text-base sm:text-lg max-w-3xl mx-auto mb-12 font-medium">
               Release-day dashboards only reveal what already broke. WalnutAI
-              surfaces trend signals across sprints—so you can remediate
+              surfaces trend signals across sprints-so you can remediate
               bottlenecks weeks before production.
             </p>
 

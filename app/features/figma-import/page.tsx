@@ -17,11 +17,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
+import { Card, CardTitle, CardDescription } from "@/components/ui/card";
 import {
   Accordion,
   AccordionItem,
@@ -41,7 +37,7 @@ const achieveItems = [
     kicker: "02",
     title: "Multimodal Vision AI",
     description:
-      "Interprets interactive inputs, navigation paths, validation states, and edge conditions—not just static visual layouts.",
+      "Interprets interactive inputs, navigation paths, validation states, and edge conditions-not just static visual layouts.",
     icon: Eye,
   },
   {
@@ -143,8 +139,9 @@ export default function FigmaImportPage() {
               </h1>
 
               <p className="text-lg text-foreground/60 max-w-2xl mb-8 leading-relaxed">
-                Connect directly to your Figma workspace. Vision AI translates UI screens,
-                interactive flows, and design variants into structured user stories.
+                Connect directly to your Figma workspace. Vision AI translates
+                UI screens, interactive flows, and design variants into
+                structured user stories.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 mb-8 w-full sm:w-auto">
@@ -219,7 +216,9 @@ export default function FigmaImportPage() {
               Stop guessing requirements from static Figma mockups
             </h2>
             <p className="text-white/90 text-base sm:text-lg max-w-3xl mx-auto mb-12 font-medium">
-              Product managers and developers spend hours translating screens into Jira cards. WalnutAI parses the UI behavior and outputs ready-to-build acceptance criteria in seconds.
+              Product managers and developers spend hours translating screens
+              into Jira cards. WalnutAI parses the UI behavior and outputs
+              ready-to-build acceptance criteria in seconds.
             </p>
 
             {/* 3 Step Rapid Scan Cards */}
@@ -232,7 +231,8 @@ export default function FigmaImportPage() {
                   Select Figma Frame
                 </h3>
                 <p className="text-sm text-zinc-600">
-                  Paste any Figma URL or select frames directly inside the WalnutAI workspace.
+                  Paste any Figma URL or select frames directly inside the
+                  WalnutAI workspace.
                 </p>
               </div>
               <div className="p-6 rounded-2xl bg-white text-zinc-900 shadow-xl">
@@ -243,7 +243,8 @@ export default function FigmaImportPage() {
                   Vision Synthesis
                 </h3>
                 <p className="text-sm text-zinc-600">
-                  Multimodal vision models analyze interactive inputs, states, and error handling.
+                  Multimodal vision models analyze interactive inputs, states,
+                  and error handling.
                 </p>
               </div>
               <div className="p-6 rounded-2xl bg-white text-zinc-900 shadow-xl">
@@ -254,7 +255,8 @@ export default function FigmaImportPage() {
                   Sync to Workboard
                 </h3>
                 <p className="text-sm text-zinc-600">
-                  Push structured user stories directly to Jira, Linear, or test generation pipelines.
+                  Push structured user stories directly to Jira, Linear, or test
+                  generation pipelines.
                 </p>
               </div>
             </div>
@@ -276,7 +278,8 @@ export default function FigmaImportPage() {
                 <span className="text-orange-500">Ready for Engineering</span>
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground">
-                Automatically extracts UI state machines, input validations, and design system tokens.
+                Automatically extracts UI state machines, input validations, and
+                design system tokens.
               </p>
             </div>
 
@@ -288,18 +291,28 @@ export default function FigmaImportPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <Badge variant="outline" className={`text-xs font-mono ${frame.statusColor}`}>
+                      <Badge
+                        variant="outline"
+                        className={`text-xs font-mono ${frame.statusColor}`}
+                      >
                         {frame.status}
                       </Badge>
-                      <span className="text-xs font-mono text-muted-foreground">Figma Frame</span>
+                      <span className="text-xs font-mono text-muted-foreground">
+                        Figma Frame
+                      </span>
                     </div>
                     <span className="text-xs font-mono text-orange-500 font-semibold block mb-1">
                       {frame.frame}
                     </span>
-                    <h3 className="font-bold text-base mb-3 text-foreground">{frame.story}</h3>
+                    <h3 className="font-bold text-base mb-3 text-foreground">
+                      {frame.story}
+                    </h3>
                     <div className="space-y-1.5 mb-4">
                       {frame.criteria.map((c, cIdx) => (
-                        <div key={cIdx} className="text-xs text-muted-foreground flex items-start gap-2">
+                        <div
+                          key={cIdx}
+                          className="text-xs text-muted-foreground flex items-start gap-2"
+                        >
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
                           <span>{c}</span>
                         </div>
@@ -307,7 +320,9 @@ export default function FigmaImportPage() {
                     </div>
                   </div>
                   <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] font-mono text-zinc-400">
-                    <span className="text-blue-400 font-semibold">// Design Tokens:</span>
+                    <span className="text-blue-400 font-semibold">
+                      // Design Tokens:
+                    </span>
                     <br />
                     {frame.tokens}
                   </div>
@@ -331,7 +346,8 @@ export default function FigmaImportPage() {
                 How <span className="text-orange-500">Figma Import</span> Works
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground">
-                From visual layers to developer-ready specifications in four autonomous steps.
+                From visual layers to developer-ready specifications in four
+                autonomous steps.
               </p>
             </div>
 
@@ -342,7 +358,10 @@ export default function FigmaImportPage() {
                 {achieveItems.map((item, idx) => {
                   const ItemIcon = item.icon;
                   return (
-                    <div key={idx} className="flex flex-col items-center text-center group">
+                    <div
+                      key={idx}
+                      className="flex flex-col items-center text-center group"
+                    >
                       <div className="relative mb-5 flex items-center justify-center">
                         <div className="w-[52px] h-[52px] rounded-2xl bg-background border-2 border-orange-500/30 group-hover:border-orange-500 shadow-md group-hover:shadow-orange-500/20 transition-all duration-300 flex items-center justify-center text-orange-500 group-hover:scale-110">
                           <ItemIcon className="w-6 h-6" />
@@ -397,7 +416,8 @@ export default function FigmaImportPage() {
                 Supported Figma Extraction Dimensions
               </h2>
               <p className="text-sm sm:text-base text-white/90">
-                WalnutAI understands visual components, interactive noodles, and design system variables.
+                WalnutAI understands visual components, interactive noodles, and
+                design system variables.
               </p>
             </div>
 
@@ -408,21 +428,24 @@ export default function FigmaImportPage() {
                   desc: "Traces on-click and hover triggers to map multi-step onboarding and modal state flows.",
                   badge: "Interactions",
                   icon: MousePointerClick,
-                  color: "text-emerald-600 bg-emerald-500/10 border-emerald-500/20",
+                  color:
+                    "text-emerald-600 bg-emerald-500/10 border-emerald-500/20",
                 },
                 {
                   title: "Component State Variants",
                   desc: "Discovers hover, active, disabled, and error states across component sets.",
                   badge: "States",
                   icon: Layout,
-                  color: "text-orange-600 bg-orange-500/10 border-orange-500/20",
+                  color:
+                    "text-orange-600 bg-orange-500/10 border-orange-500/20",
                 },
                 {
                   title: "Design System Tokens",
                   desc: "Exports hex color variables, typography styles, and spacing rules alongside stories.",
                   badge: "Tokens",
                   icon: Palette,
-                  color: "text-purple-600 bg-purple-500/10 border-purple-500/20",
+                  color:
+                    "text-purple-600 bg-purple-500/10 border-purple-500/20",
                 },
                 {
                   title: "Form & Validation Rules",
@@ -499,15 +522,21 @@ export default function FigmaImportPage() {
                   <div className="space-y-3 text-xs text-muted-foreground font-mono">
                     <div className="flex items-center justify-between p-2.5 rounded bg-muted/40">
                       <span>Figma Workspace Link:</span>
-                      <span className="text-emerald-500 font-bold">Connected (REST API)</span>
+                      <span className="text-emerald-500 font-bold">
+                        Connected (REST API)
+                      </span>
                     </div>
                     <div className="flex items-center justify-between p-2.5 rounded bg-muted/40">
                       <span>Vision Model Accuracy:</span>
-                      <span className="text-emerald-500 font-bold">100% Fidelity</span>
+                      <span className="text-emerald-500 font-bold">
+                        100% Fidelity
+                      </span>
                     </div>
                     <div className="flex items-center justify-between p-2.5 rounded bg-muted/40">
                       <span>Downstream Readiness:</span>
-                      <span className="text-blue-500 font-bold">Jira / Playwright Ready</span>
+                      <span className="text-blue-500 font-bold">
+                        Jira / Playwright Ready
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -522,10 +551,14 @@ export default function FigmaImportPage() {
                 </Badge>
                 <h2 className="text-3xl sm:text-4xl font-bold mb-4 leading-tight">
                   Bridge the gap between{" "}
-                  <span className="text-orange-500">designers and developers.</span>
+                  <span className="text-orange-500">
+                    designers and developers.
+                  </span>
                 </h2>
                 <p className="text-base text-muted-foreground mb-6 leading-relaxed">
-                  Eliminate misunderstandings during implementation. WalnutAI ensures that user stories precisely reflect design state machines, typography tokens, and interaction flows.
+                  Eliminate misunderstandings during implementation. WalnutAI
+                  ensures that user stories precisely reflect design state
+                  machines, typography tokens, and interaction flows.
                 </p>
                 <ul className="space-y-3 text-sm">
                   {[
@@ -559,7 +592,8 @@ export default function FigmaImportPage() {
                 FAQ
               </Badge>
               <h2 className="text-3xl sm:text-4xl font-bold mb-2">
-                Frequently Asked <span className="text-orange-500">Questions</span>
+                Frequently Asked{" "}
+                <span className="text-orange-500">Questions</span>
               </h2>
               <p className="text-sm text-muted-foreground">
                 Everything you need to know about WalnutAI Figma import.
@@ -597,7 +631,8 @@ export default function FigmaImportPage() {
               Turn Figma Screens into Code-Ready Stories
             </h2>
             <p className="text-base text-muted-foreground mb-8 max-w-xl mx-auto">
-              Link your Figma project in seconds and generate complete user stories and acceptance criteria.
+              Link your Figma project in seconds and generate complete user
+              stories and acceptance criteria.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link href="/signup" className="w-full sm:w-auto">

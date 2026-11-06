@@ -344,7 +344,7 @@ const CHANGELOG_DATA: UpdateItem[] = [
         items: [
           "You can now assign manual test cases to a smart recording session for better traceability",
           "Files can be attached directly within smart recording prompts to provide additional context",
-          "Smart recording now supports all four browsers — Chrome, Firefox, Edge, and WebKit",
+          "Smart recording now supports all four browsers - Chrome, Firefox, Edge, and WebKit",
           "Existing test cases can be edited and extended with additional steps without starting a new recording session",
         ],
       },
@@ -518,7 +518,7 @@ const CHANGELOG_DATA: UpdateItem[] = [
             subtitle: "Improved Agent Reliability for Code Editor",
             details: [
               "Background agents now run beyond 120 seconds in a fully detached mode and notify upon completion",
-              "No forced timeouts — stop tasks anytime with live progress tracking",
+              "No forced timeouts - stop tasks anytime with live progress tracking",
               "A new verification subagent validates results before completion",
               "Sub-agents now support streaming with instant cancellation",
               "No more hallucinated answers in Code editor: the model avoids generating values without proper evidence",
@@ -582,7 +582,7 @@ const CHANGELOG_DATA: UpdateItem[] = [
           {
             subtitle: "Figma Integration",
             details: [
-              "Connect your Figma account directly to WalnutAI — no exports or copy-pasting required",
+              "Connect your Figma account directly to WalnutAI - no exports or copy-pasting required",
               "Select screens and automatically generate user stories and test cases",
               "Eliminates manual translation of designs into requirements",
             ],
@@ -744,11 +744,12 @@ export default function ChangelogPage() {
             <History className="w-3.5 h-3.5" /> Changelog
           </div>
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-foreground">
-            Product Updates & <span className="text-orange-500">Release Notes</span>
+            Product Updates &{" "}
+            <span className="text-orange-500">Release Notes</span>
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-            Follow along as we build the AI ecosystem for software delivery — new
-            features, improvements, and platform updates, day by day.
+            Follow along as we build the AI ecosystem for software delivery -
+            new features, improvements, and platform updates, day by day.
           </p>
         </div>
 

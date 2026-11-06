@@ -17,11 +17,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
+import { Card, CardTitle, CardDescription } from "@/components/ui/card";
 import {
   Accordion,
   AccordionItem,
@@ -41,7 +37,7 @@ const achieveItems = [
     kicker: "02",
     title: "Bring Your Own Keys (BYOK)",
     description:
-      "AES-256 encrypted storage ensures WalnutAI uses your direct provider credentials—zero intermediary markups or shared pools.",
+      "AES-256 encrypted storage ensures WalnutAI uses your direct provider credentials-zero intermediary markups or shared pools.",
     icon: Shield,
   },
   {
@@ -131,8 +127,9 @@ export default function MultiModelAIPage() {
               </h1>
 
               <p className="text-lg text-foreground/60 max-w-2xl mb-8 leading-relaxed">
-                Connect OpenAI, Anthropic Claude, Google Gemini, Azure, Bedrock, or local Ollama.
-                Configure routing and spend controls per project.
+                Connect OpenAI, Anthropic Claude, Google Gemini, Azure, Bedrock,
+                or local Ollama. Configure routing and spend controls per
+                project.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 mb-8 w-full sm:w-auto">
@@ -207,7 +204,9 @@ export default function MultiModelAIPage() {
               Stop being trapped in a single closed-ecosystem model pool
             </h2>
             <p className="text-white/90 text-base sm:text-lg max-w-3xl mx-auto mb-12 font-medium">
-              Swap models as prices drop and capabilities advance. Route tasks dynamically to the fastest, cheapest, or most powerful model available.
+              Swap models as prices drop and capabilities advance. Route tasks
+              dynamically to the fastest, cheapest, or most powerful model
+              available.
             </p>
 
             {/* 3 Step Rapid Scan Cards */}
@@ -220,7 +219,8 @@ export default function MultiModelAIPage() {
                   Select Provider
                 </h3>
                 <p className="text-sm text-zinc-600">
-                  Add Anthropic, OpenAI, Azure, Gemini, or point to local Ollama endpoints.
+                  Add Anthropic, OpenAI, Azure, Gemini, or point to local Ollama
+                  endpoints.
                 </p>
               </div>
               <div className="p-6 rounded-2xl bg-white text-zinc-900 shadow-xl">
@@ -231,7 +231,8 @@ export default function MultiModelAIPage() {
                   Set Routing Rules
                 </h3>
                 <p className="text-sm text-zinc-600">
-                  Assign specific models to code generation, planning, or test synthesis.
+                  Assign specific models to code generation, planning, or test
+                  synthesis.
                 </p>
               </div>
               <div className="p-6 rounded-2xl bg-white text-zinc-900 shadow-xl">
@@ -242,7 +243,8 @@ export default function MultiModelAIPage() {
                   Budget Controls
                 </h3>
                 <p className="text-sm text-zinc-600">
-                  Define monthly token spend caps with automated notification triggers.
+                  Define monthly token spend caps with automated notification
+                  triggers.
                 </p>
               </div>
             </div>
@@ -264,7 +266,8 @@ export default function MultiModelAIPage() {
                 <span className="text-orange-500">Deployment Telemetry</span>
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground">
-                Optimized per-task allocation across cloud providers and on-premise hardware.
+                Optimized per-task allocation across cloud providers and
+                on-premise hardware.
               </p>
             </div>
 
@@ -276,18 +279,27 @@ export default function MultiModelAIPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <Badge variant="outline" className={`text-xs font-mono ${model.statusColor}`}>
+                      <Badge
+                        variant="outline"
+                        className={`text-xs font-mono ${model.statusColor}`}
+                      >
                         {model.status}
                       </Badge>
-                      <span className="text-xs font-mono text-muted-foreground">{model.provider}</span>
+                      <span className="text-xs font-mono text-muted-foreground">
+                        {model.provider}
+                      </span>
                     </div>
-                    <h3 className="font-bold text-xl mb-2 text-foreground">{model.name}</h3>
+                    <h3 className="font-bold text-xl mb-2 text-foreground">
+                      {model.name}
+                    </h3>
                     <p className="text-xs text-muted-foreground mb-4 leading-relaxed">
                       {model.useCase}
                     </p>
                   </div>
                   <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] font-mono text-zinc-400">
-                    <span className="text-orange-400 font-semibold">// Profile Specs:</span>
+                    <span className="text-orange-400 font-semibold">
+                      // Profile Specs:
+                    </span>
                     <br />
                     {model.stats}
                   </div>
@@ -308,10 +320,12 @@ export default function MultiModelAIPage() {
                 Inference Governance
               </Badge>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
-                How <span className="text-orange-500">Multi-Model Routing</span> Operates
+                How <span className="text-orange-500">Multi-Model Routing</span>{" "}
+                Operates
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground">
-                Safe key custody, per-project isolation, and zero markup billing.
+                Safe key custody, per-project isolation, and zero markup
+                billing.
               </p>
             </div>
 
@@ -322,7 +336,10 @@ export default function MultiModelAIPage() {
                 {achieveItems.map((item, idx) => {
                   const ItemIcon = item.icon;
                   return (
-                    <div key={idx} className="flex flex-col items-center text-center group">
+                    <div
+                      key={idx}
+                      className="flex flex-col items-center text-center group"
+                    >
                       <div className="relative mb-5 flex items-center justify-center">
                         <div className="w-[52px] h-[52px] rounded-2xl bg-background border-2 border-orange-500/30 group-hover:border-orange-500 shadow-md group-hover:shadow-orange-500/20 transition-all duration-300 flex items-center justify-center text-orange-500 group-hover:scale-110">
                           <ItemIcon className="w-6 h-6" />
@@ -377,7 +394,8 @@ export default function MultiModelAIPage() {
                 Supported Model Configurations
               </h2>
               <p className="text-sm sm:text-base text-white/90">
-                Deploy across commercial cloud endpoints, enterprise agreements, and self-hosted clusters.
+                Deploy across commercial cloud endpoints, enterprise agreements,
+                and self-hosted clusters.
               </p>
             </div>
 
@@ -395,14 +413,16 @@ export default function MultiModelAIPage() {
                   desc: "Use your existing enterprise cloud commitments and data residency compliance zones.",
                   badge: "Enterprise Cloud",
                   icon: Shield,
-                  color: "text-emerald-600 bg-emerald-500/10 border-emerald-500/20",
+                  color:
+                    "text-emerald-600 bg-emerald-500/10 border-emerald-500/20",
                 },
                 {
                   title: "Ollama & vLLM On-Premise",
                   desc: "Run inference on private GPU clusters with zero external network connectivity.",
                   badge: "Air-Gapped",
                   icon: Server,
-                  color: "text-purple-600 bg-purple-500/10 border-purple-500/20",
+                  color:
+                    "text-purple-600 bg-purple-500/10 border-purple-500/20",
                 },
                 {
                   title: "Granular Monthly Budgets",
@@ -423,7 +443,8 @@ export default function MultiModelAIPage() {
                   desc: "AES-256 encrypted at rest, decrypted only in memory during model execution.",
                   badge: "Security",
                   icon: Lock,
-                  color: "text-orange-600 bg-orange-500/10 border-orange-500/20",
+                  color:
+                    "text-orange-600 bg-orange-500/10 border-orange-500/20",
                 },
               ].map((cap, idx) => {
                 const IconComponent = cap.icon;
@@ -479,15 +500,21 @@ export default function MultiModelAIPage() {
                   <div className="space-y-3 text-xs text-muted-foreground font-mono">
                     <div className="flex items-center justify-between p-2.5 rounded bg-muted/40">
                       <span>Credential Storage:</span>
-                      <span className="text-emerald-500 font-bold">Encrypted at Rest (AES-256)</span>
+                      <span className="text-emerald-500 font-bold">
+                        Encrypted at Rest (AES-256)
+                      </span>
                     </div>
                     <div className="flex items-center justify-between p-2.5 rounded bg-muted/40">
                       <span>Data Retention Policy:</span>
-                      <span className="text-emerald-500 font-bold">Zero Model Training</span>
+                      <span className="text-emerald-500 font-bold">
+                        Zero Model Training
+                      </span>
                     </div>
                     <div className="flex items-center justify-between p-2.5 rounded bg-muted/40">
                       <span>Active Cost Ceiling:</span>
-                      <span className="text-blue-500 font-bold">$100 / project / mo</span>
+                      <span className="text-blue-500 font-bold">
+                        $100 / project / mo
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -502,10 +529,15 @@ export default function MultiModelAIPage() {
                 </Badge>
                 <h2 className="text-3xl sm:text-4xl font-bold mb-4 leading-tight">
                   Total autonomy over{" "}
-                  <span className="text-orange-500">model spend & security.</span>
+                  <span className="text-orange-500">
+                    model spend & security.
+                  </span>
                 </h2>
                 <p className="text-base text-muted-foreground mb-6 leading-relaxed">
-                  Your data is never pooled or used to train third-party foundation models. With BYOK and local Ollama options, your organization maintains absolute sovereignty over inference spend and IP.
+                  Your data is never pooled or used to train third-party
+                  foundation models. With BYOK and local Ollama options, your
+                  organization maintains absolute sovereignty over inference
+                  spend and IP.
                 </p>
                 <ul className="space-y-3 text-sm">
                   {[
@@ -539,10 +571,12 @@ export default function MultiModelAIPage() {
                 FAQ
               </Badge>
               <h2 className="text-3xl sm:text-4xl font-bold mb-2">
-                Frequently Asked <span className="text-orange-500">Questions</span>
+                Frequently Asked{" "}
+                <span className="text-orange-500">Questions</span>
               </h2>
               <p className="text-sm text-muted-foreground">
-                Everything you need to know about WalnutAI multi-model AI configuration.
+                Everything you need to know about WalnutAI multi-model AI
+                configuration.
               </p>
             </div>
             <Accordion className="w-full space-y-3">
@@ -577,7 +611,8 @@ export default function MultiModelAIPage() {
               Bring Your Preferred AI Models to WalnutAI
             </h2>
             <p className="text-base text-muted-foreground mb-8 max-w-xl mx-auto">
-              Configure your API keys or connect local Ollama inference in under 5 minutes.
+              Configure your API keys or connect local Ollama inference in under
+              5 minutes.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link href="/signup" className="w-full sm:w-auto">

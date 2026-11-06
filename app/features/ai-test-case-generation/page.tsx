@@ -42,7 +42,7 @@ const achieveItems = [
     kicker: "02",
     title: "Code-Aware Test Logic",
     description:
-      "When linked to repository gap analysis, WalnutAI aligns tests with actual code execution and edge conditions—not just written specs.",
+      "When linked to repository gap analysis, WalnutAI aligns tests with actual code execution and edge conditions-not just written specs.",
     icon: Code,
   },
   {
@@ -147,8 +147,8 @@ export default function AITestCaseGenerationPage() {
               </h1>
 
               <p className="text-lg text-foreground/60 max-w-2xl mb-8 leading-relaxed">
-                Generate exhaustive test cases—steps, edge cases, and Playwright
-                scripts—directly from user stories with complete human QA
+                Generate exhaustive test cases-steps, edge cases, and Playwright
+                scripts-directly from user stories with complete human QA
                 control.
               </p>
 

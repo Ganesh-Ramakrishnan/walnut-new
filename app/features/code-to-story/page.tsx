@@ -17,11 +17,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
+import { Card, CardTitle, CardDescription } from "@/components/ui/card";
 import {
   Accordion,
   AccordionItem,
@@ -34,14 +30,14 @@ const achieveItems = [
     kicker: "01",
     title: "Grounded in Directory Structure",
     description:
-      "Epics and Features map directly to actual directory architecture—`auth/` becomes Authentication and `payments/` becomes Checkout.",
+      "Epics and Features map directly to actual directory architecture-`auth/` becomes Authentication and `payments/` becomes Checkout.",
     icon: FolderTree,
   },
   {
     kicker: "02",
     title: "Derived from Implemented Code",
     description:
-      "Queries AST nodes and logic branches to generate descriptions and acceptance criteria matching real behavior—zero guesswork.",
+      "Queries AST nodes and logic branches to generate descriptions and acceptance criteria matching real behavior-zero guesswork.",
     icon: Code2,
   },
   {
@@ -141,7 +137,8 @@ export default function CodeToStoryPage() {
 
               <p className="text-lg text-foreground/60 max-w-2xl mb-8 leading-relaxed">
                 AST-parse your existing repository into structured Epics,
-                Features, and User Stories grounded in what your code actually implements.
+                Features, and User Stories grounded in what your code actually
+                implements.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 mb-8 w-full sm:w-auto">
@@ -216,7 +213,8 @@ export default function CodeToStoryPage() {
               Stop reverse-engineering legacy systems by hand
             </h2>
             <p className="text-white/90 text-base sm:text-lg max-w-3xl mx-auto mb-12 font-medium">
-              Years of unwritten tribal knowledge can now be transformed into structured user stories with acceptance criteria in minutes.
+              Years of unwritten tribal knowledge can now be transformed into
+              structured user stories with acceptance criteria in minutes.
             </p>
 
             {/* 3 Step Rapid Scan Cards */}
@@ -229,7 +227,8 @@ export default function CodeToStoryPage() {
                   AST Indexing
                 </h3>
                 <p className="text-sm text-zinc-600">
-                  Parses directory layouts, route handlers, controllers, and database models.
+                  Parses directory layouts, route handlers, controllers, and
+                  database models.
                 </p>
               </div>
               <div className="p-6 rounded-2xl bg-white text-zinc-900 shadow-xl">
@@ -240,7 +239,8 @@ export default function CodeToStoryPage() {
                   Story Synthesis
                 </h3>
                 <p className="text-sm text-zinc-600">
-                  Derives Epics, Features, and User Stories directly from business logic paths.
+                  Derives Epics, Features, and User Stories directly from
+                  business logic paths.
                 </p>
               </div>
               <div className="p-6 rounded-2xl bg-white text-zinc-900 shadow-xl">
@@ -251,7 +251,8 @@ export default function CodeToStoryPage() {
                   Sync to Workboard
                 </h3>
                 <p className="text-sm text-zinc-600">
-                  Exports living specifications directly into Jira, Azure DevOps, or Linear.
+                  Exports living specifications directly into Jira, Azure
+                  DevOps, or Linear.
                 </p>
               </div>
             </div>
@@ -273,7 +274,8 @@ export default function CodeToStoryPage() {
                 <span className="text-orange-500">Grounded in Real Code</span>
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground">
-                Zero hallucinated requirements. Stories reflect actual production code paths and parameters.
+                Zero hallucinated requirements. Stories reflect actual
+                production code paths and parameters.
               </p>
             </div>
 
@@ -285,23 +287,37 @@ export default function CodeToStoryPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <Badge variant="outline" className="text-xs font-mono text-emerald-500 border-emerald-500/30 bg-emerald-500/10">
+                      <Badge
+                        variant="outline"
+                        className="text-xs font-mono text-emerald-500 border-emerald-500/30 bg-emerald-500/10"
+                      >
                         {story.match}
                       </Badge>
-                      <span className="text-xs font-mono text-muted-foreground">{story.epic}</span>
+                      <span className="text-xs font-mono text-muted-foreground">
+                        {story.epic}
+                      </span>
                     </div>
-                    <h3 className="font-bold text-base mb-3 text-foreground">{story.title}</h3>
+                    <h3 className="font-bold text-base mb-3 text-foreground">
+                      {story.title}
+                    </h3>
                     <div className="space-y-1.5 mb-4">
                       {story.criteria.map((c, cIdx) => (
-                        <div key={cIdx} className="text-xs text-muted-foreground flex items-start gap-2">
-                          <span className="font-mono text-orange-500 shrink-0">•</span>
+                        <div
+                          key={cIdx}
+                          className="text-xs text-muted-foreground flex items-start gap-2"
+                        >
+                          <span className="font-mono text-orange-500 shrink-0">
+                            •
+                          </span>
                           <span>{c}</span>
                         </div>
                       ))}
                     </div>
                   </div>
                   <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] font-mono text-zinc-400">
-                    <span className="text-blue-400 font-semibold">// Source Origin:</span>
+                    <span className="text-blue-400 font-semibold">
+                      // Source Origin:
+                    </span>
                     <br />
                     {story.source}
                   </div>
@@ -325,7 +341,8 @@ export default function CodeToStoryPage() {
                 How <span className="text-orange-500">Code-to-Story</span> Works
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground">
-                From source tree to living specification documents with zero manual transcription.
+                From source tree to living specification documents with zero
+                manual transcription.
               </p>
             </div>
 
@@ -336,7 +353,10 @@ export default function CodeToStoryPage() {
                 {achieveItems.map((item, idx) => {
                   const ItemIcon = item.icon;
                   return (
-                    <div key={idx} className="flex flex-col items-center text-center group">
+                    <div
+                      key={idx}
+                      className="flex flex-col items-center text-center group"
+                    >
                       <div className="relative mb-5 flex items-center justify-center">
                         <div className="w-[52px] h-[52px] rounded-2xl bg-background border-2 border-orange-500/30 group-hover:border-orange-500 shadow-md group-hover:shadow-orange-500/20 transition-all duration-300 flex items-center justify-center text-orange-500 group-hover:scale-110">
                           <ItemIcon className="w-6 h-6" />
@@ -391,7 +411,8 @@ export default function CodeToStoryPage() {
                 Extracted Specification Dimensions
               </h2>
               <p className="text-sm sm:text-base text-white/90">
-                WalnutAI maps endpoints, databases, workflows, and edge exceptions directly from code.
+                WalnutAI maps endpoints, databases, workflows, and edge
+                exceptions directly from code.
               </p>
             </div>
 
@@ -402,21 +423,24 @@ export default function CodeToStoryPage() {
                   desc: "Converts repository file structure into structured Epics, Modules, and Feature trees.",
                   badge: "Structure",
                   icon: FolderTree,
-                  color: "text-emerald-600 bg-emerald-500/10 border-emerald-500/20",
+                  color:
+                    "text-emerald-600 bg-emerald-500/10 border-emerald-500/20",
                 },
                 {
                   title: "Acceptance Criteria Synthesis",
                   desc: "Formulates Given-When-Then rules based on conditional branching and validation guards.",
                   badge: "Criteria",
                   icon: FileCheck2,
-                  color: "text-orange-600 bg-orange-500/10 border-orange-500/20",
+                  color:
+                    "text-orange-600 bg-orange-500/10 border-orange-500/20",
                 },
                 {
                   title: "Legacy Monolith Refactoring",
                   desc: "Extracts business rules from decade-old codebases before microservice migrations.",
                   badge: "Modernization",
                   icon: Timer,
-                  color: "text-purple-600 bg-purple-500/10 border-purple-500/20",
+                  color:
+                    "text-purple-600 bg-purple-500/10 border-purple-500/20",
                 },
                 {
                   title: "Merkle Tree Incremental Updates",
@@ -493,15 +517,21 @@ export default function CodeToStoryPage() {
                   <div className="space-y-3 text-xs text-muted-foreground font-mono">
                     <div className="flex items-center justify-between p-2.5 rounded bg-muted/40">
                       <span>Parsed Source Files:</span>
-                      <span className="text-emerald-500 font-bold">1,842 files</span>
+                      <span className="text-emerald-500 font-bold">
+                        1,842 files
+                      </span>
                     </div>
                     <div className="flex items-center justify-between p-2.5 rounded bg-muted/40">
                       <span>Synthesized Epics:</span>
-                      <span className="text-blue-500 font-bold">14 Epics / 82 Stories</span>
+                      <span className="text-blue-500 font-bold">
+                        14 Epics / 82 Stories
+                      </span>
                     </div>
                     <div className="flex items-center justify-between p-2.5 rounded bg-muted/40">
                       <span>Verification:</span>
-                      <span className="text-emerald-500 font-bold">100% AST Grounded</span>
+                      <span className="text-emerald-500 font-bold">
+                        100% AST Grounded
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -516,10 +546,14 @@ export default function CodeToStoryPage() {
                 </Badge>
                 <h2 className="text-3xl sm:text-4xl font-bold mb-4 leading-tight">
                   Your codebase is the{" "}
-                  <span className="text-orange-500">single source of truth.</span>
+                  <span className="text-orange-500">
+                    single source of truth.
+                  </span>
                 </h2>
                 <p className="text-base text-muted-foreground mb-6 leading-relaxed">
-                  Forget stale Confluence wikis and lost Jira cards. Code-to-Story extracts live requirement specs directly from production source code, ensuring total alignment.
+                  Forget stale Confluence wikis and lost Jira cards.
+                  Code-to-Story extracts live requirement specs directly from
+                  production source code, ensuring total alignment.
                 </p>
                 <ul className="space-y-3 text-sm">
                   {[
@@ -553,7 +587,8 @@ export default function CodeToStoryPage() {
                 FAQ
               </Badge>
               <h2 className="text-3xl sm:text-4xl font-bold mb-2">
-                Frequently Asked <span className="text-orange-500">Questions</span>
+                Frequently Asked{" "}
+                <span className="text-orange-500">Questions</span>
               </h2>
               <p className="text-sm text-muted-foreground">
                 Everything you need to know about WalnutAI Code-to-Story.
@@ -591,7 +626,8 @@ export default function CodeToStoryPage() {
               Turn Your Code into Clear Requirements
             </h2>
             <p className="text-base text-muted-foreground mb-8 max-w-xl mx-auto">
-              Scan your repository in under 5 minutes and establish complete specifications across your entire stack.
+              Scan your repository in under 5 minutes and establish complete
+              specifications across your entire stack.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link href="/signup" className="w-full sm:w-auto">

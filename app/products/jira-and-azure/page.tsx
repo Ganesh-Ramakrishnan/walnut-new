@@ -48,7 +48,7 @@ const syncPillars = [
     title: "Import With Full Field Mapping",
     tagline: "Not Just Titles",
     description:
-      "WalnutAI maps Jira and Azure DevOps fields—epics, stories, acceptance criteria, priority, labels, assignees, and custom fields—into WalnutAI’s hierarchy without stripping rich context.",
+      "WalnutAI maps Jira and Azure DevOps fields-epics, stories, acceptance criteria, priority, labels, assignees, and custom fields-into WalnutAI’s hierarchy without stripping rich context.",
     icon: LayoutTemplate,
     badge: "Full Field Mapping",
     stats: "Epics, criteria & custom fields",
@@ -68,7 +68,7 @@ const syncPillars = [
     title: "Preserve Existing Team Workflows",
     tagline: "Zero Disruption",
     description:
-      "Teams don't change how they write stories or manage sprints. WalnutAI adds gap analysis, test generation, and traceability on top—your existing Jira process stays 100% as is.",
+      "Teams don't change how they write stories or manage sprints. WalnutAI adds gap analysis, test generation, and traceability on top-your existing Jira process stays 100% as is.",
     icon: Workflow,
     badge: "Zero Process Change",
     stats: "Fits in, not over",

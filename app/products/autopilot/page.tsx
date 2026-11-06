@@ -51,7 +51,7 @@ const achieveItems = [
     title: "Live Observability",
     tagline: "WebSocket Stream",
     description:
-      "Inspect agent steps in real time via live terminal output—every tool invocation, file read, syntax validation, and token cost breakdown.",
+      "Inspect agent steps in real time via live terminal output-every tool invocation, file read, syntax validation, and token cost breakdown.",
     icon: Terminal,
     badge: "Real-time",
     stats: "Sub-second telemetry",
@@ -155,7 +155,7 @@ const faqs = [
     id: "item-1",
     question: "What is an AI code generation agent?",
     answer:
-      "An AI code generation agent is an autonomous AI that reads a software requirement, explores your codebase, writes the implementation, and delivers it as a pull request—without human intervention.",
+      "An AI code generation agent is an autonomous AI that reads a software requirement, explores your codebase, writes the implementation, and delivers it as a pull request-without human intervention.",
   },
   {
     id: "item-2",
@@ -427,8 +427,8 @@ export default function AutopilotPage() {
             Ship more in every sprint without burning out engineers
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-            Roughly 80% of sprint development—CRUD operations, API endpoints,
-            form handlers, schema updates—follows predictable patterns.
+            Roughly 80% of sprint development-CRUD operations, API endpoints,
+            form handlers, schema updates-follows predictable patterns.
             WalnutAI’s Cloud Agent executes this layer, freeing engineers for
             the 20% requiring human judgment.
           </p>

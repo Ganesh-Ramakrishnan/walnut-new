@@ -32,7 +32,7 @@ const achieveItems = [
     kicker: "01",
     title: "Detect code gaps before QA",
     description:
-      "Semantically audits user stories and acceptance criteria against source code—flagging Missing, Incomplete, or Outdated logic with confidence scores and line references.",
+      "Semantically audits user stories and acceptance criteria against source code-flagging Missing, Incomplete, or Outdated logic with confidence scores and line references.",
     icon: Search,
   },
   {
@@ -53,7 +53,7 @@ const achieveItems = [
     kicker: "04",
     title: "Multi-repo scale",
     description:
-      "Audits repos up to 10GB and 100K+ files across GitHub, GitLab, and Azure DevOps—aggregating microservices into unified reports.",
+      "Audits repos up to 10GB and 100K+ files across GitHub, GitLab, and Azure DevOps-aggregating microservices into unified reports.",
     icon: Layers,
   },
 ];
@@ -104,7 +104,7 @@ export default function AIGapAnalysisPage() {
 
               <p className="text-lg text-foreground/60 max-w-2xl mb-8 leading-relaxed">
                 WalnutAI semantically audits requirements against
-                code—identifying missing logic, outdated stories, and code
+                code-identifying missing logic, outdated stories, and code
                 quality issues before QA.
               </p>
 

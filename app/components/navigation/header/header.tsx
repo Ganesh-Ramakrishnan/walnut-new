@@ -80,7 +80,7 @@ export function Header() {
       <div className="container flex h-14 items-center justify-between px-4 sm:px-8 max-w-7xl mx-auto relative">
         <div className="flex items-center gap-6 md:gap-8">
           <Link href="/" className="flex items-center space-x-2">
-            <span className="font-semibold text-lg">Walnut AI</span>
+            <span className="font-medium text-lg">Walnut AI</span>
           </Link>
         </div>
 
@@ -93,7 +93,7 @@ export function Header() {
                   Products
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <ul className="grid w-[400px] gap-6 p-6 md:w-[640px] md:grid-cols-2 lg:w-[940px] xl:w-[1240px] xl:max-w-7xl lg:grid-cols-4">
+                  <ul className="grid w-[400px] gap-6 p-6 md:w-[640px] md:grid-cols-2 lg:w-[880px] xl:w-[980px] lg:grid-cols-4">
                     {[
                       {
                         title: "Autopilot",
@@ -229,7 +229,7 @@ export function Header() {
                   Features
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <ul className="grid w-[400px] gap-6 p-6 md:w-[600px] md:grid-cols-2 lg:w-[900px] xl:w-[1280px] xl:max-w-7xl lg:grid-cols-4">
+                  <ul className="grid w-[400px] gap-6 p-6 md:w-[600px] md:grid-cols-2 lg:w-[880px] xl:w-[980px] lg:grid-cols-4">
                     {Object.values(GROUPS).map((group) => (
                       <li key={group.name} className="flex flex-col gap-2">
                         <h4 className="font-medium text-sm text-muted-foreground mb-2 px-2">
@@ -334,71 +334,71 @@ export function Header() {
                   Resources
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <ul className="grid w-[400px] gap-6 p-6 md:w-[600px] md:grid-cols-2 lg:w-[900px] xl:w-[1280px] xl:max-w-7xl lg:grid-cols-4">
+                  <ul className="grid w-[400px] gap-2 p-3 md:w-[600px] md:grid-cols-2 lg:w-[880px] xl:w-[980px] lg:grid-cols-4">
                     {[
                       {
                         title: "Changelog",
                         href: "/changelog",
                         desc: "See what's new and improved.",
                         icon: Sparkles,
-                        color: "text-amber-500",
-                        bg: "bg-amber-500/10 dark:bg-amber-500/20",
+                        color: "text-orange-500",
+                        bg: "bg-orange-500/10 dark:bg-orange-500/20",
                       },
                       {
                         title: "Docs",
                         href: "https://docs.walnutai.ai/",
                         desc: "Explore our guides and API reference.",
                         icon: BookOpen,
-                        color: "text-blue-500",
-                        bg: "bg-blue-500/10 dark:bg-blue-500/20",
+                        color: "text-orange-500",
+                        bg: "bg-orange-500/10 dark:bg-orange-500/20",
                       },
                       {
                         title: "Integrations",
                         href: "/integrations",
                         desc: "Connect with your favorite tools.",
                         icon: Blocks,
-                        color: "text-pink-500",
-                        bg: "bg-pink-500/10 dark:bg-pink-500/20",
+                        color: "text-orange-500",
+                        bg: "bg-orange-500/10 dark:bg-orange-500/20",
                       },
                       {
                         title: "Blog",
                         href: "/blog",
                         desc: "Read our latest news and articles.",
                         icon: Newspaper,
-                        color: "text-green-500",
-                        bg: "bg-green-500/10 dark:bg-green-500/20",
+                        color: "text-orange-500",
+                        bg: "bg-orange-500/10 dark:bg-orange-500/20",
                       },
                       {
                         title: "Reports",
                         href: "/reports",
                         desc: "Deep dives and industry analysis.",
                         icon: PieChart,
-                        color: "text-purple-500",
-                        bg: "bg-purple-500/10 dark:bg-purple-500/20",
+                        color: "text-orange-500",
+                        bg: "bg-orange-500/10 dark:bg-orange-500/20",
                       },
                       {
                         title: "Events",
                         href: "/events",
                         desc: "Join our webinars and meetups.",
                         icon: Calendar,
-                        color: "text-red-500",
-                        bg: "bg-red-500/10 dark:bg-red-500/20",
+                        color: "text-orange-500",
+                        bg: "bg-orange-500/10 dark:bg-orange-500/20",
                       },
                       {
                         title: "Community",
                         href: "/community",
                         desc: "Connect with other developers.",
                         icon: Users,
-                        color: "text-indigo-500",
-                        bg: "bg-indigo-500/10 dark:bg-indigo-500/20",
+                        color: "text-orange-500",
+                        bg: "bg-orange-500/10 dark:bg-orange-500/20",
                       },
                       {
                         title: "Contact Us",
                         href: "/contact",
                         desc: "Get in touch with our team.",
                         icon: Mail,
-                        color: "text-teal-500",
-                        bg: "bg-teal-500/10 dark:bg-teal-500/20",
+                        color: "text-orange-500",
+                        bg: "bg-orange-500/10 dark:bg-orange-500/20",
                       },
                     ].map((item) => {
                       const Icon = item.icon;
@@ -408,20 +408,20 @@ export function Header() {
                             render={
                               <Link
                                 href={item.href}
-                                className="group flex items-start gap-4 select-none rounded-md p-4 no-underline outline-none transition-colors hover:bg-muted focus:bg-muted text-foreground/70"
+                                className="group flex items-start gap-3 select-none rounded-lg p-2.5 no-underline outline-none transition-colors hover:bg-muted focus:bg-muted text-foreground/70"
                               />
                             }
                           >
                             <div
-                              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border/50 shadow-sm ${item.bg}`}
+                              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border/50 shadow-sm ${item.bg}`}
                             >
-                              <Icon size={20} className={item.color} />
+                              <Icon size={18} className={item.color} />
                             </div>
                             <div className="flex flex-col mt-0.5">
-                              <div className="text-[14px] font-medium leading-none text-foreground mb-1.5">
+                              <div className="text-[13.5px] font-medium leading-none text-foreground mb-1">
                                 {item.title}
                               </div>
-                              <p className="line-clamp-2 text-[12px] leading-snug text-muted-foreground">
+                              <p className="line-clamp-2 text-[12px] leading-relaxed text-muted-foreground">
                                 {item.desc}
                               </p>
                             </div>

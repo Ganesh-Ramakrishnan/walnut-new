@@ -50,7 +50,7 @@ const extensionPillars = [
     title: "Ask Mode: Grounded Repository Q&A",
     tagline: "Semantic Code Search",
     description:
-      "Ask anything about your codebase—architecture boundaries, auth flows, module dependencies. Answers are grounded in real AST code analysis, never generic AI hallucinations.",
+      "Ask anything about your codebase-architecture boundaries, auth flows, module dependencies. Answers are grounded in real AST code analysis, never generic AI hallucinations.",
     icon: MessageSquareCode,
     badge: "AST Code Search",
     stats: "Grounded in your actual repo",
@@ -202,7 +202,7 @@ const faqs = [
     id: "item-1",
     question: "What is an AI coding assistant for VS Code?",
     answer:
-      "An AI coding assistant for VS Code is an extension that brings autonomous AI capabilities directly into your editor—allowing you to query your codebase, plan implementations, and execute multi-file changes without switching to an external browser tab.",
+      "An AI coding assistant for VS Code is an extension that brings autonomous AI capabilities directly into your editor-allowing you to query your codebase, plan implementations, and execute multi-file changes without switching to an external browser tab.",
   },
   {
     id: "item-2",
@@ -257,7 +257,7 @@ const VSCodeAnimation = () => {
         </div>
         <div className="text-xs text-[#cccccc] font-sans flex items-center gap-2">
           <Code className="w-3.5 h-3.5 text-orange-400" />
-          WalnutAI Extension — auth.ts
+          WalnutAI Extension - auth.ts
         </div>
         <Badge
           variant="outline"
@@ -401,7 +401,7 @@ export default function VSCodeExtensionPage() {
             <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed">
               Ask, Plan, and Agent modes directly in your IDE. Query your
               codebase, plan features with human sign-off, and spawn autonomous
-              sub-agents—without context switching.
+              sub-agents-without context switching.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center gap-3 mb-6 w-full sm:w-auto">
@@ -637,16 +637,16 @@ export default function VSCodeExtensionPage() {
                 <p>
                   1. [Edit]{" "}
                   <span className="text-emerald-300">src/auth/provider.ts</span>{" "}
-                  — Add Google OAuth config
+                  - Add Google OAuth config
                 </p>
                 <p>
                   2. [Create]{" "}
                   <span className="text-emerald-300">src/auth/session.ts</span>{" "}
-                  — Validate JWT token expiration
+                  - Validate JWT token expiration
                 </p>
                 <p>
                   3. [Test]{" "}
-                  <span className="text-emerald-300">tests/auth.test.ts</span> —
+                  <span className="text-emerald-300">tests/auth.test.ts</span> -
                   4 integration test cases
                 </p>
                 <p className="text-zinc-500 pt-1">
@@ -726,7 +726,7 @@ export default function VSCodeExtensionPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                  Zero blocking—your editor remains responsive and fast
+                  Zero blocking-your editor remains responsive and fast
                 </div>
               </div>
             </div>

@@ -17,11 +17,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
+import { Card, CardTitle, CardDescription } from "@/components/ui/card";
 import {
   Accordion,
   AccordionItem,
@@ -34,7 +30,7 @@ const achieveItems = [
     kicker: "01",
     title: "Universal Protocol Standard",
     description:
-      "Connect any external MCP server—Figma, GitHub, Slack, Postgres, internal microservice APIs, or custom servers—directly into WalnutAI.",
+      "Connect any external MCP server-Figma, GitHub, Slack, Postgres, internal microservice APIs, or custom servers-directly into WalnutAI.",
     icon: Plug,
   },
   {
@@ -89,7 +85,8 @@ export default function MCPIntegrationPage() {
       server: "PostgreSQL Database MCP",
       status: "Connected · 12 Tools",
       statusColor: "text-emerald-500 border-emerald-500/30 bg-emerald-500/10",
-      description: "Agents inspect table schemas and verify migration scripts against live dev database instances.",
+      description:
+        "Agents inspect table schemas and verify migration scripts against live dev database instances.",
       capabilities: [
         "get_schema(table_name) &rarr; Returns column types and foreign keys",
         "execute_dry_run_migration() &rarr; Validates syntax before saving",
@@ -100,7 +97,8 @@ export default function MCPIntegrationPage() {
       server: "Figma REST API MCP",
       status: "Connected · 6 Tools",
       statusColor: "text-emerald-500 border-emerald-500/30 bg-emerald-500/10",
-      description: "Agents read component tokens, layout paddings, and interaction nodes during UI code generation.",
+      description:
+        "Agents read component tokens, layout paddings, and interaction nodes during UI code generation.",
       capabilities: [
         "get_frame_nodes(node_id) &rarr; Fetches JSON vector tree",
         "get_design_tokens() &rarr; Extracts color, radius, and font variables",
@@ -111,7 +109,8 @@ export default function MCPIntegrationPage() {
       server: "Internal Auth Microservice MCP",
       status: "Custom Server · 4 Tools",
       statusColor: "text-blue-500 border-blue-500/30 bg-blue-500/10",
-      description: "Connects company-internal IAM service for role validation logic and permission scope audits.",
+      description:
+        "Connects company-internal IAM service for role validation logic and permission scope audits.",
       capabilities: [
         "verify_scope_matrix() &rarr; Validates role permissions",
         "mock_oauth_token() &rarr; Emits test fixtures for sandbox runs",
@@ -136,12 +135,15 @@ export default function MCPIntegrationPage() {
 
               <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-foreground leading-[1.1]">
                 Every Tool You Use,{" "}
-                <span className="text-orange-500">Connected to Your Agents.</span>
+                <span className="text-orange-500">
+                  Connected to Your Agents.
+                </span>
               </h1>
 
               <p className="text-lg text-foreground/60 max-w-2xl mb-8 leading-relaxed">
-                Connect external Model Context Protocol (MCP) servers directly to WalnutAI.
-                Give autonomous agents direct access to databases, Figma, GitHub, and internal APIs.
+                Connect external Model Context Protocol (MCP) servers directly
+                to WalnutAI. Give autonomous agents direct access to databases,
+                Figma, GitHub, and internal APIs.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 mb-8 w-full sm:w-auto">
@@ -216,7 +218,9 @@ export default function MCPIntegrationPage() {
               Stop copying information between disconnected tools
             </h2>
             <p className="text-white/90 text-base sm:text-lg max-w-3xl mx-auto mb-12 font-medium">
-              When AI agents lack access to your databases, design systems, and internal services, developers end up serving as human clipboards. MCP bridges your full stack directly into the code editor.
+              When AI agents lack access to your databases, design systems, and
+              internal services, developers end up serving as human clipboards.
+              MCP bridges your full stack directly into the code editor.
             </p>
 
             {/* 3 Step Rapid Scan Cards */}
@@ -229,7 +233,8 @@ export default function MCPIntegrationPage() {
                   Register MCP Server
                 </h3>
                 <p className="text-sm text-zinc-600">
-                  Add server config in mcp_config.json with auth headers or local socket paths.
+                  Add server config in mcp_config.json with auth headers or
+                  local socket paths.
                 </p>
               </div>
               <div className="p-6 rounded-2xl bg-white text-zinc-900 shadow-xl">
@@ -240,7 +245,8 @@ export default function MCPIntegrationPage() {
                   Tool Discovery
                 </h3>
                 <p className="text-sm text-zinc-600">
-                  WalnutAI parses exposed schemas and makes tools available to all agents.
+                  WalnutAI parses exposed schemas and makes tools available to
+                  all agents.
                 </p>
               </div>
               <div className="p-6 rounded-2xl bg-white text-zinc-900 shadow-xl">
@@ -251,7 +257,8 @@ export default function MCPIntegrationPage() {
                   Autonomous Execution
                 </h3>
                 <p className="text-sm text-zinc-600">
-                  Agents query external schemas, design tokens, and APIs during code generation.
+                  Agents query external schemas, design tokens, and APIs during
+                  code generation.
                 </p>
               </div>
             </div>
@@ -273,7 +280,8 @@ export default function MCPIntegrationPage() {
                 <span className="text-orange-500">Exposed to Agents</span>
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground">
-                Standardized callable tool definitions with type-safe schema parameters.
+                Standardized callable tool definitions with type-safe schema
+                parameters.
               </p>
             </div>
 
@@ -285,18 +293,28 @@ export default function MCPIntegrationPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <Badge variant="outline" className={`text-xs font-mono ${mockup.statusColor}`}>
+                      <Badge
+                        variant="outline"
+                        className={`text-xs font-mono ${mockup.statusColor}`}
+                      >
                         {mockup.status}
                       </Badge>
-                      <span className="text-xs font-mono text-muted-foreground">MCP Server</span>
+                      <span className="text-xs font-mono text-muted-foreground">
+                        MCP Server
+                      </span>
                     </div>
-                    <h3 className="font-bold text-base mb-2 text-foreground">{mockup.server}</h3>
+                    <h3 className="font-bold text-base mb-2 text-foreground">
+                      {mockup.server}
+                    </h3>
                     <p className="text-xs text-muted-foreground mb-4 leading-relaxed">
                       {mockup.description}
                     </p>
                     <div className="space-y-1.5 mb-4">
                       {mockup.capabilities.map((cap, cIdx) => (
-                        <div key={cIdx} className="text-xs text-muted-foreground flex items-start gap-2">
+                        <div
+                          key={cIdx}
+                          className="text-xs text-muted-foreground flex items-start gap-2"
+                        >
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
                           <span dangerouslySetInnerHTML={{ __html: cap }} />
                         </div>
@@ -304,7 +322,9 @@ export default function MCPIntegrationPage() {
                     </div>
                   </div>
                   <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] font-mono text-zinc-400">
-                    <span className="text-emerald-400 font-semibold">// Integration Status:</span>
+                    <span className="text-emerald-400 font-semibold">
+                      // Integration Status:
+                    </span>
                     <br />
                     Active and callable across all code-gen sessions.
                   </div>
@@ -325,7 +345,8 @@ export default function MCPIntegrationPage() {
                 Protocol Flow
               </Badge>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
-                How <span className="text-orange-500">MCP Integration</span> Works
+                How <span className="text-orange-500">MCP Integration</span>{" "}
+                Works
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground">
                 From server connection to autonomous in-flight tool execution.
@@ -339,7 +360,10 @@ export default function MCPIntegrationPage() {
                 {achieveItems.map((item, idx) => {
                   const ItemIcon = item.icon;
                   return (
-                    <div key={idx} className="flex flex-col items-center text-center group">
+                    <div
+                      key={idx}
+                      className="flex flex-col items-center text-center group"
+                    >
                       <div className="relative mb-5 flex items-center justify-center">
                         <div className="w-[52px] h-[52px] rounded-2xl bg-background border-2 border-orange-500/30 group-hover:border-orange-500 shadow-md group-hover:shadow-orange-500/20 transition-all duration-300 flex items-center justify-center text-orange-500 group-hover:scale-110">
                           <ItemIcon className="w-6 h-6" />
@@ -394,7 +418,8 @@ export default function MCPIntegrationPage() {
                 Supported MCP Tool Ecosystems
               </h2>
               <p className="text-sm sm:text-base text-white/90">
-                Connect databases, APIs, design systems, and internal services without vendor lock-in.
+                Connect databases, APIs, design systems, and internal services
+                without vendor lock-in.
               </p>
             </div>
 
@@ -419,7 +444,8 @@ export default function MCPIntegrationPage() {
                   desc: "Expose company-internal REST, gRPC, and GraphQL contracts directly to agents.",
                   badge: "Internal APIs",
                   icon: Cpu,
-                  color: "text-emerald-600 bg-emerald-500/10 border-emerald-500/20",
+                  color:
+                    "text-emerald-600 bg-emerald-500/10 border-emerald-500/20",
                 },
                 {
                   title: "Git Host Telemetry",
@@ -433,14 +459,16 @@ export default function MCPIntegrationPage() {
                   desc: "Post summaries, request engineer clarifications, and notify release channels.",
                   badge: "ChatOps",
                   icon: Share2,
-                  color: "text-purple-600 bg-purple-500/10 border-purple-500/20",
+                  color:
+                    "text-purple-600 bg-purple-500/10 border-purple-500/20",
                 },
                 {
                   title: "Custom In-House Servers",
                   desc: "Write lightweight TypeScript or Python servers in under 50 lines of code.",
                   badge: "Custom MCP",
                   icon: Plug,
-                  color: "text-orange-600 bg-orange-500/10 border-orange-500/20",
+                  color:
+                    "text-orange-600 bg-orange-500/10 border-orange-500/20",
                 },
               ].map((cap, idx) => {
                 const IconComponent = cap.icon;
@@ -496,15 +524,21 @@ export default function MCPIntegrationPage() {
                   <div className="space-y-3 text-xs text-muted-foreground font-mono">
                     <div className="flex items-center justify-between p-2.5 rounded bg-muted/40">
                       <span>Server Execution Boundary:</span>
-                      <span className="text-emerald-500 font-bold">Local / Private VPC Only</span>
+                      <span className="text-emerald-500 font-bold">
+                        Local / Private VPC Only
+                      </span>
                     </div>
                     <div className="flex items-center justify-between p-2.5 rounded bg-muted/40">
                       <span>Tool Authentication:</span>
-                      <span className="text-blue-500 font-bold">Encrypted Token Vault</span>
+                      <span className="text-blue-500 font-bold">
+                        Encrypted Token Vault
+                      </span>
                     </div>
                     <div className="flex items-center justify-between p-2.5 rounded bg-muted/40">
                       <span>Destructive Action Gate:</span>
-                      <span className="text-amber-500 font-bold">User Confirmation Required</span>
+                      <span className="text-amber-500 font-bold">
+                        User Confirmation Required
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -519,10 +553,15 @@ export default function MCPIntegrationPage() {
                 </Badge>
                 <h2 className="text-3xl sm:text-4xl font-bold mb-4 leading-tight">
                   Extensible power with{" "}
-                  <span className="text-orange-500">strict safety boundaries.</span>
+                  <span className="text-orange-500">
+                    strict safety boundaries.
+                  </span>
                 </h2>
                 <p className="text-base text-muted-foreground mb-6 leading-relaxed">
-                  MCP tools run strictly in your designated execution environment. WalnutAI agents require explicit confirmation before performing sensitive actions like write queries or external deployments.
+                  MCP tools run strictly in your designated execution
+                  environment. WalnutAI agents require explicit confirmation
+                  before performing sensitive actions like write queries or
+                  external deployments.
                 </p>
                 <ul className="space-y-3 text-sm">
                   {[
@@ -556,10 +595,12 @@ export default function MCPIntegrationPage() {
                 FAQ
               </Badge>
               <h2 className="text-3xl sm:text-4xl font-bold mb-2">
-                Frequently Asked <span className="text-orange-500">Questions</span>
+                Frequently Asked{" "}
+                <span className="text-orange-500">Questions</span>
               </h2>
               <p className="text-sm text-muted-foreground">
-                Everything you need to know about WalnutAI Model Context Protocol integration.
+                Everything you need to know about WalnutAI Model Context
+                Protocol integration.
               </p>
             </div>
             <Accordion className="w-full space-y-3">
@@ -594,7 +635,8 @@ export default function MCPIntegrationPage() {
               Bring Your Entire Tech Stack into WalnutAI
             </h2>
             <p className="text-base text-muted-foreground mb-8 max-w-xl mx-auto">
-              Configure your first MCP server in seconds and unlock custom agent tools across your codebase.
+              Configure your first MCP server in seconds and unlock custom agent
+              tools across your codebase.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link href="/signup" className="w-full sm:w-auto">

@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { RibbonBackground } from "@/components/RibbonBackground";
 
 const coverageItems = [
@@ -123,9 +124,54 @@ export default function Home() {
           <div className="container relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-12 items-center">
             {/* Left Column: Copy & CTAs */}
             <div className="flex flex-col items-start text-left">
-              <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-orange-500">
-                AI-Powered SDLC Automation
-              </h1>
+              <motion.h1
+                initial="hidden"
+                animate="visible"
+                variants={{
+                  hidden: {},
+                  visible: {
+                    transition: {
+                      staggerChildren: 0.065,
+                      delayChildren: 0.15,
+                    },
+                  },
+                }}
+                className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-orange-500 flex flex-wrap"
+              >
+                {"AI-Powered SDLC Automation"
+                  .split(" ")
+                  .map((word, wordIndex) => (
+                    <span
+                      key={wordIndex}
+                      className="inline-block whitespace-nowrap mr-[0.3em]"
+                    >
+                      {Array.from(word).map((char, charIndex) => (
+                        <motion.span
+                          key={charIndex}
+                          className="inline-block"
+                          variants={{
+                            hidden: {
+                              opacity: 0,
+                              x: -18,
+                              filter: "blur(12px)",
+                            },
+                            visible: {
+                              opacity: 1,
+                              x: 0,
+                              filter: "blur(0px)",
+                              transition: {
+                                duration: 0.75,
+                                ease: [0.16, 1, 0.3, 1],
+                              },
+                            },
+                          }}
+                        >
+                          {char}
+                        </motion.span>
+                      ))}
+                    </span>
+                  ))}
+              </motion.h1>
 
               <h2 className="text-xl md:text-2xl font-semibold text-foreground/80 mb-4">
                 From Requirements to Release
@@ -135,35 +181,27 @@ export default function Home() {
                 generates tests, finds gaps, and accelerates releases.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 mb-8 w-full sm:w-auto">
-                <Link
-                  href="/signup"
-                  className="inline-flex w-full sm:w-auto items-center justify-center px-8 py-4 rounded-full bg-orange-500 text-white font-semibold text-lg hover:bg-orange-600 hover:-translate-y-0.5 transition-all shadow-lg shadow-orange-500/25"
+              <div className="flex flex-col sm:flex-row items-center sm:items-start gap-3 mb-8 w-full sm:w-auto">
+                <Button
+                  render={<Link href="/signup" />}
+                  className="w-full sm:w-auto h-11 px-6 rounded-full bg-orange-500 text-white font-semibold text-sm hover:bg-orange-600 hover:-translate-y-0.5 transition-all shadow-md shadow-orange-500/20"
                 >
                   Start Free Trial
-                  <svg
-                    className="w-5 h-5 ml-2"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M14 5l7 7m0 0l-7 7m7-7H3"
-                    ></path>
-                  </svg>
-                </Link>
-                <Link
-                  href="https://www.youtube.com/@walnutai_ai"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-full sm:w-auto items-center justify-center px-8 py-4 rounded-full bg-transparent border border-border text-foreground font-semibold text-lg hover:bg-muted transition-colors"
+                  <ArrowRight className="w-4 h-4 ml-1.5" />
+                </Button>
+                <Button
+                  variant="outline"
+                  render={
+                    <Link
+                      href="https://www.youtube.com/@walnutai_ai"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    />
+                  }
+                  className="w-full sm:w-auto h-11 px-6 rounded-full bg-transparent border-border text-foreground font-semibold text-sm hover:bg-muted transition-colors"
                 >
                   <svg
-                    className="w-5 h-5 mr-2 text-foreground/70"
+                    className="w-4 h-4 mr-2 text-foreground/70"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -183,7 +221,7 @@ export default function Home() {
                     ></path>
                   </svg>
                   Watch 2-min demo
-                </Link>
+                </Button>
               </div>
 
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-foreground/60 font-medium">
