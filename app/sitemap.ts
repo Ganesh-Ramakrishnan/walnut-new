@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllSlugsFromDB } from "@/lib/blogData";
+import { getAllSlugsFromWix } from "@/lib/blogData";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.walnutai.ai";
@@ -57,10 +57,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  // Dynamic blog routes (fetched from MongoDB with static fallback)
+  // Dynamic blog routes (fetched from Wix Headless with static fallback)
   let blogRoutes: MetadataRoute.Sitemap = [];
   try {
-    const slugs = await getAllSlugsFromDB();
+    const slugs = await getAllSlugsFromWix();
     blogRoutes = slugs.map((slug) => ({
       url: `${baseUrl}/blog/${slug}`,
       lastModified: now,

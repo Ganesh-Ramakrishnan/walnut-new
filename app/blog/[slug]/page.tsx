@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import {
-  getPostBySlugFromDB,
-  getAllSlugsFromDB,
-  getAllPostsFromDB,
+  getPostBySlugFromWix,
+  getAllSlugsFromWix,
+  getAllPostsFromWix,
 } from "@/lib/blogData";
 import BlogPostContent from "@/components/BlogPostContent";
 
@@ -13,15 +13,15 @@ interface BlogPostPageProps {
 export const revalidate = 60;
 
 export async function generateStaticParams() {
-  const slugs = await getAllSlugsFromDB();
+  const slugs = await getAllSlugsFromWix();
   return slugs.map((slug) => ({ slug }));
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
   const [post, allPosts] = await Promise.all([
-    getPostBySlugFromDB(slug),
-    getAllPostsFromDB(),
+    getPostBySlugFromWix(slug),
+    getAllPostsFromWix(),
   ]);
 
   if (!post) {

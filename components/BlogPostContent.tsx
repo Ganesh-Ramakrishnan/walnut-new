@@ -96,7 +96,7 @@ export default function BlogPostContent({
       {/* Blog Content with margins */}
       <section className="my-10 px-2 sm:px-4 md:px-6">
         <div
-          className="prose prose-neutral dark:prose-invert max-w-none text-foreground/90 leading-relaxed"
+          className="blog-rich-content max-w-none text-foreground leading-relaxed"
           dangerouslySetInnerHTML={{ __html: post.content }}
         />
       </section>

@@ -1,113 +1,126 @@
-import { connectDB } from "@/lib/mongodb";
-import Blog, { type IBlog } from "@/models/Blog";
-import { blogPosts, type BlogPost } from "@/data/blogPosts";
+import { getWixClient, formatWixImageUrl, richContentToHtml } from "@/lib/wixClient";
+import type { BlogPost } from "@/data/blogPosts";
 
-export function livePostFilter(now: Date = new Date()) {
-  return {
-    published: true,
-    $or: [
-      { publishAt: { $exists: false } },
-      { publishAt: null },
-      { publishAt: { $lte: now } },
-    ],
-  };
-}
-
-// Fetches all posts from MongoDB, falls back to static data if DB unavailable
-export async function getAllPostsFromDB(): Promise<BlogPost[]> {
-  if (!process.env.MONGODB_URI) {
-    return [...blogPosts].sort(
-      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-    );
-  }
-
+export async function getAllPostsFromWix(): Promise<BlogPost[]> {
   try {
-    await connectDB();
-    const dbPosts = (await Blog.find(livePostFilter(), { content: 0, faqs: 0 })
-      .sort({ date: -1 })
-      .lean()) as unknown as (IBlog & { _id: unknown })[];
+    const client = getWixClient();
+    const [postsRes, catsRes, tagsRes] = await Promise.all([
+      client.posts.queryPosts().find(),
+      client.categories.queryCategories().find().catch(() => ({ items: [] })),
+      client.tags.queryTags().find().catch(() => ({ items: [] })),
+    ]);
 
-    if (dbPosts && dbPosts.length > 0) {
-      return dbPosts.map((p) => ({
-        slug: p.slug,
-        title: p.title,
-        excerpt: p.excerpt,
-        content: p.content || "",
-        date: p.date,
-        author: p.author,
-        authorTitle: p.authorTitle || "",
-        authorLinkedin: p.authorLinkedin || "",
-        image: p.image,
-        category: p.category,
-        tags: p.tags || [],
-        faqs: p.faqs || [],
-        seoTitle: p.seoTitle || "",
-        metaDescription: p.metaDescription || "",
-        relatedLinks: p.relatedLinks || [],
-      }));
+    const catMap = new Map<string, string>();
+    catsRes.items?.forEach((c) => {
+      if (c._id && c.label) catMap.set(c._id, c.label);
+    });
+
+    const tagMap = new Map<string, string>();
+    tagsRes.items?.forEach((t) => {
+      if (t._id && t.label) tagMap.set(t._id, t.label);
+    });
+
+    if (postsRes.items && postsRes.items.length > 0) {
+      const wixPosts: BlogPost[] = postsRes.items.map((p) => {
+        const catName =
+          p.categoryIds && p.categoryIds.length > 0
+            ? catMap.get(p.categoryIds[0]) || "General"
+            : "General";
+
+        const postTags = (p.tagIds || [])
+          .map((id) => tagMap.get(id))
+          .filter((t): t is string => Boolean(t));
+
+        const image = formatWixImageUrl(p.media?.wixMedia?.image);
+
+        return {
+          slug: p.slug || p._id || "",
+          title: p.title || "Untitled Post",
+          excerpt: p.excerpt || "",
+          content: "",
+          date: p.firstPublishedDate
+            ? new Date(p.firstPublishedDate).toISOString().split("T")[0]
+            : new Date().toISOString().split("T")[0],
+          author: "WalnutAI Team",
+          authorTitle: "Engineering & QA",
+          authorLinkedin: "",
+          image: image || "",
+          category: catName,
+          tags: postTags,
+          faqs: [],
+          seoTitle: p.title || "",
+          metaDescription: p.excerpt || "",
+          relatedLinks: [],
+        };
+      });
+
+      return wixPosts.sort(
+        (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+      );
     }
+    return [];
   } catch (error) {
-    console.error("Failed to fetch from MongoDB, using static data:", error);
+    console.error("Failed to fetch posts from Wix Headless:", error);
+    return [];
   }
-
-  return [...blogPosts].sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-  );
 }
 
-// Fetches a single post by slug from MongoDB, falls back to static data
-export async function getPostBySlugFromDB(slug: string): Promise<BlogPost | undefined> {
-  if (!process.env.MONGODB_URI) {
-    return blogPosts.find((p) => p.slug === slug);
-  }
-
+export async function getPostBySlugFromWix(
+  slug: string
+): Promise<BlogPost | undefined> {
   try {
-    await connectDB();
-    const post = (await Blog.findOne({
-      slug,
-      ...livePostFilter(),
-    }).lean()) as unknown as (IBlog & { _id: unknown }) | null;
+    const client = getWixClient();
+    const query = await client.posts
+      .queryPosts()
+      .eq("slug", slug)
+      .find();
 
-    if (post) {
+    const postItem = query.items?.[0];
+
+    if (postItem && postItem._id) {
+      const fullPost = await client.posts.getPost(postItem._id, {
+        fieldsets: ["RICH_CONTENT", "URL"],
+      });
+
+      const htmlContent = richContentToHtml(fullPost.richContent);
+      const image = formatWixImageUrl(fullPost.media?.wixMedia?.image);
+
       return {
-        slug: post.slug,
-        title: post.title,
-        excerpt: post.excerpt,
-        content: post.content,
-        date: post.date,
-        author: post.author,
-        authorTitle: post.authorTitle || "",
-        authorLinkedin: post.authorLinkedin || "",
-        image: post.image,
-        category: post.category,
-        tags: post.tags || [],
-        faqs: post.faqs || [],
-        seoTitle: post.seoTitle || "",
-        metaDescription: post.metaDescription || "",
-        relatedLinks: post.relatedLinks || [],
+        slug: fullPost.slug || slug,
+        title: fullPost.title || "Untitled",
+        excerpt: fullPost.excerpt || "",
+        content: htmlContent || `<p>${fullPost.excerpt || ""}</p>`,
+        date: fullPost.firstPublishedDate
+          ? new Date(fullPost.firstPublishedDate).toISOString().split("T")[0]
+          : new Date().toISOString().split("T")[0],
+        author: "WalnutAI Team",
+        authorTitle: "Engineering & QA",
+        authorLinkedin: "",
+        image: image || "",
+        category: "General",
+        tags: [],
+        faqs: [],
+        seoTitle: fullPost.title || "",
+        metaDescription: fullPost.excerpt || "",
+        relatedLinks: [],
       };
     }
   } catch (error) {
-    console.error("Failed to fetch from MongoDB, using static data:", error);
+    console.error("Failed to fetch post by slug from Wix:", error);
   }
 
-  return blogPosts.find((p) => p.slug === slug);
+  return undefined;
 }
 
-export async function getAllSlugsFromDB(): Promise<string[]> {
-  if (!process.env.MONGODB_URI) {
-    return blogPosts.map((p) => p.slug);
-  }
-
+export async function getAllSlugsFromWix(): Promise<string[]> {
   try {
-    await connectDB();
-    const posts = (await Blog.find(livePostFilter(), { slug: 1, _id: 0 }).lean()) as unknown as {
-      slug: string;
-    }[];
-    if (posts && posts.length > 0) return posts.map((p) => p.slug);
-  } catch {
-    // fallback below
+    const client = getWixClient();
+    const res = await client.posts.queryPosts().find();
+    return (res.items || [])
+      .map((p) => p.slug)
+      .filter((s): s is string => Boolean(s));
+  } catch (error) {
+    console.error("Failed to fetch slugs from Wix:", error);
+    return [];
   }
-  return blogPosts.map((p) => p.slug);
 }
-

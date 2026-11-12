@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getPostBySlugFromDB } from "@/lib/blogData";
+import { getPostBySlugFromWix } from "@/lib/blogData";
 import { cdnUrl } from "@/lib/cdn";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.walnutai.ai";
@@ -15,7 +15,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getPostBySlugFromDB(slug);
+  const post = await getPostBySlugFromWix(slug);
 
   if (!post) {
     return { title: "Post Not Found" };
@@ -64,7 +64,7 @@ export default async function BlogPostLayout({
   params,
 }: BlogPostLayoutProps) {
   const { slug } = await params;
-  const post = await getPostBySlugFromDB(slug);
+  const post = await getPostBySlugFromWix(slug);
 
   const hasFaqs = post?.faqs && post.faqs.length > 0;
 
@@ -72,7 +72,7 @@ export default async function BlogPostLayout({
     ? {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: post!.faqs!.map((faq) => ({
+        mainEntity: post!.faqs!.map((faq: { question: string; answer: string }) => ({
           "@type": "Question",
           name: faq.question,
           acceptedAnswer: {
