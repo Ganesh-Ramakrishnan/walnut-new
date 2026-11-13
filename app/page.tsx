@@ -350,10 +350,10 @@ export default function Home() {
                 Covering every dimension of the software development lifecycle.
               </h2>
               <Link
-                href="/platform"
+                href="/features"
                 className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-black text-white dark:bg-white dark:text-black font-semibold text-sm hover:bg-black/90 dark:hover:bg-white/90 hover:scale-105 transition-all shadow-md"
               >
-                Explore platform
+                Explore Features
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Link>
             </div>
