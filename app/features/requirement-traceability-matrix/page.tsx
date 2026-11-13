@@ -136,7 +136,7 @@ export default function RTMPage() {
 
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 mb-8 w-full sm:w-auto">
                 <Link
-                  href="/signup"
+                  href="https://app.walnutai.ai/signup"
                   className="inline-flex w-full sm:w-auto items-center justify-center px-8 py-4 rounded-full bg-orange-500 text-white font-semibold text-lg hover:bg-orange-600 hover:-translate-y-0.5 transition-all shadow-lg shadow-orange-500/25"
                 >
                   Start Free Trial
@@ -623,7 +623,7 @@ export default function RTMPage() {
               graph in minutes.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Link href="/signup" className="w-full sm:w-auto">
+              <Link href="https://app.walnutai.ai/signup" className="w-full sm:w-auto">
                 <Button
                   size="lg"
                   className="bg-orange-500 hover:bg-orange-600 text-white w-full sm:w-auto h-12 px-8 font-semibold"

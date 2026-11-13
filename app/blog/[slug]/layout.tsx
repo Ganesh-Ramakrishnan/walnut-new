@@ -72,14 +72,16 @@ export default async function BlogPostLayout({
     ? {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: post!.faqs!.map((faq: { question: string; answer: string }) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: faq.answer,
-          },
-        })),
+        mainEntity: post!.faqs!.map(
+          (faq: { question: string; answer: string }) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.answer,
+            },
+          }),
+        ),
       }
     : null;
 

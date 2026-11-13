@@ -229,7 +229,7 @@ export function Header() {
                   Features
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <ul className="grid w-[400px] gap-6 p-6 md:w-[600px] md:grid-cols-2 lg:w-[880px] xl:w-[980px] lg:grid-cols-4">
+                  <ul className="grid w-[400px] gap-6 p-6 md:w-[600px] md:grid-cols-2 lg:w-[880px] xl:w-[980px] lg:grid-cols-3">
                     {Object.values(GROUPS).map((group) => (
                       <li key={group.name} className="flex flex-col gap-2">
                         <h4 className="font-medium text-sm text-muted-foreground mb-2 px-2">
@@ -272,59 +272,6 @@ export function Header() {
                         </ul>
                       </li>
                     ))}
-
-                    <li className="flex flex-col gap-2 relative lg:pl-6 lg:border-l lg:border-border/50">
-                      <h4 className="font-medium text-sm text-muted-foreground mb-2 px-2">
-                        Featured reading
-                      </h4>
-                      <div className="flex flex-col mt-1 px-2">
-                        <NavigationMenuLink
-                          render={
-                            <Link
-                              href="/blog/ci-cd-integrations"
-                              className="group flex flex-col gap-3 outline-none"
-                            />
-                          }
-                        >
-                          <div className="aspect-[1.6] w-full rounded-[10px] bg-[#F05A28] p-4 relative overflow-hidden flex items-center justify-center">
-                            {/* Decorative background rays */}
-                            <div
-                              className="absolute inset-0 opacity-20"
-                              style={{
-                                backgroundImage:
-                                  "radial-gradient(circle at 100% 0%, white 0%, transparent 50%), radial-gradient(circle at 0% 100%, white 0%, transparent 50%)",
-                                mixBlendMode: "overlay",
-                              }}
-                            ></div>
-                            <svg
-                              className="absolute inset-0 w-full h-full opacity-30"
-                              viewBox="0 0 100 100"
-                              preserveAspectRatio="none"
-                            >
-                              <path
-                                d="M0,100 Q50,50 100,0 M0,90 Q50,45 100,-10 M0,80 Q50,40 100,-20 M0,110 Q50,55 100,10 M0,70 Q50,35 100,-30 M0,120 Q50,65 100,20"
-                                stroke="white"
-                                strokeWidth="1"
-                                fill="none"
-                              />
-                            </svg>
-                            {/* Icon Box */}
-                            <div className="bg-background/95 border border-white/20 dark:border-white/10 backdrop-blur-md rounded-[12px] w-16 h-16 shadow-xl relative z-10 flex items-center justify-center">
-                              <Workflow className="text-[#F05A28] w-8 h-8 drop-shadow-md" />
-                            </div>
-                          </div>
-                          <div className="flex flex-col gap-1.5 mt-1">
-                            <p className="text-[14px] font-semibold text-foreground leading-[1.3]">
-                              Why CI/CD Integrations Is the Part Nobody Talks
-                              About
-                            </p>
-                            <span className="text-[13px] font-medium text-muted-foreground flex items-center gap-1 mt-1 group-hover:text-[#F05A28] transition-colors">
-                              Read story <ChevronRight size={14} />
-                            </span>
-                          </div>
-                        </NavigationMenuLink>
-                      </div>
-                    </li>
                   </ul>
                 </NavigationMenuContent>
               </NavigationMenuItem>
@@ -376,17 +323,10 @@ export function Header() {
                         color: "text-orange-500",
                         bg: "bg-orange-500/10 dark:bg-orange-500/20",
                       },
-                      {
-                        title: "Events",
-                        href: "/events",
-                        desc: "Join our webinars and meetups.",
-                        icon: Calendar,
-                        color: "text-orange-500",
-                        bg: "bg-orange-500/10 dark:bg-orange-500/20",
-                      },
+
                       {
                         title: "Community",
-                        href: "/community",
+                        href: "https://discord.com/invite/qCZ542wkqX",
                         desc: "Connect with other developers.",
                         icon: Users,
                         color: "text-orange-500",
@@ -451,7 +391,7 @@ export function Header() {
             <ModeToggle />
             <div className="w-px h-4 bg-border mx-1"></div>
             <Link
-              href="/login"
+              href="https://app.walnutai.ai/login"
               className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors px-4 py-2"
             >
               Sign in
@@ -576,7 +516,6 @@ export function Header() {
                 { title: "Integrations", href: "/integrations" },
                 { title: "Blog", href: "/blog" },
                 { title: "Reports", href: "/reports" },
-                { title: "Events", href: "/events" },
                 { title: "Community", href: "/community" },
                 { title: "Contact Us", href: "/contact" },
               ].map((item) => (

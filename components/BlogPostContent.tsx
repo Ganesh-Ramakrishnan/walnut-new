@@ -81,14 +81,15 @@ export default function BlogPostContent({
       </header>
 
       {imageUrl && (
-        <div className="relative aspect-[21/9] sm:aspect-[2.4/1] max-h-[420px] w-full rounded-2xl overflow-hidden mb-12 border border-border bg-muted shadow-sm">
+        <div className="relative w-full rounded-2xl overflow-hidden mb-12 border border-border bg-muted/30 shadow-sm flex items-center justify-center">
           <Image
             src={imageUrl}
             alt={post.title}
-            fill
+            width={1200}
+            height={630}
             priority
             sizes="(max-width: 1200px) 100vw, 1200px"
-            className="object-cover"
+            className="w-full h-auto max-h-[600px] object-contain rounded-2xl"
           />
         </div>
       )}
@@ -265,7 +266,7 @@ export default function BlogPostContent({
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
             <Link
-              href="/signup"
+              href="https://app.walnutai.ai/signup"
               className="inline-flex w-full sm:w-auto items-center justify-center px-8 py-3.5 rounded-full bg-orange-500 text-white font-semibold text-base hover:bg-orange-600 hover:-translate-y-0.5 transition-all shadow-lg shadow-orange-500/25"
             >
               Start Free Trial

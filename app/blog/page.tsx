@@ -201,13 +201,36 @@ function BlogListingContent() {
           {[1, 2, 3, 4, 5, 6].map((n) => (
             <div
               key={n}
-              className="rounded-2xl border border-border bg-card p-6 h-96 animate-pulse flex flex-col justify-between"
+              className="rounded-2xl border border-border bg-card flex flex-col overflow-hidden animate-pulse"
             >
-              <div className="h-44 bg-muted rounded-xl mb-4" />
-              <div className="space-y-3">
-                <div className="h-4 bg-muted rounded w-1/3" />
-                <div className="h-6 bg-muted rounded w-3/4" />
-                <div className="h-4 bg-muted rounded w-full" />
+              {/* Image banner skeleton matching aspect-video */}
+              <div className="aspect-video w-full bg-muted" />
+
+              {/* Card body matching exact paddings and structure */}
+              <div className="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  {/* Category badge */}
+                  <div className="h-5 w-24 bg-muted rounded-full mb-3" />
+
+                  {/* Title (2 lines) */}
+                  <div className="space-y-2 mb-3">
+                    <div className="h-6 bg-muted rounded-md w-11/12" />
+                    <div className="h-6 bg-muted rounded-md w-3/4" />
+                  </div>
+
+                  {/* Excerpt (3 lines) */}
+                  <div className="space-y-2 mb-4">
+                    <div className="h-4 bg-muted/70 rounded w-full" />
+                    <div className="h-4 bg-muted/70 rounded w-5/6" />
+                    <div className="h-4 bg-muted/70 rounded w-2/3" />
+                  </div>
+                </div>
+
+                {/* Footer with author and date */}
+                <div className="pt-4 border-t border-border flex items-center justify-between">
+                  <div className="h-4 bg-muted/80 rounded w-24" />
+                  <div className="h-4 bg-muted/80 rounded w-20" />
+                </div>
               </div>
             </div>
           ))}
@@ -318,14 +341,36 @@ export default function BlogListingPage() {
     <Suspense
       fallback={
         <div className="min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto animate-pulse">
-          <div className="h-10 bg-muted rounded w-1/4 mb-6" />
-          <div className="h-6 bg-muted rounded w-1/2 mb-14" />
+          <div className="h-4 bg-muted rounded w-36 mb-6" />
+          <div className="h-12 bg-muted rounded-lg w-72 mb-4" />
+          <div className="h-6 bg-muted rounded w-96 mb-14" />
+          <div className="h-12 bg-muted/60 rounded-xl w-full mb-10" />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[1, 2, 3, 4, 5, 6].map((n) => (
               <div
                 key={n}
-                className="rounded-2xl border border-border bg-card p-6 h-96"
-              />
+                className="rounded-2xl border border-border bg-card flex flex-col overflow-hidden animate-pulse"
+              >
+                <div className="aspect-video w-full bg-muted" />
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="h-5 w-24 bg-muted rounded-full mb-3" />
+                    <div className="space-y-2 mb-3">
+                      <div className="h-6 bg-muted rounded-md w-11/12" />
+                      <div className="h-6 bg-muted rounded-md w-3/4" />
+                    </div>
+                    <div className="space-y-2 mb-4">
+                      <div className="h-4 bg-muted/70 rounded w-full" />
+                      <div className="h-4 bg-muted/70 rounded w-5/6" />
+                      <div className="h-4 bg-muted/70 rounded w-2/3" />
+                    </div>
+                  </div>
+                  <div className="pt-4 border-t border-border flex items-center justify-between">
+                    <div className="h-4 bg-muted/80 rounded w-24" />
+                    <div className="h-4 bg-muted/80 rounded w-20" />
+                  </div>
+                </div>
+              </div>
             ))}
           </div>
         </div>

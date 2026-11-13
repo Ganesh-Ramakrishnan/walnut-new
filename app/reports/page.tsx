@@ -38,9 +38,9 @@ export default function ReportsPage() {
             <ShieldCheck className="h-3.5 w-3.5" />
             Trust & Security Center
           </Badge>
-          <AnimatedHeading as="h1" className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground mb-4">
             Compliance &amp; Security Reports
-          </AnimatedHeading>
+          </h1>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
             We are committed to the highest standards of data security, privacy,
             and regulatory compliance. Access and download official verification
@@ -86,8 +86,8 @@ export default function ReportsPage() {
                   </CardTitle>
                   <CardDescription className="text-sm text-muted-foreground leading-relaxed pt-1">
                     Simplify3x Software has been certified compliant with the
-                    Information Security Management System (ISMS) standard ISO/IEC
-                    27001:2022.
+                    Information Security Management System (ISMS) standard
+                    ISO/IEC 27001:2022.
                   </CardDescription>
                 </CardHeader>
 
@@ -175,8 +175,9 @@ export default function ReportsPage() {
                     Enterprise Security Overview
                   </CardTitle>
                   <CardDescription className="text-sm text-muted-foreground leading-relaxed pt-1">
-                    Learn more about our role-based access control, encryption in
-                    transit and at rest, and zero-data-retention AI model policies.
+                    Learn more about our role-based access control, encryption
+                    in transit and at rest, and zero-data-retention AI model
+                    policies.
                   </CardDescription>
                 </CardHeader>
 
@@ -197,7 +198,8 @@ export default function ReportsPage() {
                     <div className="flex items-start gap-2.5">
                       <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
                       <span className="text-xs sm:text-sm text-muted-foreground">
-                        Strict multi-tenant data isolation &amp; no AI model training.
+                        Strict multi-tenant data isolation &amp; no AI model
+                        training.
                       </span>
                     </div>
                   </div>
@@ -205,7 +207,10 @@ export default function ReportsPage() {
               </div>
 
               <CardFooter className="pt-0 flex flex-col sm:flex-row gap-3">
-                <Link href="/features/rbac-audit-logs" className="w-full sm:w-auto flex-1">
+                <Link
+                  href="/features/rbac-audit-logs"
+                  className="w-full sm:w-auto flex-1"
+                >
                   <Button
                     size="lg"
                     variant="outline"

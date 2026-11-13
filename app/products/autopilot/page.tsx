@@ -324,7 +324,7 @@ export default function AutopilotPage() {
             </p>
 
             <div className="flex flex-col sm:flex-row items-center gap-3 mb-6 w-full sm:w-auto">
-              <Link href="/signup" className="w-full sm:w-auto">
+              <Link href="https://app.walnutai.ai/signup" className="w-full sm:w-auto">
                 <Button
                   size="lg"
                   className="bg-orange-500 hover:bg-orange-600 text-white w-full sm:w-auto h-12 px-7 text-base font-semibold shadow-md shadow-orange-500/20"
@@ -738,7 +738,7 @@ export default function AutopilotPage() {
             intelligent workflow.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Link href="/signup" className="w-full sm:w-auto">
+            <Link href="https://app.walnutai.ai/signup" className="w-full sm:w-auto">
               <Button
                 size="lg"
                 className="bg-orange-500 hover:bg-orange-600 text-white w-full sm:w-auto h-12 px-8 font-semibold"

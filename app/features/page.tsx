@@ -346,7 +346,7 @@ export default function WalnutAIBento() {
   return (
     <div className="min-h-screen w-full bg-transparent text-foreground">
       {/* ---------------- Hero Section ---------------- */}
-      <section className="mx-auto max-w-6xl px-6 py-16 md:py-24">
+      <section className="mx-auto max-w-7xl px-4 sm:px-8 py-16 md:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           <div className="lg:col-span-7 flex flex-col justify-center">
             <p className="text-xs text-muted-foreground font-mono">
@@ -376,7 +376,7 @@ export default function WalnutAIBento() {
       </section>
 
       {/* ---------------- Bento grid ---------------- */}
-      <main className="mx-auto max-w-6xl px-6 pb-20">
+      <main className="mx-auto max-w-7xl px-4 sm:px-8 pb-20">
         <div
           className="grid grid-cols-12 gap-4"
           style={{ gridAutoRows: "minmax(96px, auto)" }}

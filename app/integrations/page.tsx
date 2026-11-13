@@ -103,12 +103,10 @@ export default function IntegrationsPage() {
           <div className="inline-flex items-center justify-center p-3 bg-orange-500/10 text-orange-600 rounded-2xl mb-6">
             <Puzzle className="w-8 h-8" />
           </div>
-          <AnimatedHeading as="h1" className="text-sm font-semibold tracking-wide text-orange-500 uppercase mb-3">
-            Integrations
-          </AnimatedHeading>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6 text-foreground">
+
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6 text-foreground">
             Integrations for all your needs
-          </h2>
+          </h1>
           <p className="text-lg text-muted-foreground mb-10 leading-relaxed">
             WalnutAI plugs directly into the tools your engineering, QA, and
             product teams already use. No setup scripts. No API keys. Just

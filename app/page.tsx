@@ -183,7 +183,7 @@ export default function Home() {
 
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-3 mb-8 w-full sm:w-auto">
                 <Button
-                  render={<Link href="/signup" />}
+                  render={<Link href="https://app.walnutai.ai/signup" />}
                   className="w-full sm:w-auto h-11 px-6 rounded-full bg-orange-500 text-white font-semibold text-sm hover:bg-orange-600 hover:-translate-y-0.5 transition-all shadow-md shadow-orange-500/20"
                 >
                   Start Free Trial
