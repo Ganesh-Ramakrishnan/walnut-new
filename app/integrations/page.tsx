@@ -119,12 +119,14 @@ export default function IntegrationsPage() {
             >
               Get started free
             </Link>
-            <Link
-              href="https://www.walnutai.ai/contact"
+            <a
+              href="https://calendly.com/ankita-d-simplify3x/30min"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex justify-center items-center rounded-lg bg-secondary text-secondary-foreground hover:bg-secondary/80 px-8 py-3.5 text-sm font-semibold transition-all border border-border w-full sm:w-auto"
             >
-              Request a demo
-            </Link>
+              Book a demo
+            </a>
           </div>
         </div>
 

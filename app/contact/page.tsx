@@ -60,7 +60,7 @@ const FAQS = [
   {
     question: "Can I get a live demo?",
     answer:
-      "Yes! Fill out the contact form and select 'Demo Request' as the subject. We'll schedule a personalized walkthrough of WalnutAI.",
+      "Yes! You can instantly book a personalized live walkthrough of WalnutAI with our team via Calendly (calendly.com/ankita-d-simplify3x/30min), or fill out the form above.",
   },
   {
     question: "Do you offer free trials?",
@@ -297,6 +297,28 @@ export default function ContactPage() {
 
               {/* Direct Reach Contacts */}
               <div className="space-y-3 text-sm">
+                <a
+                  href="https://calendly.com/ankita-d-simplify3x/30min"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between p-4 rounded-xl border border-orange-500/40 bg-orange-500/10 hover:bg-orange-500/15 text-foreground transition-all group shadow-sm"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="h-8 w-8 rounded-lg bg-orange-500 text-white flex items-center justify-center font-bold text-xs shadow-xs">
+                      30m
+                    </div>
+                    <div>
+                      <div className="font-semibold text-foreground group-hover:text-orange-500 transition-colors">
+                        Book a Live Demo
+                      </div>
+                      <div className="text-xs text-muted-foreground">
+                        Schedule a 30-min walkthrough via Calendly
+                      </div>
+                    </div>
+                  </div>
+                  <ExternalLink className="h-4 w-4 text-orange-500 group-hover:translate-x-0.5 transition-transform" />
+                </a>
+
                 <a
                   href="mailto:contact@walnutai.ai"
                   className="flex items-center gap-3 p-3.5 rounded-xl border border-border/60 bg-card/40 hover:border-orange-500/40 text-foreground transition-colors group"

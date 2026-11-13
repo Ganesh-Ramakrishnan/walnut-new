@@ -6,6 +6,7 @@ import { Header } from "./components/navigation/header/header";
 import { Footer } from "./components/navigation/footer/footer";
 import { ThemeProvider } from "@/components/theme-provider";
 import { RibbonBackground } from "@/components/RibbonBackground";
+import { TimedSignupPopup } from "@/components/TimedSignupPopup";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -71,6 +72,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div className="flex-1">{children}</div>
             <Footer />
           </div>
+          {/* Periodic 2m 30s Signup Popup */}
+          <TimedSignupPopup />
         </ThemeProvider>
       </body>
     </html>
