@@ -333,6 +333,14 @@ export function Header() {
                         bg: "bg-orange-500/10 dark:bg-orange-500/20",
                       },
                       {
+                        title: "Tools & Calculators",
+                        href: "/tools",
+                        desc: "ROI, flakiness, risk, and velocity calculators.",
+                        icon: Sparkles,
+                        color: "text-orange-500",
+                        bg: "bg-orange-500/10 dark:bg-orange-500/20",
+                      },
+                      {
                         title: "Contact Us",
                         href: "/contact",
                         desc: "Get in touch with our team.",

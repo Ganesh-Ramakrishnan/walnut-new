@@ -62,7 +62,18 @@ export function Footer() {
             >
               Blog
             </Link>
-
+            <Link
+              href="/sitemap"
+              className="text-sm font-semibold text-foreground/60 hover:text-orange-500 transition-colors"
+            >
+              Sitemap
+            </Link>
+            <Link
+              href="/tools"
+              className="text-sm font-semibold text-foreground/60 hover:text-orange-500 transition-colors"
+            >
+              Tools
+            </Link>
             <Link
               href="/contact"
               className="text-sm font-semibold text-foreground/60 hover:text-orange-500 transition-colors"

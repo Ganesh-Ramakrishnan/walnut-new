@@ -5,21 +5,32 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.walnutai.ai";
   const now = new Date();
 
-  // Static core routes
+  // Static core routes across the site
   const staticRoutes = [
+    // Core pages
     "",
-    "/blog",
-    "/features",
     "/pricing",
+    "/features",
     "/products",
     "/integrations",
-    "/reports",
+    "/contact",
+    "/blog",
     "/changelog",
+    "/sitemap",
+
+    // Interactive Estimators & Engineering Tools
+    "/tools",
+    "/tools/roi",
+    "/tools/maintenance",
+    "/tools/risk-loss",
+    "/tools/time-to-market",
+
     // Products
     "/products/autopilot",
     "/products/intelligence-hub",
     "/products/jira-and-azure",
     "/products/vs-code",
+
     // Features
     "/features/ai-gap-analysis",
     "/features/ai-test-case-generation",
@@ -37,6 +48,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/features/smart-test-recording",
     "/features/test-execution-reporting",
     "/features/vscode-extension",
+
+    // Trust, Security, Compliance & Legal
+    "/privacy",
+    "/terms",
+    "/security",
+    "/reports",
   ].map((route) => {
     let priority = 0.8;
     let changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] = "weekly";
@@ -44,9 +61,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (route === "") {
       priority = 1.0;
       changeFrequency = "daily";
-    } else if (route === "/blog" || route === "/features" || route === "/pricing") {
+    } else if (
+      route === "/pricing" ||
+      route === "/features" ||
+      route === "/products" ||
+      route === "/blog" ||
+      route === "/tools/roi"
+    ) {
       priority = 0.9;
       changeFrequency = "daily";
+    } else if (
+      route === "/contact" ||
+      route === "/tools" ||
+      route.startsWith("/tools/")
+    ) {
+      priority = 0.85;
+      changeFrequency = "weekly";
+    } else if (
+      route === "/privacy" ||
+      route === "/terms" ||
+      route === "/security" ||
+      route === "/reports" ||
+      route === "/sitemap"
+    ) {
+      priority = 0.6;
+      changeFrequency = "monthly";
     }
 
     return {
@@ -57,7 +96,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  // Dynamic blog routes (fetched from Wix Headless with static fallback)
+  // Dynamic blog routes (fetched from Wix Headless)
   let blogRoutes: MetadataRoute.Sitemap = [];
   try {
     const slugs = await getAllSlugsFromWix();
@@ -73,4 +112,3 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [...staticRoutes, ...blogRoutes];
 }
-
