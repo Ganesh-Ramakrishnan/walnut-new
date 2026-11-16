@@ -29,11 +29,11 @@ export function RibbonBackground({
           const d = `M -150 ${startY} C ${cp1X} ${cp1Y}, ${cp2X} ${cp2Y}, 1600 ${endY}`;
 
           const colors = [
-            "stroke-orange-500",
             "stroke-red-500",
-            "stroke-black dark:stroke-white",
-            "stroke-white dark:stroke-black",
+            "stroke-orange-500",
             "stroke-gray-500",
+            "stroke-white dark:stroke-white",
+            "stroke-amber-500",
           ];
           const strokeColor = colors[i % colors.length];
 

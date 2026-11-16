@@ -76,11 +76,13 @@ export function Header() {
   const [isOpen, setIsOpen] = React.useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full bg-white/95 dark:bg-black/95 backdrop-blur supports-[backdrop-filter]:bg-white/80 dark:supports-[backdrop-filter]:bg-black/80 border-b border-border/40 text-black dark:text-white transition-colors duration-150">
       <div className="container flex h-14 items-center justify-between px-4 sm:px-8 max-w-7xl mx-auto relative">
         <div className="flex items-center gap-6 md:gap-8">
           <Link href="/" className="flex items-center space-x-2">
-            <span className="font-medium text-lg">Walnut AI</span>
+            <span className="font-semibold text-lg text-black dark:text-white">
+              Walnut AI
+            </span>
           </Link>
         </div>
 
@@ -89,7 +91,7 @@ export function Header() {
           <NavigationMenu align="center">
             <NavigationMenuList className="gap-1 text-sm font-medium">
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="h-9 px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground data-[state=open]:bg-muted/50 data-[state=open]:text-foreground bg-transparent hover:bg-muted/50 transition-colors rounded-md">
+                <NavigationMenuTrigger className="h-9 px-4 py-2 text-sm font-semibold text-black dark:text-white hover:text-orange-500 data-[state=open]:bg-muted/50 data-[state=open]:text-orange-500 bg-transparent hover:bg-muted/50 transition-colors rounded-md">
                   Products
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
@@ -194,7 +196,7 @@ export function Header() {
                             {/* Card Info Content */}
                             <div className="flex flex-col gap-1.5 px-1">
                               <div className="flex items-center justify-between gap-2">
-                                <p className="text-[14px] font-semibold text-foreground tracking-tight">
+                                <p className="text-[14px] font-semibold text-black dark:text-white tracking-tight">
                                   {item.title}
                                 </p>
                                 <span
@@ -203,11 +205,11 @@ export function Header() {
                                   {item.badge}
                                 </span>
                               </div>
-                              <p className="line-clamp-2 text-[12px] leading-relaxed text-muted-foreground">
+                              <p className="line-clamp-2 text-[12px] leading-relaxed text-black/80 dark:text-white/80">
                                 {item.desc}
                               </p>
                               <span
-                                className={`text-[12px] font-semibold text-foreground/80 flex items-center gap-1 mt-1 transition-colors ${item.hoverText}`}
+                                className={`text-[12px] font-semibold text-black dark:text-white flex items-center gap-1 mt-1 transition-colors ${item.hoverText}`}
                               >
                                 {item.action}
                                 <ChevronRight
@@ -225,14 +227,14 @@ export function Header() {
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="h-9 px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground data-[state=open]:bg-muted/50 data-[state=open]:text-foreground bg-transparent hover:bg-muted/50 transition-colors rounded-md">
+                <NavigationMenuTrigger className="h-9 px-4 py-2 text-sm font-medium text-black dark:text-white hover:text-black dark:hover:text-white data-[state=open]:bg-neutral-100 dark:data-[state=open]:bg-neutral-900 data-[state=open]:text-black dark:data-[state=open]:text-white bg-transparent hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors rounded-md">
                   Features
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <ul className="grid w-[400px] gap-6 p-6 md:w-[600px] md:grid-cols-2 lg:w-[880px] xl:w-[980px] lg:grid-cols-3">
                     {Object.values(GROUPS).map((group) => (
                       <li key={group.name} className="flex flex-col gap-2">
-                        <h4 className="font-medium text-sm text-muted-foreground mb-2 px-2">
+                        <h4 className="font-semibold text-sm text-black/70 dark:text-white/70 mb-2 px-2">
                           {group.name}
                         </h4>
                         <ul className="flex flex-col space-y-1">
@@ -241,7 +243,7 @@ export function Header() {
                             return (
                               <li key={item.title}>
                                 <NavigationMenuLink
-                                  className="group flex items-start gap-3 rounded-md p-2 hover:bg-muted transition-colors"
+                                  className="group flex items-start gap-3 rounded-md p-2 hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors"
                                   render={
                                     <Link
                                       href={
@@ -251,17 +253,17 @@ export function Header() {
                                     />
                                   }
                                 >
-                                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-background border border-border mt-0.5 shadow-sm">
+                                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 mt-0.5 shadow-sm">
                                     <Icon
                                       size={16}
                                       style={{ color: group.ink }}
                                     />
                                   </div>
                                   <div className="flex flex-col">
-                                    <span className="text-[13px] font-medium leading-none mb-1.5 text-foreground">
+                                    <span className="text-[13px] font-medium leading-none mb-1.5 text-black dark:text-white">
                                       {item.title}
                                     </span>
-                                    <span className="text-[11px] text-muted-foreground line-clamp-2 leading-snug">
+                                    <span className="text-[11px] text-black/80 dark:text-white/80 line-clamp-2 leading-snug">
                                       {item.desc}
                                     </span>
                                   </div>
@@ -277,7 +279,7 @@ export function Header() {
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="h-9 px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground data-[state=open]:bg-muted/50 data-[state=open]:text-foreground bg-transparent hover:bg-muted/50 transition-colors rounded-md">
+                <NavigationMenuTrigger className="h-9 px-4 py-2 text-sm font-medium text-black dark:text-white hover:text-black dark:hover:text-white data-[state=open]:bg-neutral-100 dark:data-[state=open]:bg-neutral-900 data-[state=open]:text-black dark:data-[state=open]:text-white bg-transparent hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors rounded-md">
                   Resources
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
@@ -356,20 +358,20 @@ export function Header() {
                             render={
                               <Link
                                 href={item.href}
-                                className="group flex items-start gap-3 select-none rounded-lg p-2.5 no-underline outline-none transition-colors hover:bg-muted focus:bg-muted text-foreground/70"
+                                className="group flex items-start gap-3 select-none rounded-lg p-2.5 no-underline outline-none transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-900 focus:bg-neutral-100 dark:focus:bg-neutral-900 text-black dark:text-white"
                               />
                             }
                           >
                             <div
-                              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border/50 shadow-sm ${item.bg}`}
+                              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-neutral-200 dark:border-neutral-800 shadow-sm ${item.bg}`}
                             >
                               <Icon size={18} className={item.color} />
                             </div>
                             <div className="flex flex-col mt-0.5">
-                              <div className="text-[13.5px] font-medium leading-none text-foreground mb-1">
+                              <div className="text-[13.5px] font-medium leading-none text-black dark:text-white mb-1">
                                 {item.title}
                               </div>
-                              <p className="line-clamp-2 text-[12px] leading-relaxed text-muted-foreground">
+                              <p className="line-clamp-2 text-[12px] leading-relaxed text-black/80 dark:text-white/80">
                                 {item.desc}
                               </p>
                             </div>
@@ -383,7 +385,7 @@ export function Header() {
 
               <NavigationMenuItem>
                 <NavigationMenuLink
-                  className="inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground hover:bg-muted/50 transition-colors"
+                  className="inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium text-black dark:text-white hover:text-black dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors"
                   render={<Link href="/pricing" />}
                 >
                   Pricing
@@ -400,13 +402,13 @@ export function Header() {
             <div className="w-px h-4 bg-border mx-1"></div>
             <Link
               href="https://app.walnutai.ai/login"
-              className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors px-4 py-2"
+              className="text-sm font-medium text-black dark:text-white hover:opacity-80 transition-opacity px-4 py-2"
             >
               Sign in
             </Link>
             <Link
               href="/contact"
-              className="text-sm font-medium bg-foreground text-background hover:bg-foreground/90 transition-colors px-4 py-2 rounded-md"
+              className="text-sm font-medium bg-black text-white dark:bg-white dark:text-black hover:bg-black/90 dark:hover:bg-white/90 transition-colors px-4 py-2 rounded-md"
             >
               Contact sales
             </Link>
@@ -418,7 +420,7 @@ export function Header() {
           <ModeToggle />
           {/* Mobile Toggle Button */}
           <button
-            className="md:hidden p-2 -mr-2 text-foreground"
+            className="md:hidden p-2 -mr-2 text-black dark:text-white"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle Menu"
           >
@@ -460,45 +462,51 @@ export function Header() {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden border-t bg-background absolute top-14 left-0 w-full h-[calc(100vh-3.5rem)] overflow-y-auto">
+        <div className="md:hidden border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black absolute top-14 left-0 w-full h-[calc(100vh-3.5rem)] overflow-y-auto">
           <nav className="container flex flex-col px-4 py-6 space-y-6 text-sm font-medium">
             <div className="flex flex-col space-y-3">
-              <h4 className="font-semibold text-foreground">Products</h4>
+              <h4 className="font-semibold text-black dark:text-white">
+                Products
+              </h4>
               <Link
                 href="/products/autopilot"
                 onClick={() => setIsOpen(false)}
-                className="pl-4 text-muted-foreground hover:text-foreground transition-colors"
+                className="pl-4 text-black/80 dark:text-white/80 hover:text-black dark:hover:text-white transition-colors"
               >
                 Autopilot
               </Link>
               <Link
                 href="/products/intelligence-hub"
                 onClick={() => setIsOpen(false)}
-                className="pl-4 text-muted-foreground hover:text-foreground transition-colors"
+                className="pl-4 text-black/80 dark:text-white/80 hover:text-black dark:hover:text-white transition-colors"
               >
                 Intelligence Hub
               </Link>
               <Link
                 href="/products/jira-and-azure"
                 onClick={() => setIsOpen(false)}
-                className="pl-4 text-muted-foreground hover:text-foreground transition-colors"
+                className="pl-4 text-black/80 dark:text-white/80 hover:text-black dark:hover:text-white transition-colors"
               >
                 Jira & Azure
               </Link>
               <Link
                 href="/products/vs-code"
                 onClick={() => setIsOpen(false)}
-                className="pl-4 text-muted-foreground hover:text-foreground transition-colors"
+                className="pl-4 text-black/80 dark:text-white/80 hover:text-black dark:hover:text-white transition-colors"
               >
                 VS Code
               </Link>
             </div>
 
             <div className="flex flex-col space-y-4">
-              <h4 className="font-semibold text-foreground">Features</h4>
+              <h4 className="font-semibold text-black dark:text-white">
+                Features
+              </h4>
               {Object.values(GROUPS).map((group) => (
                 <div key={group.name} className="flex flex-col space-y-3 pl-4">
-                  <h5 className="font-medium text-foreground">{group.name}</h5>
+                  <h5 className="font-medium text-black dark:text-white">
+                    {group.name}
+                  </h5>
                   {group.items.map((item) => (
                     <Link
                       key={item.title}
@@ -507,7 +515,7 @@ export function Header() {
                         `/features#${item.title.toLowerCase().replace(/\s+/g, "-").replace(/&/g, "and")}`
                       }
                       onClick={() => setIsOpen(false)}
-                      className="pl-4 text-muted-foreground hover:text-foreground transition-colors"
+                      className="pl-4 text-black/80 dark:text-white/80 hover:text-black dark:hover:text-white transition-colors"
                     >
                       {item.title}
                     </Link>
@@ -517,7 +525,9 @@ export function Header() {
             </div>
 
             <div className="flex flex-col space-y-3">
-              <h4 className="font-semibold text-foreground">Resources</h4>
+              <h4 className="font-semibold text-black dark:text-white">
+                Resources
+              </h4>
               {[
                 { title: "Changelog", href: "/changelog" },
                 { title: "Docs", href: "https://docs.walnutai.ai/" },
@@ -531,7 +541,7 @@ export function Header() {
                   key={item.title}
                   href={item.href}
                   onClick={() => setIsOpen(false)}
-                  className="pl-4 text-muted-foreground hover:text-foreground transition-colors"
+                  className="pl-4 text-black/80 dark:text-white/80 hover:text-black dark:hover:text-white transition-colors"
                 >
                   {item.title}
                 </Link>
@@ -542,24 +552,24 @@ export function Header() {
               <Link
                 href="/pricing"
                 onClick={() => setIsOpen(false)}
-                className="font-semibold text-foreground hover:text-foreground/80 transition-colors"
+                className="font-semibold text-black dark:text-white hover:opacity-80 transition-opacity"
               >
                 Pricing
               </Link>
             </div>
 
-            <div className="w-full pt-6 border-t flex flex-col gap-3">
+            <div className="w-full pt-6 border-t border-neutral-200 dark:border-neutral-800 flex flex-col gap-3">
               <Link
                 href="/login"
                 onClick={() => setIsOpen(false)}
-                className="w-full text-center text-foreground hover:text-foreground/80 transition-colors py-2 font-medium"
+                className="w-full text-center text-black dark:text-white hover:opacity-80 transition-opacity py-2 font-medium"
               >
                 Sign in
               </Link>
               <Link
                 href="/contact"
                 onClick={() => setIsOpen(false)}
-                className="w-full block bg-foreground text-background hover:bg-foreground/90 transition-colors px-4 py-2 rounded-md font-semibold text-center"
+                className="w-full block bg-black text-white dark:bg-white dark:text-black hover:bg-black/90 dark:hover:bg-white/90 transition-colors px-4 py-2 rounded-md font-semibold text-center"
               >
                 Contact sales
               </Link>

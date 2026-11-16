@@ -111,16 +111,13 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-transparent text-foreground overflow-hidden">
+    <div className="relative min-h-screen flex flex-col bg-white dark:bg-black text-black dark:text-white overflow-hidden">
       {/* Full-width Ribbon Animation Background */}
       <RibbonBackground className="opacity-[0.12]" />
 
       <main className="flex-1 relative z-10">
         {/* --- Hero Section --- */}
         <section className="relative min-h-[100dvh] pt-12 pb-8 md:pt-16 md:pb-12 lg:pt-20 lg:pb-16 px-4 flex justify-center items-center">
-          {/* Background Decorative Blobs */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl h-[400px] md:h-[600px] opacity-20 pointer-events-none blur-[100px] bg-gradient-to-tr from-orange-500/40 via-purple-500/20 to-blue-500/40 rounded-full" />
-
           <div className="container relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-12 items-center">
             {/* Left Column: Copy & CTAs */}
             <div className="flex flex-col items-start text-left">
@@ -173,10 +170,10 @@ export default function Home() {
                   ))}
               </motion.h1>
 
-              <h2 className="text-xl md:text-2xl font-semibold text-foreground/80 mb-4">
+              <h2 className="text-xl md:text-2xl font-semibold text-black dark:text-white mb-4">
                 From Requirements to Release
               </h2>
-              <p className="text-lg text-foreground/60 max-w-2xl mb-6 leading-relaxed">
+              <p className="text-lg text-black dark:text-white max-w-2xl mb-6 leading-relaxed">
                 WalnutAI connects your entire SDLC with AI that writes code,
                 generates tests, finds gaps, and accelerates releases.
               </p>
@@ -198,10 +195,10 @@ export default function Home() {
                       rel="noopener noreferrer"
                     />
                   }
-                  className="w-full sm:w-auto h-11 px-6 rounded-full bg-transparent border-border text-foreground font-semibold text-sm hover:bg-muted transition-colors"
+                  className="w-full sm:w-auto h-11 px-6 rounded-full bg-transparent border-border text-black dark:text-white font-semibold text-sm hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
                 >
                   <svg
-                    className="w-4 h-4 mr-2 text-foreground/70"
+                    className="w-4 h-4 mr-2 text-black dark:text-white"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -224,7 +221,7 @@ export default function Home() {
                 </Button>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-foreground/60 font-medium">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-black dark:text-white font-medium">
                 <div className="flex items-center gap-1.5">
                   <svg
                     className="w-4 h-4 text-green-500"
@@ -291,10 +288,10 @@ export default function Home() {
                   <div className="text-4xl md:text-5xl font-bold text-white mb-2 sm:mb-3">
                     87.8%
                   </div>
-                  <div className="text-xs sm:text-sm uppercase tracking-wider text-white/80 font-semibold mb-1">
+                  <div className="text-xs sm:text-sm uppercase tracking-wider text-white font-semibold mb-1">
                     SWE-BENCHMARKED
                   </div>
-                  <div className="text-xs sm:text-sm text-white/60">
+                  <div className="text-xs sm:text-sm text-white">
                     439 of 500 real GitHub issues resolved
                   </div>
                 </div>
@@ -303,7 +300,7 @@ export default function Home() {
                   <div className="text-2xl sm:text-3xl font-bold text-white mb-1 sm:mb-2">
                     96%
                   </div>
-                  <div className="text-[10px] sm:text-xs uppercase tracking-wider text-white/80 font-semibold">
+                  <div className="text-[10px] sm:text-xs uppercase tracking-wider text-white font-semibold">
                     Avg Requirement Coverage
                   </div>
                 </div>
@@ -312,7 +309,7 @@ export default function Home() {
                   <div className="text-2xl sm:text-3xl font-bold text-white mb-1 sm:mb-2">
                     80%
                   </div>
-                  <div className="text-[10px] sm:text-xs uppercase tracking-wider text-white/80 font-semibold">
+                  <div className="text-[10px] sm:text-xs uppercase tracking-wider text-white font-semibold">
                     Cut release risk
                   </div>
                 </div>
@@ -321,7 +318,7 @@ export default function Home() {
                   <div className="text-2xl sm:text-3xl font-bold text-white mb-1 sm:mb-2">
                     15+ hrs
                   </div>
-                  <div className="text-[10px] sm:text-xs uppercase tracking-wider text-white/80 font-semibold">
+                  <div className="text-[10px] sm:text-xs uppercase tracking-wider text-white font-semibold">
                     Saved Per Sprint
                   </div>
                 </div>
@@ -330,7 +327,7 @@ export default function Home() {
                   <div className="text-2xl sm:text-3xl font-bold text-white mb-1 sm:mb-2">
                     5 min
                   </div>
-                  <div className="text-[10px] sm:text-xs uppercase tracking-wider text-white/80 font-semibold">
+                  <div className="text-[10px] sm:text-xs uppercase tracking-wider text-white font-semibold">
                     First Gap Analysis
                   </div>
                 </div>
@@ -340,13 +337,11 @@ export default function Home() {
         </section>
 
         {/* --- Coverage Section --- */}
-        <section className="border-y border-border/40 bg-gradient-to-b from-blue-500/[0.04] via-background to-blue-500/[0.02] dark:from-blue-950/20 dark:via-background dark:to-background text-foreground overflow-hidden relative">
-          {/* Subtle ambient light */}
-          <div className="absolute top-1/2 left-0 w-72 h-72 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none -z-0" />
-          <div className="container relative z-10 w-full max-w-7xl mx-auto flex flex-col md:flex-row border-x border-border/20 px-4 sm:px-8">
+        <section className="border-y border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black text-black dark:text-white overflow-hidden relative">
+          <div className="container relative z-10 w-full max-w-7xl mx-auto flex flex-col md:flex-row border-x border-neutral-200 dark:border-neutral-800 px-0">
             {/* Left Side: Copy & CTA */}
-            <div className="w-full md:w-[35%] flex flex-col items-start text-left py-12 md:py-16 pr-12 md:pr-16 pl-0 border-b md:border-b-0 md:border-r border-border/20 justify-center">
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-medium tracking-tight leading-tight mb-8 text-foreground">
+            <div className="w-full md:w-[35%] flex flex-col items-start text-left py-12 md:py-16 px-6 sm:px-10 border-b md:border-b-0 md:border-r border-neutral-200 dark:border-neutral-800 justify-center">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-medium tracking-tight leading-tight mb-8 text-black dark:text-white">
                 Covering every dimension of the software development lifecycle.
               </h2>
               <Link
@@ -358,8 +353,8 @@ export default function Home() {
               </Link>
             </div>
 
-            {/* Right Side: Grid of 8 Items (Animated) */}
-            <div className="w-full md:w-[65%] p-4 sm:p-8 flex items-center">
+            {/* Right Side: Grid of 8 Items (Table-like grid layout) */}
+            <div className="w-full md:w-[65%] flex items-center">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={coveragePage}
@@ -367,7 +362,7 @@ export default function Home() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.3 }}
-                  className="grid grid-cols-2 sm:grid-cols-4 w-full gap-4"
+                  className="grid grid-cols-2 sm:grid-cols-4 w-full divide-x divide-y divide-neutral-200 dark:divide-neutral-800 border-b sm:border-b-0 border-neutral-200 dark:border-neutral-800"
                 >
                   {coverageItems
                     .slice(coveragePage * 8, coveragePage * 8 + 8)
@@ -392,10 +387,10 @@ export default function Home() {
                       return (
                         <div
                           key={idx}
-                          className="aspect-[4/3] sm:aspect-square flex items-center justify-center p-4 rounded-xl border border-border/10 bg-white dark:bg-[#0d0d0d] shadow-sm hover:shadow-md hover:-translate-y-1 hover:bg-zinc-50 dark:hover:bg-[#1a1a1a] transition-all group cursor-pointer"
+                          className="aspect-[4/3] sm:aspect-square flex items-center justify-center p-4 bg-white dark:bg-black hover:bg-neutral-50 dark:hover:bg-neutral-900/60 transition-colors group cursor-pointer border-t first:border-t-0 sm:[&:nth-child(-n+4)]:border-t-0"
                         >
                           <span
-                            className={`font-bold text-sm sm:text-base text-center transition-all group-hover:scale-105 ${colorClass}`}
+                            className={`font-semibold text-xs sm:text-sm md:text-base text-center transition-all group-hover:scale-105 ${colorClass}`}
                           >
                             {item}
                           </span>
@@ -410,16 +405,12 @@ export default function Home() {
 
         {/* --- Missing in 5 Minutes Section --- */}
         <section className="py-20 sm:py-28 px-4 bg-orange-500 text-white relative overflow-hidden">
-          {/* Subtle ambient glows */}
-          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-orange-400/25 rounded-full blur-[120px] pointer-events-none -z-0" />
-          <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-amber-400/20 rounded-full blur-[120px] pointer-events-none -z-0" />
-
           <div className="container relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 flex flex-col items-center">
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-4 text-white">
                 Find Out What You're Missing In 5 Minutes
               </h2>
-              <p className="text-orange-100 text-lg sm:text-xl max-w-2xl mx-auto font-medium">
+              <p className="text-white text-lg sm:text-xl max-w-2xl mx-auto font-medium">
                 Upload one requirements document. Connect one repo. See the
                 gaps.
               </p>
@@ -451,7 +442,7 @@ export default function Home() {
               <span className="text-white font-extrabold whitespace-nowrap bg-white/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider">
                 Outcome Promise :
               </span>
-              <p className="text-orange-50 font-medium text-sm sm:text-base">
+              <p className="text-white font-medium text-sm sm:text-base">
                 You'll discover at least 5 things you didn't know were missing.
                 If not, we'll personally review your setup for free.
               </p>
@@ -460,18 +451,14 @@ export default function Home() {
         </section>
 
         {/* --- What Teams Achieve Section --- */}
-        <section className="py-20 sm:py-32 px-4 bg-gradient-to-b from-emerald-500/[0.04] via-muted/30 to-background border-t border-border/40 relative overflow-hidden">
-          {/* Subtle ambient emerald and warm glows */}
-          <div className="absolute top-1/4 right-10 w-96 h-96 bg-emerald-500/[0.07] rounded-full blur-[130px] pointer-events-none -z-0" />
-          <div className="absolute bottom-10 left-10 w-80 h-80 bg-orange-500/[0.05] rounded-full blur-[110px] pointer-events-none -z-0" />
-
+        <section className="py-20 sm:py-32 px-4 bg-white dark:bg-black border-t border-border/40 relative overflow-hidden">
           <div className="container relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8">
             <div className="mb-16">
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-black dark:text-white">
                 What Teams Achieve Using{" "}
                 <span className="text-orange-500">WalnutAI</span>
               </h2>
-              <h3 className="text-xl font-bold text-foreground/80 mb-4">
+              <h3 className="text-xl font-bold text-black dark:text-white mb-4">
                 Outcomes teams see in their first 90 days
               </h3>
             </div>
@@ -485,14 +472,14 @@ export default function Home() {
                     onClick={() => setActiveAchieveTab(idx)}
                     className={`text-left p-3 sm:p-4 rounded-2xl transition-all duration-300 border-2 ${
                       activeAchieveTab === idx
-                        ? "bg-background border-orange-500 shadow-lg shadow-orange-500/10 scale-[1.02] z-10"
-                        : "bg-background/50 backdrop-blur-sm border-transparent hover:bg-background/90 hover:border-border/50 opacity-70 hover:opacity-100"
+                        ? "bg-white dark:bg-black border-orange-500 shadow-lg shadow-orange-500/10 scale-[1.02] z-10"
+                        : "bg-white dark:bg-black backdrop-blur-sm border-neutral-200 dark:border-neutral-800 hover:border-orange-500/50"
                     }`}
                   >
                     <div className="text-orange-500 font-extrabold text-[9px] sm:text-[10px] uppercase tracking-tight mb-1">
                       {item.kicker}
                     </div>
-                    <h4 className="font-bold text-xs sm:text-sm text-foreground transition-colors">
+                    <h4 className="font-bold text-xs sm:text-sm text-black dark:text-white transition-colors">
                       {item.title}
                     </h4>
                   </button>
@@ -500,7 +487,7 @@ export default function Home() {
               </div>
 
               {/* Right Side: Active Content Display */}
-              <div className="w-full lg:w-[65%] bg-transparent/90 backdrop-blur-md border border-border/50 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden h-full flex flex-col justify-center">
+              <div className="w-full lg:w-[65%] bg-white dark:bg-black border border-border/50 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden h-full flex flex-col justify-center">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeAchieveTab}
@@ -510,10 +497,10 @@ export default function Home() {
                     transition={{ duration: 0.4, ease: "easeOut" }}
                     className="flex flex-col h-full"
                   >
-                    <h3 className="text-xl sm:text-3xl font-bold mb-4 text-foreground leading-tight">
+                    <h3 className="text-xl sm:text-3xl font-bold mb-4 text-black dark:text-white leading-tight">
                       {achieveItems[activeAchieveTab].title}
                     </h3>
-                    <p className="text-foreground/70 text-base sm:text-lg leading-relaxed mb-6 max-w-2xl">
+                    <p className="text-black dark:text-white text-base sm:text-lg leading-relaxed mb-6 max-w-2xl">
                       {achieveItems[activeAchieveTab].description}
                     </p>
 
@@ -533,11 +520,7 @@ export default function Home() {
         </section>
 
         {/* --- Built with Modern Tech Section --- */}
-        <section className="py-20 sm:py-32 px-4 border-t border-border/40 bg-gradient-to-b from-indigo-500/[0.04] via-muted/20 to-background relative overflow-hidden">
-          {/* Subtle ambient lighting */}
-          <div className="absolute top-0 right-1/4 w-[500px] h-[400px] bg-indigo-500/[0.06] rounded-full blur-[140px] pointer-events-none -z-0" />
-          <div className="absolute bottom-0 left-1/4 w-[450px] h-[350px] bg-orange-500/[0.04] rounded-full blur-[130px] pointer-events-none -z-0" />
-
+        <section className="py-20 sm:py-32 px-4 border-t border-border/40 bg-white dark:bg-black relative overflow-hidden">
           <div className="container relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8">
             <div className="text-center max-w-3xl mx-auto mb-16">
               <Badge
@@ -546,11 +529,11 @@ export default function Home() {
               >
                 Enterprise Infrastructure
               </Badge>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 tracking-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 tracking-tight text-black dark:text-white">
                 Built with{" "}
                 <span className="text-orange-500">Modern Technologies</span>
               </h2>
-              <p className="text-foreground/70 text-base sm:text-lg">
+              <p className="text-black dark:text-white text-base sm:text-lg">
                 Engineered from the ground up for high-throughput AI
                 orchestration, deterministic code analysis, and enterprise-grade
                 reliability.
@@ -565,10 +548,10 @@ export default function Home() {
                   <div className="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                     <Sparkles className="w-5 h-5" />
                   </div>
-                  <h3 className="font-bold text-base mb-1 text-foreground">
+                  <h3 className="font-bold text-base mb-1 text-black dark:text-white">
                     AI & Agentic Core
                   </h3>
-                  <p className="text-xs text-muted-foreground mb-4">
+                  <p className="text-xs text-black dark:text-white mb-4">
                     Orchestrated multi-agent reasoning, AST syntax parsing, and
                     semantic context retrieval.
                   </p>
@@ -578,7 +561,7 @@ export default function Home() {
                     (tech) => (
                       <span
                         key={tech}
-                        className="px-2.5 py-1 rounded-md text-xs font-medium bg-muted/60 text-foreground border border-border/40"
+                        className="px-2.5 py-1 rounded-md text-xs font-medium bg-muted/60 text-black dark:text-white border border-border/40"
                       >
                         {tech}
                       </span>
@@ -593,10 +576,10 @@ export default function Home() {
                   <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                     <Workflow className="w-5 h-5" />
                   </div>
-                  <h3 className="font-bold text-base mb-1 text-foreground">
+                  <h3 className="font-bold text-base mb-1 text-black dark:text-white">
                     Message Streaming
                   </h3>
-                  <p className="text-xs text-muted-foreground mb-4">
+                  <p className="text-xs text-black dark:text-white mb-4">
                     Ultra-low-latency event delivery and resilient task
                     scheduling across agent workers.
                   </p>
@@ -605,7 +588,7 @@ export default function Home() {
                   {["RabbitMQ", "Redis", "Node.js", "Go"].map((tech) => (
                     <span
                       key={tech}
-                      className="px-2.5 py-1 rounded-md text-xs font-medium bg-muted/60 text-foreground border border-border/40"
+                      className="px-2.5 py-1 rounded-md text-xs font-medium bg-muted/60 text-black dark:text-white border border-border/40"
                     >
                       {tech}
                     </span>
@@ -619,10 +602,10 @@ export default function Home() {
                   <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                     <Database className="w-5 h-5" />
                   </div>
-                  <h3 className="font-bold text-base mb-1 text-foreground">
+                  <h3 className="font-bold text-base mb-1 text-black dark:text-white">
                     Data & Vector State
                   </h3>
-                  <p className="text-xs text-muted-foreground mb-4">
+                  <p className="text-xs text-black dark:text-white mb-4">
                     ACID-compliant relational mapping paired with vector indices
                     for full traceability.
                   </p>
@@ -632,7 +615,7 @@ export default function Home() {
                     (tech) => (
                       <span
                         key={tech}
-                        className="px-2.5 py-1 rounded-md text-xs font-medium bg-muted/60 text-foreground border border-border/40"
+                        className="px-2.5 py-1 rounded-md text-xs font-medium bg-muted/60 text-black dark:text-white border border-border/40"
                       >
                         {tech}
                       </span>
@@ -647,10 +630,10 @@ export default function Home() {
                   <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                     <Cloud className="w-5 h-5" />
                   </div>
-                  <h3 className="font-bold text-base mb-1 text-foreground">
+                  <h3 className="font-bold text-base mb-1 text-black dark:text-white">
                     Sandboxed Runtimes
                   </h3>
-                  <p className="text-xs text-muted-foreground mb-4">
+                  <p className="text-xs text-black dark:text-white mb-4">
                     Isolated ephemerals, secure container sandboxes, and
                     automated verification clusters.
                   </p>
@@ -659,7 +642,7 @@ export default function Home() {
                   {["Docker", "Kubernetes", "AWS", "React"].map((tech) => (
                     <span
                       key={tech}
-                      className="px-2.5 py-1 rounded-md text-xs font-medium bg-muted/60 text-foreground border border-border/40"
+                      className="px-2.5 py-1 rounded-md text-xs font-medium bg-muted/60 text-black dark:text-white border border-border/40"
                     >
                       {tech}
                     </span>
@@ -669,8 +652,8 @@ export default function Home() {
             </div>
 
             {/* Bottom Tech strip marquee */}
-            <div className="mt-12 flex flex-wrap items-center justify-center gap-3 max-w-4xl mx-auto opacity-75">
-              <span className="text-xs uppercase tracking-wider text-muted-foreground font-semibold mr-2">
+            <div className="mt-12 flex flex-wrap items-center justify-center gap-3 max-w-4xl mx-auto">
+              <span className="text-xs uppercase tracking-wider text-black dark:text-white font-semibold mr-2">
                 Also supported:
               </span>
               {[
@@ -685,7 +668,7 @@ export default function Home() {
               ].map((item) => (
                 <span
                   key={item}
-                  className="px-3 py-1 rounded-full text-xs font-medium bg-transparent/90 border border-border/60 text-muted-foreground hover:text-foreground transition-colors shadow-2xs"
+                  className="px-3 py-1 rounded-full text-xs font-medium bg-transparent/90 border border-neutral-300 dark:border-neutral-700 text-black dark:text-white hover:text-orange-500 transition-colors shadow-2xs"
                 >
                   {item}
                 </span>

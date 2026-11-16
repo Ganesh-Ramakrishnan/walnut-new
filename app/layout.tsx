@@ -48,7 +48,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         />
         {/* End Google Tag Manager */}
       </head>
-      <body className="min-h-full flex flex-col relative">
+      <body className="min-h-full flex flex-col relative bg-white dark:bg-black text-black dark:text-white transition-colors duration-150">
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe

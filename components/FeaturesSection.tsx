@@ -174,11 +174,11 @@ export function FeaturesSection() {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 text-orange-500 text-sm font-semibold mb-6">
             <Brain className="w-4 h-4" /> Wait less. Build more.
           </div>
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 tracking-tight">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 tracking-tight text-black dark:text-white">
             An entire engineering team, <br className="hidden sm:block" />
             <span className="text-orange-500">orchestrated by AI</span>
           </h2>
-          <p className="text-foreground/60 text-lg sm:text-xl max-w-2xl mx-auto">
+          <p className="text-black dark:text-white text-lg sm:text-xl max-w-2xl mx-auto">
             From raw requirements to tested, deployed code-WalnutAI handles the
             heavy lifting so your team can focus on innovation.
           </p>
@@ -216,22 +216,22 @@ export function FeaturesSection() {
                   <div className="flex flex-col gap-1 mb-3">
                     <div className="flex items-baseline gap-2">
                       <span
-                        className={`text-3xl sm:text-4xl font-black text-foreground tracking-tight transition-colors ${hoverText}`}
+                        className={`text-3xl sm:text-4xl font-black text-black dark:text-white tracking-tight transition-colors ${hoverText}`}
                       >
                         {feature.metric}
                       </span>
-                      <span className="text-xs font-bold text-orange-500/80 uppercase tracking-widest">
+                      <span className="text-xs font-bold text-orange-500 uppercase tracking-widest">
                         {feature.metricLabel}
                       </span>
                     </div>
                   </div>
 
                   <CardTitle
-                    className={`text-base sm:text-lg font-bold mb-1 transition-colors ${hoverText}`}
+                    className={`text-base sm:text-lg font-bold mb-1 text-black dark:text-white transition-colors ${hoverText}`}
                   >
                     {feature.heading}
                   </CardTitle>
-                  <CardDescription className="text-foreground/70 text-xs sm:text-sm leading-relaxed">
+                  <CardDescription className="text-black dark:text-white text-xs sm:text-sm leading-relaxed">
                     {feature.description}
                   </CardDescription>
                 </CardHeader>
@@ -240,7 +240,7 @@ export function FeaturesSection() {
                   <div>
                     <Link
                       href={feature.link}
-                      className={`inline-flex items-center gap-2 text-sm font-bold text-foreground transition-colors ${hoverText}`}
+                      className={`inline-flex items-center gap-2 text-sm font-bold text-black dark:text-white transition-colors ${hoverText}`}
                     >
                       Learn more
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
