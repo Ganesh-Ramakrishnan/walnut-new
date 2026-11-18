@@ -26,7 +26,7 @@ export default function BlogPostContent({
   const imageUrl = cdnUrl(post.image);
 
   return (
-    <article className="min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <article className="min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <BlogBreadcrumbs title={post.title} />
         <Link

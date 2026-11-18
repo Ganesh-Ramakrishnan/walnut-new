@@ -1,4 +1,5 @@
 import { AnimatedHeading } from "@/components/AnimatedHeading";
+import { Badge } from "@/components/ui/badge";
 import React from "react";
 import {
   FileStack,
@@ -346,9 +347,16 @@ export default function WalnutAIBento() {
   return (
     <div className="min-h-screen w-full bg-transparent text-foreground">
       {/* ---------------- Hero Section ---------------- */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-8 py-16 md:py-24">
+      <section className="mx-auto max-w-6xl px-4 sm:px-8 py-16 md:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          <div className="lg:col-span-7 flex flex-col justify-center">
+          <div className="lg:col-span-7 flex flex-col justify-center items-start">
+            <Badge
+              variant="outline"
+              className="px-3.5 py-1.5 rounded-full border-orange-500/30 bg-orange-500/10 text-orange-500 text-xs sm:text-sm font-semibold mb-4 flex items-center gap-1.5 backdrop-blur-sm"
+            >
+              <Cpu className="w-3.5 h-3.5 text-orange-500" />
+              Unified SDLC Features
+            </Badge>
             <p className="text-xs text-muted-foreground font-mono">
               DOC. WALNUTAI-01 · REV 5
             </p>
@@ -376,7 +384,7 @@ export default function WalnutAIBento() {
       </section>
 
       {/* ---------------- Bento grid ---------------- */}
-      <main className="mx-auto max-w-7xl px-4 sm:px-8 pb-20">
+      <main className="mx-auto max-w-6xl px-4 sm:px-8 pb-20">
         <div
           className="grid grid-cols-12 gap-4"
           style={{ gridAutoRows: "minmax(96px, auto)" }}

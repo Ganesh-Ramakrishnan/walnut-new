@@ -159,7 +159,7 @@ export default async function SitemapPage() {
 
       {/* --- HERO SECTION --- */}
       <section className="relative pt-20 pb-12 px-4 sm:px-6 lg:px-8 border-b border-border/40">
-        <div className="max-w-7xl mx-auto text-center space-y-4">
+        <div className="max-w-6xl mx-auto text-center space-y-4">
           <Badge
             variant="outline"
             className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-orange-500 border-orange-500/30 bg-orange-500/10 rounded-full"
@@ -199,7 +199,7 @@ export default async function SitemapPage() {
 
       {/* --- SITEMAP CONTENT CONTAINER --- */}
       <main className="relative py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto space-y-16">
+        <div className="max-w-6xl mx-auto space-y-16">
           {/* 1. Core Platform Pages */}
           <section className="space-y-6">
             <div className="flex items-center gap-2.5 pb-3 border-b border-border/60">

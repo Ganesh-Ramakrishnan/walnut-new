@@ -77,7 +77,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 dark:bg-black/95 backdrop-blur supports-[backdrop-filter]:bg-white/80 dark:supports-[backdrop-filter]:bg-black/80 border-b border-border/40 text-black dark:text-white transition-colors duration-150">
-      <div className="container flex h-14 items-center justify-between px-4 sm:px-8 max-w-7xl mx-auto relative">
+      <div className="container flex h-14 items-center justify-between px-4 sm:px-8 max-w-6xl mx-auto relative">
         <div className="flex items-center gap-6 md:gap-8">
           <Link href="/" className="flex items-center space-x-2">
             <span className="font-semibold text-lg text-black dark:text-white">

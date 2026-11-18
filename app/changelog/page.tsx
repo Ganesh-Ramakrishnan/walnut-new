@@ -738,7 +738,7 @@ export default function ChangelogPage() {
       <div className="absolute top-0 inset-x-0 h-[450px] bg-gradient-to-b from-orange-500/10 via-background to-transparent -z-10 pointer-events-none" />
       <div className="absolute top-10 right-0 -mr-32 w-96 h-96 bg-orange-500/15 rounded-full blur-3xl opacity-60 pointer-events-none" />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 w-full">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 relative">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 text-orange-500 text-xs font-bold tracking-wider uppercase border border-orange-500/20 mb-4">

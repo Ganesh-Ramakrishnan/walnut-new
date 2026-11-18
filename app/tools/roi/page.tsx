@@ -135,7 +135,7 @@ export default function RoiCalculatorPage() {
 
       {/* --- HERO SECTION --- */}
       <section className="relative pt-20 pb-12 px-4 sm:px-6 lg:px-8 border-b border-border/40">
-        <div className="max-w-7xl mx-auto text-center space-y-4">
+        <div className="max-w-6xl mx-auto text-center space-y-4">
           <Badge
             variant="outline"
             className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-orange-500 border-orange-500/30 bg-orange-500/10 rounded-full"
@@ -185,7 +185,7 @@ export default function RoiCalculatorPage() {
 
       {/* --- MAIN CALCULATOR GRID --- */}
       <main className="relative py-14 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* LEFT COLUMN: INTERACTIVE INPUTS (7 COLS) */}
             <div className="lg:col-span-7 space-y-8">

@@ -350,7 +350,7 @@ export default function IntelligenceHubPage() {
         <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange-600/15 rounded-full blur-[140px] -z-10 pointer-events-none" />
         <div className="absolute bottom-10 right-1/4 w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[120px] -z-10 pointer-events-none" />
 
-        <div className="container mx-auto max-w-7xl relative z-10 grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-14 w-full">
+        <div className="container mx-auto max-w-6xl relative z-10 grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-14 w-full">
           {/* Left Column */}
           <div className="flex flex-col items-start text-left max-w-2xl">
             <Badge

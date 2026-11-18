@@ -140,7 +140,7 @@ function BlogListingContent() {
   };
 
   return (
-    <div className="min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div className="min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       {/* Breadcrumbs */}
       <div className="flex justify-start mb-6">
         <BlogBreadcrumbs />
@@ -340,7 +340,7 @@ export default function BlogListingPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto animate-pulse">
+        <div className="min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto animate-pulse">
           <div className="h-4 bg-muted rounded w-36 mb-6" />
           <div className="h-12 bg-muted rounded-lg w-72 mb-4" />
           <div className="h-6 bg-muted rounded w-96 mb-14" />

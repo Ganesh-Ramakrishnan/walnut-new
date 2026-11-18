@@ -127,4 +127,7 @@
   html {
     @apply font-sans;
   }
+  h1 {
+    font-family: var(--font-heading), serif;
+  }
 }

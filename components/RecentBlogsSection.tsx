@@ -14,7 +14,7 @@ export async function RecentBlogsSection() {
 
   return (
     <section className="py-20 px-4 sm:px-8 border-t border-border bg-muted/20">
-      <div className="container mx-auto max-w-7xl">
+      <div className="container mx-auto max-w-6xl">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-xs font-semibold text-orange-500 uppercase tracking-wider mb-3">

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { FeaturesSection } from "../components/FeaturesSection";
+import { AnimatedHeading } from "@/components/AnimatedHeading";
 import {
   ArrowRight,
   Cpu,
@@ -13,7 +14,11 @@ import {
   Boxes,
   Workflow,
   Sparkles,
+  Calendar,
+  User,
 } from "lucide-react";
+import Image from "next/image";
+import { cdnUrl } from "@/lib/cdn";
 import { motion, AnimatePresence } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -101,6 +106,30 @@ const achieveItems = [
 export default function Home() {
   const [coveragePage, setCoveragePage] = useState(0);
   const [activeAchieveTab, setActiveAchieveTab] = useState(0);
+  const [latestBlogs, setLatestBlogs] = useState<
+    Array<{
+      slug: string;
+      title: string;
+      excerpt: string;
+      date: string;
+      author: string;
+      image?: string;
+      category: string;
+    }>
+  >([]);
+  const [loadingBlogs, setLoadingBlogs] = useState(true);
+
+  useEffect(() => {
+    fetch("/api/blogs?limit=3")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.posts) {
+          setLatestBlogs(data.posts);
+        }
+      })
+      .catch((err) => console.error("Error fetching homepage blogs:", err))
+      .finally(() => setLoadingBlogs(false));
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -115,60 +144,32 @@ export default function Home() {
       {/* Full-width Ribbon Animation Background */}
       <RibbonBackground className="opacity-[0.12]" />
 
+      {/* Thin Outer Border Guide Lines Throughout the Page */}
+      <div className="pointer-events-none fixed inset-0 z-20 flex justify-center">
+        <div className="w-full max-w-6xl h-full mx-auto px-4 sm:px-8 border-x border-neutral-200/50 dark:border-neutral-800/50" />
+      </div>
+
       <main className="flex-1 relative z-10">
         {/* --- Hero Section --- */}
         <section className="relative min-h-[100dvh] pt-12 pb-8 md:pt-16 md:pb-12 lg:pt-20 lg:pb-16 px-4 flex justify-center items-center">
-          <div className="container relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-12 items-center">
+          <div className="container relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-12 items-center">
             {/* Left Column: Copy & CTAs */}
             <div className="flex flex-col items-start text-left">
-              <motion.h1
-                initial="hidden"
-                animate="visible"
-                variants={{
-                  hidden: {},
-                  visible: {
-                    transition: {
-                      staggerChildren: 0.065,
-                      delayChildren: 0.15,
-                    },
-                  },
-                }}
-                className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-orange-500 flex flex-wrap"
+              <Badge
+                variant="outline"
+                className="px-3.5 py-1.5 rounded-full border-orange-500/30 bg-orange-500/10 text-orange-500 text-xs sm:text-sm font-semibold mb-6 flex items-center gap-1.5 backdrop-blur-sm"
               >
-                {"AI-Powered SDLC Automation"
-                  .split(" ")
-                  .map((word, wordIndex) => (
-                    <span
-                      key={wordIndex}
-                      className="inline-block whitespace-nowrap mr-[0.3em]"
-                    >
-                      {Array.from(word).map((char, charIndex) => (
-                        <motion.span
-                          key={charIndex}
-                          className="inline-block"
-                          variants={{
-                            hidden: {
-                              opacity: 0,
-                              x: -18,
-                              filter: "blur(12px)",
-                            },
-                            visible: {
-                              opacity: 1,
-                              x: 0,
-                              filter: "blur(0px)",
-                              transition: {
-                                duration: 0.75,
-                                ease: [0.16, 1, 0.3, 1],
-                              },
-                            },
-                          }}
-                        >
-                          {char}
-                        </motion.span>
-                      ))}
-                    </span>
-                  ))}
-              </motion.h1>
+                <Sparkles className="w-3.5 h-3.5 text-orange-500" />
+                AI-Powered Development Platform
+              </Badge>
+
+              <AnimatedHeading
+                as="h1"
+                className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-4 text-black dark:text-white leading-[1.1]"
+              >
+                AI-Powered{" "}
+                <span className="text-orange-500">SDLC Automation</span>
+              </AnimatedHeading>
 
               <h2 className="text-xl md:text-2xl font-semibold text-black dark:text-white mb-4">
                 From Requirements to Release
@@ -338,7 +339,7 @@ export default function Home() {
 
         {/* --- Coverage Section --- */}
         <section className="border-y border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black text-black dark:text-white overflow-hidden relative">
-          <div className="container relative z-10 w-full max-w-7xl mx-auto flex flex-col md:flex-row border-x border-neutral-200 dark:border-neutral-800 px-0">
+          <div className="container relative z-10 w-full max-w-6xl mx-auto flex flex-col md:flex-row border-x border-neutral-200 dark:border-neutral-800 px-0">
             {/* Left Side: Copy & CTA */}
             <div className="w-full md:w-[35%] flex flex-col items-start text-left py-12 md:py-16 px-6 sm:px-10 border-b md:border-b-0 md:border-r border-neutral-200 dark:border-neutral-800 justify-center">
               <h2 className="text-xl sm:text-2xl lg:text-3xl font-medium tracking-tight leading-tight mb-8 text-black dark:text-white">
@@ -405,7 +406,7 @@ export default function Home() {
 
         {/* --- Missing in 5 Minutes Section --- */}
         <section className="py-20 sm:py-28 px-4 bg-orange-500 text-white relative overflow-hidden">
-          <div className="container relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 flex flex-col items-center">
+          <div className="container relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8 flex flex-col items-center">
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-4 text-white">
                 Find Out What You're Missing In 5 Minutes
@@ -452,7 +453,7 @@ export default function Home() {
 
         {/* --- What Teams Achieve Section --- */}
         <section className="py-20 sm:py-32 px-4 bg-white dark:bg-black border-t border-border/40 relative overflow-hidden">
-          <div className="container relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8">
+          <div className="container relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8">
             <div className="mb-16">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-black dark:text-white">
                 What Teams Achieve Using{" "}
@@ -463,14 +464,14 @@ export default function Home() {
               </h3>
             </div>
 
-            <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start min-h-[600px]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch min-h-[600px]">
               {/* Left Side: Interactive Tab List */}
-              <div className="w-full lg:w-[35%] flex flex-col gap-3">
+              <div className="lg:col-span-4 flex flex-col gap-3 h-full">
                 {achieveItems.map((item, idx) => (
                   <button
                     key={idx}
                     onClick={() => setActiveAchieveTab(idx)}
-                    className={`text-left p-3 sm:p-4 rounded-2xl transition-all duration-300 border-2 ${
+                    className={`flex-1 flex flex-col justify-center text-left p-3 sm:p-4 rounded-2xl transition-all duration-300 border-2 ${
                       activeAchieveTab === idx
                         ? "bg-white dark:bg-black border-orange-500 shadow-lg shadow-orange-500/10 scale-[1.02] z-10"
                         : "bg-white dark:bg-black backdrop-blur-sm border-neutral-200 dark:border-neutral-800 hover:border-orange-500/50"
@@ -487,7 +488,7 @@ export default function Home() {
               </div>
 
               {/* Right Side: Active Content Display */}
-              <div className="w-full lg:w-[65%] bg-white dark:bg-black border border-border/50 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden h-full flex flex-col justify-center">
+              <div className="lg:col-span-8 bg-white dark:bg-black border border-border/50 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden h-full flex flex-col justify-between">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeAchieveTab}
@@ -495,14 +496,16 @@ export default function Home() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -20, scale: 0.98 }}
                     transition={{ duration: 0.4, ease: "easeOut" }}
-                    className="flex flex-col h-full"
+                    className="flex flex-col h-full justify-between"
                   >
-                    <h3 className="text-xl sm:text-3xl font-bold mb-4 text-black dark:text-white leading-tight">
-                      {achieveItems[activeAchieveTab].title}
-                    </h3>
-                    <p className="text-black dark:text-white text-base sm:text-lg leading-relaxed mb-6 max-w-2xl">
-                      {achieveItems[activeAchieveTab].description}
-                    </p>
+                    <div>
+                      <h3 className="text-xl sm:text-3xl font-bold mb-4 text-black dark:text-white leading-tight">
+                        {achieveItems[activeAchieveTab].title}
+                      </h3>
+                      <p className="text-black dark:text-white text-base sm:text-lg leading-relaxed mb-6 max-w-2xl">
+                        {achieveItems[activeAchieveTab].description}
+                      </p>
+                    </div>
 
                     <div className="rounded-2xl overflow-hidden border border-border/30 shadow-inner bg-muted/20 relative mt-auto group">
                       <img
@@ -520,8 +523,110 @@ export default function Home() {
         </section>
 
         {/* --- Built with Modern Tech Section --- */}
-        <section className="py-20 sm:py-32 px-4 border-t border-border/40 bg-white dark:bg-black relative overflow-hidden">
-          <div className="container relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8">
+        <section className="py-20 sm:py-32 px-4 border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black relative overflow-hidden">
+          {/* Dot Matrix Grid SVG spanning entire section - reduced to 20% visibility */}
+          <div className="absolute inset-0 pointer-events-none select-none overflow-hidden opacity-20">
+            <svg
+              className="absolute inset-0 w-full h-full text-neutral-300 dark:text-neutral-700/60"
+              xmlns="http://www.w3.org/2000/svg"
+              width="100%"
+              height="100%"
+              fill="none"
+            >
+              <defs>
+                {/* Regular base dot pattern across full width and height */}
+                <pattern
+                  id="dot-grid-pattern"
+                  width="28"
+                  height="28"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <circle
+                    cx="2"
+                    cy="2"
+                    r="1.2"
+                    fill="currentColor"
+                    opacity="0.35"
+                  />
+                </pattern>
+
+                {/* Accent glowing dot pattern (strictly orange, red, gray, and white) */}
+                <pattern
+                  id="dot-accent-pattern"
+                  width="112"
+                  height="112"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <circle
+                    cx="28"
+                    cy="28"
+                    r="1.6"
+                    className="fill-orange-500/70 dark:fill-orange-400/90"
+                  />
+                  <circle
+                    cx="84"
+                    cy="56"
+                    r="1.5"
+                    className="fill-red-500/60 dark:fill-red-400/80"
+                  />
+                  <circle
+                    cx="2"
+                    cy="84"
+                    r="1.4"
+                    className="fill-gray-400/60 dark:fill-gray-400/70"
+                  />
+                  <circle
+                    cx="56"
+                    cy="2"
+                    r="1.5"
+                    className="fill-white/80 dark:fill-white/90"
+                  />
+                  <circle
+                    cx="100"
+                    cy="98"
+                    r="1.3"
+                    className="fill-orange-500/60 dark:fill-orange-400/80"
+                  />
+                  <circle
+                    cx="44"
+                    cy="72"
+                    r="1.4"
+                    className="fill-red-500/50 dark:fill-red-400/70"
+                  />
+                </pattern>
+
+                {/* Smooth top and bottom fade mask */}
+                <linearGradient id="dot-fade-mask" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="white" stopOpacity="0" />
+                  <stop offset="12%" stopColor="white" stopOpacity="1" />
+                  <stop offset="88%" stopColor="white" stopOpacity="1" />
+                  <stop offset="100%" stopColor="white" stopOpacity="0" />
+                </linearGradient>
+
+                <mask id="section-mask">
+                  <rect width="100%" height="100%" fill="url(#dot-fade-mask)" />
+                </mask>
+              </defs>
+
+              {/* Full section base dot matrix */}
+              <rect
+                width="100%"
+                height="100%"
+                fill="url(#dot-grid-pattern)"
+                mask="url(#section-mask)"
+              />
+
+              {/* Scattered glowing accent dots */}
+              <rect
+                width="100%"
+                height="100%"
+                fill="url(#dot-accent-pattern)"
+                mask="url(#section-mask)"
+              />
+            </svg>
+          </div>
+
+          <div className="container relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8">
             <div className="text-center max-w-3xl mx-auto mb-16">
               <Badge
                 variant="outline"
@@ -542,113 +647,122 @@ export default function Home() {
 
             {/* Categorized Tech Stack Bento Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-              {/* Category 1: AI & Agentic Core */}
-              <div className="rounded-2xl border border-border/60 bg-transparent/80 backdrop-blur-sm p-6 shadow-sm hover:shadow-md hover:border-orange-500/30 transition-all duration-300 flex flex-col justify-between group">
-                <div>
-                  <div className="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                    <Sparkles className="w-5 h-5" />
-                  </div>
-                  <h3 className="font-bold text-base mb-1 text-black dark:text-white">
-                    AI & Agentic Core
-                  </h3>
-                  <p className="text-xs text-black dark:text-white mb-4">
-                    Orchestrated multi-agent reasoning, AST syntax parsing, and
-                    semantic context retrieval.
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2 pt-3 border-t border-border/40">
-                  {["LangChain", "Python", "TypeScript", "Tree-Sitter"].map(
-                    (tech) => (
-                      <span
-                        key={tech}
-                        className="px-2.5 py-1 rounded-md text-xs font-medium bg-muted/60 text-black dark:text-white border border-border/40"
-                      >
-                        {tech}
-                      </span>
-                    ),
-                  )}
-                </div>
-              </div>
-
-              {/* Category 2: Async Streaming & Queueing */}
-              <div className="rounded-2xl border border-border/60 bg-transparent/80 backdrop-blur-sm p-6 shadow-sm hover:shadow-md hover:border-blue-500/30 transition-all duration-300 flex flex-col justify-between group">
-                <div>
-                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                    <Workflow className="w-5 h-5" />
-                  </div>
-                  <h3 className="font-bold text-base mb-1 text-black dark:text-white">
-                    Message Streaming
-                  </h3>
-                  <p className="text-xs text-black dark:text-white mb-4">
-                    Ultra-low-latency event delivery and resilient task
-                    scheduling across agent workers.
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2 pt-3 border-t border-border/40">
-                  {["RabbitMQ", "Redis", "Node.js", "Go"].map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2.5 py-1 rounded-md text-xs font-medium bg-muted/60 text-black dark:text-white border border-border/40"
+              {[
+                {
+                  title: "AI & Agentic Core",
+                  desc: "Orchestrated multi-agent reasoning, AST syntax parsing, and semantic context retrieval.",
+                  icon: Sparkles,
+                  color: "text-orange-500",
+                  bgGradient:
+                    "from-purple-950/40 via-purple-900/20 to-black/60",
+                  cardBorder: "hover:border-purple-500/50",
+                  wireColor: "#a855f7",
+                  stack: ["LangChain", "Python", "TypeScript", "Tree-Sitter"],
+                },
+                {
+                  title: "Message Streaming",
+                  desc: "Ultra-low-latency event delivery and resilient task scheduling across agent workers.",
+                  icon: Workflow,
+                  color: "text-emerald-500",
+                  bgGradient:
+                    "from-emerald-950/40 via-emerald-900/20 to-black/60",
+                  cardBorder: "hover:border-emerald-500/50",
+                  wireColor: "#10b981",
+                  stack: ["RabbitMQ", "Redis", "Node.js", "Go"],
+                },
+                {
+                  title: "Data & Vector State",
+                  desc: "ACID-compliant relational mapping paired with vector indices for full traceability.",
+                  icon: Database,
+                  color: "text-blue-500",
+                  bgGradient: "from-blue-950/40 via-blue-900/20 to-black/60",
+                  cardBorder: "hover:border-blue-500/50",
+                  wireColor: "#3b82f6",
+                  stack: ["PostgreSQL", "MongoDB", "GraphQL", "pgvector"],
+                },
+                {
+                  title: "Sandboxed Runtimes",
+                  desc: "Isolated ephemerals, secure container sandboxes, and automated verification clusters.",
+                  icon: Cloud,
+                  color: "text-orange-500",
+                  bgGradient: "from-amber-950/40 via-orange-950/20 to-black/60",
+                  cardBorder: "hover:border-orange-500/50",
+                  wireColor: "#f97316",
+                  stack: ["Docker", "Kubernetes", "AWS", "React"],
+                },
+              ].map((cat, idx) => {
+                const Icon = cat.icon;
+                return (
+                  <div
+                    key={idx}
+                    className="flex flex-col group transition-all duration-300"
+                  >
+                    {/* Visual Art Box with Wave Lines & Centered Logo Pill */}
+                    <div
+                      className={`aspect-[4/3] w-full rounded-2xl relative overflow-hidden flex items-center justify-center p-6 border border-neutral-200 dark:border-neutral-800 shadow-lg bg-neutral-50 dark:bg-black group-hover:scale-[1.02] transition-transform duration-300 ${cat.cardBorder}`}
                     >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
+                      {/* Gradient Backdrop */}
+                      <div
+                        className={`absolute inset-0 bg-gradient-to-br ${cat.bgGradient} opacity-60 dark:opacity-80`}
+                      />
 
-              {/* Category 3: Data & Traceability Engine */}
-              <div className="rounded-2xl border border-border/60 bg-transparent/80 backdrop-blur-sm p-6 shadow-sm hover:shadow-md hover:border-emerald-500/30 transition-all duration-300 flex flex-col justify-between group">
-                <div>
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                    <Database className="w-5 h-5" />
-                  </div>
-                  <h3 className="font-bold text-base mb-1 text-black dark:text-white">
-                    Data & Vector State
-                  </h3>
-                  <p className="text-xs text-black dark:text-white mb-4">
-                    ACID-compliant relational mapping paired with vector indices
-                    for full traceability.
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2 pt-3 border-t border-border/40">
-                  {["PostgreSQL", "MongoDB", "GraphQL", "pgvector"].map(
-                    (tech) => (
-                      <span
-                        key={tech}
-                        className="px-2.5 py-1 rounded-md text-xs font-medium bg-muted/60 text-black dark:text-white border border-border/40"
+                      {/* SVG Flowing Curved Wave Strands */}
+                      <svg
+                        className="absolute inset-0 w-full h-full pointer-events-none"
+                        viewBox="0 0 400 300"
+                        preserveAspectRatio="none"
+                        fill="none"
                       >
-                        {tech}
-                      </span>
-                    ),
-                  )}
-                </div>
-              </div>
+                        {Array.from({ length: 9 }).map((_, lineIdx) => {
+                          const offset = (lineIdx - 4) * 14;
+                          const d = `M -20 ${260 + offset * 1.5} C 120 ${180 + offset}, 240 ${80 - offset}, 420 ${40 - offset * 1.2}`;
+                          return (
+                            <path
+                              key={lineIdx}
+                              d={d}
+                              stroke={cat.wireColor}
+                              strokeWidth={lineIdx === 4 ? "2" : "1.2"}
+                              strokeOpacity={0.15 + (lineIdx % 4) * 0.12}
+                              strokeDasharray={
+                                lineIdx % 2 === 0 ? "none" : "4 6"
+                              }
+                            />
+                          );
+                        })}
+                      </svg>
 
-              {/* Category 4: Cloud & Sandboxed Execution */}
-              <div className="rounded-2xl border border-border/60 bg-transparent/80 backdrop-blur-sm p-6 shadow-sm hover:shadow-md hover:border-indigo-500/30 transition-all duration-300 flex flex-col justify-between group">
-                <div>
-                  <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                    <Cloud className="w-5 h-5" />
+                      {/* Center Floating White Rounded Icon Card (Mintlify style) */}
+                      <div className="relative z-10 w-16 h-16 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 shadow-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <Icon
+                          className={`w-8 h-8 ${cat.color} drop-shadow-sm`}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Card Content & Text Description */}
+                    <div className="flex flex-col pt-4">
+                      <h3 className="font-bold text-base mb-1.5 text-black dark:text-white">
+                        {cat.title}
+                      </h3>
+                      <p className="text-xs text-black dark:text-white leading-relaxed mb-4">
+                        {cat.desc}
+                      </p>
+
+                      {/* Tech Pills */}
+                      <div className="flex flex-wrap gap-1.5 pt-2 border-t border-neutral-200 dark:border-neutral-800">
+                        {cat.stack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-neutral-100 dark:bg-neutral-900 text-black dark:text-white border border-neutral-200 dark:border-neutral-800"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
                   </div>
-                  <h3 className="font-bold text-base mb-1 text-black dark:text-white">
-                    Sandboxed Runtimes
-                  </h3>
-                  <p className="text-xs text-black dark:text-white mb-4">
-                    Isolated ephemerals, secure container sandboxes, and
-                    automated verification clusters.
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2 pt-3 border-t border-border/40">
-                  {["Docker", "Kubernetes", "AWS", "React"].map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2.5 py-1 rounded-md text-xs font-medium bg-muted/60 text-black dark:text-white border border-border/40"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
+                );
+              })}
             </div>
 
             {/* Bottom Tech strip marquee */}
@@ -678,6 +792,104 @@ export default function Home() {
         </section>
 
         <FeaturesSection />
+
+        {/* --- Latest From Our Blog Section --- */}
+        <section className="py-20 sm:py-28 px-4 bg-white dark:bg-black border-t border-border/40 relative overflow-hidden">
+          <div className="container relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8">
+            <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-12 gap-4">
+              <div>
+                <span className="text-orange-500 font-extrabold text-xs sm:text-sm uppercase tracking-wider mb-2 block">
+                  Insights & Resources
+                </span>
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black dark:text-white">
+                  Latest From Our <span className="text-orange-500">Blog</span>
+                </h2>
+              </div>
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-orange-500 hover:text-orange-600 transition-colors group"
+              >
+                View all articles
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
+
+            {loadingBlogs ? (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {[1, 2, 3].map((n) => (
+                  <div
+                    key={n}
+                    className="rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-neutral-100/40 dark:bg-neutral-900/40 p-6 animate-pulse flex flex-col h-96"
+                  >
+                    <div className="w-full h-48 bg-neutral-200 dark:bg-neutral-800 rounded-2xl mb-4" />
+                    <div className="h-4 bg-neutral-200 dark:bg-neutral-800 rounded w-1/3 mb-3" />
+                    <div className="h-6 bg-neutral-200 dark:bg-neutral-800 rounded w-5/6 mb-2" />
+                    <div className="h-4 bg-neutral-200 dark:bg-neutral-800 rounded w-full mb-auto" />
+                  </div>
+                ))}
+              </div>
+            ) : latestBlogs.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {latestBlogs.map((blog) => (
+                  <Link
+                    key={blog.slug}
+                    href={`/blog/${blog.slug}`}
+                    className="group flex flex-col bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 hover:border-orange-500/60 rounded-3xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
+                  >
+                    {/* Blog Image */}
+                    <div className="relative w-full h-48 overflow-hidden bg-muted/20">
+                      {blog.image ? (
+                        <Image
+                          src={cdnUrl(blog.image)}
+                          alt={blog.title}
+                          fill
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          sizes="(max-width: 768px) 100vw, 33vw"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-gradient-to-br from-orange-500/10 to-orange-500/5 flex items-center justify-center">
+                          <span className="text-orange-500 font-bold text-lg tracking-wider">
+                            WalnutAI
+                          </span>
+                        </div>
+                      )}
+                      <span className="absolute top-4 left-4 text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-white/90 dark:bg-black/90 backdrop-blur-md text-orange-500 border border-orange-500/30">
+                        {blog.category}
+                      </span>
+                    </div>
+
+                    {/* Blog Content */}
+                    <div className="p-6 flex flex-col flex-1">
+                      <div className="flex items-center gap-4 text-xs text-neutral-500 dark:text-neutral-400 mb-3">
+                        <span className="flex items-center gap-1.5">
+                          <Calendar className="w-3.5 h-3.5" />
+                          {blog.date}
+                        </span>
+                        <span className="flex items-center gap-1.5">
+                          <User className="w-3.5 h-3.5" />
+                          {blog.author}
+                        </span>
+                      </div>
+
+                      <h3 className="text-lg font-bold text-black dark:text-white group-hover:text-orange-500 transition-colors line-clamp-2 mb-2">
+                        {blog.title}
+                      </h3>
+
+                      <p className="text-sm text-neutral-600 dark:text-neutral-400 line-clamp-3 mb-4 flex-1">
+                        {blog.excerpt}
+                      </p>
+
+                      <div className="pt-4 border-t border-neutral-100 dark:border-neutral-900 flex items-center gap-1.5 text-xs font-semibold text-orange-500">
+                        <span>Read article</span>
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        </section>
       </main>
     </div>
   );

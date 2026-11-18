@@ -20,6 +20,7 @@ import {
   Check,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Badge } from "@/components/ui/badge";
 
 const coverageItems = [
   "Requirements",
@@ -66,14 +67,17 @@ export default function ProductsPage() {
         <div className="absolute top-[-20%] right-[-10%] w-[80%] h-[80%] rounded-full bg-gradient-to-bl from-orange-500/30 to-transparent blur-3xl"></div>
       </div>
 
-      <main className="flex-1 container mx-auto px-4 sm:px-8 pt-12 pb-16 max-w-7xl">
+      <main className="flex-1 container mx-auto px-4 sm:px-8 pt-12 pb-16 max-w-6xl">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 mt-8">
           {/* Left Column: Text Content */}
           <div className="flex flex-col items-start text-left relative z-10 lg:pr-8 self-start pt-8 lg:pt-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-muted/50 border border-border/50 text-sm font-medium text-muted-foreground mb-8">
-              AI-powered development <span className="text-orange-500">🚀</span>
-              <ChevronRight className="w-3 h-3" />
-            </div>
+            <Badge
+              variant="outline"
+              className="px-3.5 py-1.5 rounded-full border-orange-500/30 bg-orange-500/10 text-orange-500 text-xs sm:text-sm font-semibold mb-6 flex items-center gap-1.5 backdrop-blur-sm"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-orange-500" />
+              AI-Powered Development Platform
+            </Badge>
 
             <AnimatedHeading
               as="h1"
@@ -226,7 +230,7 @@ export default function ProductsPage() {
 
       {/* --- Coverage Section --- */}
       <section className="border-y-0 bg-orange-500 text-white overflow-hidden">
-        <div className="container w-full max-w-7xl mx-auto flex flex-col md:flex-row border-x border-orange-400/30 px-4 sm:px-8">
+        <div className="container w-full max-w-6xl mx-auto flex flex-col md:flex-row border-x border-orange-400/30 px-4 sm:px-8">
           <div className="w-full md:w-[35%] flex flex-col items-start text-left py-12 md:py-16 pr-12 md:pr-16 pl-0 border-b md:border-b-0 md:border-r border-orange-400/30 justify-center">
             <h2 className="text-xl sm:text-2xl lg:text-3xl font-medium tracking-tight leading-tight mb-8 text-white">
               Covering every dimension of the software development lifecycle.
@@ -273,7 +277,7 @@ export default function ProductsPage() {
         {/* Subtle orange ambient glow in background */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-orange-500/10 blur-[130px] rounded-full pointer-events-none" />
 
-        <div className="container relative z-10 mx-auto max-w-7xl">
+        <div className="container relative z-10 mx-auto max-w-6xl">
           {/* Section Header */}
           <div className="text-center mb-16 md:mb-20 max-w-3xl mx-auto">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-500 text-xs font-mono font-semibold tracking-wider uppercase mb-5">

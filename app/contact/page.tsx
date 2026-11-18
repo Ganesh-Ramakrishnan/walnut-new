@@ -187,7 +187,7 @@ export default function ContactPage() {
 
       {/* --- HERO / HEADER SECTION --- */}
       <section className="relative pt-20 pb-12 px-4 sm:px-6 lg:px-8 border-b border-border/40">
-        <div className="max-w-7xl mx-auto text-center space-y-4">
+        <div className="max-w-6xl mx-auto text-center space-y-4">
           <Badge
             variant="outline"
             className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-orange-500 border-orange-500/30 bg-orange-500/10 rounded-full"
@@ -206,7 +206,7 @@ export default function ContactPage() {
 
       {/* --- QUICK CONTACT CHANNEL CARDS --- */}
       <section className="relative py-12 px-4 sm:px-6 lg:px-8 border-b border-border/30">
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {channelCards.map((card) => {
               const IconComponent = card.icon;
@@ -246,7 +246,7 @@ export default function ContactPage() {
 
       {/* --- MAIN CONTACT SECTION (SPLIT DETAILS + FORM) --- */}
       <section className="relative py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Left: Pitch, Guarantees & Info */}
             <div className="lg:col-span-5 space-y-8">

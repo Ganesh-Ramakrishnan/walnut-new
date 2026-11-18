@@ -1,7 +1,7 @@
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
 import { Header } from "./components/navigation/header/header";
 import { Footer } from "./components/navigation/footer/footer";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -11,6 +11,11 @@ import { TimedSignupPopup } from "@/components/TimedSignupPopup";
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-heading",
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.walnutai.ai";
@@ -32,7 +37,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased", "font-sans", jakarta.variable)}
+      className={cn(
+        "h-full",
+        "antialiased",
+        "font-sans",
+        jakarta.variable,
+        playfair.variable
+      )}
       suppressHydrationWarning
     >
       <head>

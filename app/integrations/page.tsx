@@ -97,7 +97,7 @@ export default function IntegrationsPage() {
       {/* Background decorations */}
       <div className="absolute top-0 inset-x-0 h-[500px] bg-gradient-to-b from-orange-500/10 to-transparent -z-10 pointer-events-none" />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 w-full">
         {/* Hero Section */}
         <div className="text-center max-w-3xl mx-auto mb-20 relative">
           <div className="inline-flex items-center justify-center p-3 bg-orange-500/10 text-orange-600 rounded-2xl mb-6">

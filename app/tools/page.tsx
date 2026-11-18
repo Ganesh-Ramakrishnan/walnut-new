@@ -125,7 +125,7 @@ export default function ToolsIndexPage() {
 
       {/* --- HERO SECTION --- */}
       <section className="relative pt-20 pb-16 px-4 sm:px-6 lg:px-8 border-b border-border/40">
-        <div className="max-w-7xl mx-auto text-center space-y-5">
+        <div className="max-w-6xl mx-auto text-center space-y-5">
           <Badge
             variant="outline"
             className="inline-flex items-center gap-1.5 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-orange-500 border-orange-500/30 bg-orange-500/10 rounded-full shadow-xs"
@@ -165,7 +165,7 @@ export default function ToolsIndexPage() {
 
       {/* --- CALCULATORS CARDS GRID --- */}
       <main className="relative py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
             {calculators.map((calc, idx) => {
               const Icon = calc.icon;
