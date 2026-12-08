@@ -1,9 +1,8 @@
 "use client";
 import * as React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
-  ChevronRight,
-  Workflow,
   Bot,
   BrainCircuit,
   Kanban,
@@ -13,11 +12,12 @@ import {
   Blocks,
   Newspaper,
   PieChart,
-  Calendar,
   Users,
   Mail,
+  Calculator,
+  Menu,
+  X,
 } from "lucide-react";
-import { ModeToggle } from "@/components/mode-toggle";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -26,557 +26,256 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
-import { GROUPS } from "@/app/features/page";
+import { Logo } from "@/components/brand/Logo";
+import { SIGNUP_URL } from "@/components/brand/ui";
+import { cn } from "@/lib/utils";
 
-const FEATURE_HREFS: Record<string, string> = {
-  // Requirements Intelligence
-  "Intelligence Hub": "/features/intelligence-hub",
-  "intelligence-hub": "/features/intelligence-hub",
-  "Code-to-Story": "/features/code-to-story",
-  "code-to-story": "/features/code-to-story",
-  "Jira & Azure import": "/features/jira-azure-import",
-  "jira-azure-import": "/features/jira-azure-import",
-  "Figma import": "/features/figma-import",
-  "figma-import": "/features/figma-import",
+const LOGIN_URL = "https://app.walnutai.ai/login";
 
-  // Code Generation
-  "Cloud Agent": "/features/cloud-agent",
-  "cloud-agent": "/features/cloud-agent",
-  "Auto-fix from Workboard": "/features/auto-fix-defects",
-  "auto-fix-defects": "/features/auto-fix-defects",
-  "VS Code AI extension": "/features/vscode-extension",
-  "vscode-extension": "/features/vscode-extension",
-  "External MCP integration": "/features/mcp-integration",
-  "mcp-integration": "/features/mcp-integration",
+const PRODUCTS = [
+  {
+    title: "Autopilot",
+    href: "/products/autopilot",
+    desc: "Autonomous AI agents that execute, triage and self-heal tests.",
+    icon: Bot,
+  },
+  {
+    title: "Intelligence Hub",
+    href: "/products/intelligence-hub",
+    desc: "Turn documents, designs and code into structured requirements.",
+    icon: BrainCircuit,
+  },
+  {
+    title: "Jira & Azure",
+    href: "/products/jira-and-azure",
+    desc: "Bi-directional story-to-test sync with your tracker.",
+    icon: Kanban,
+  },
+  {
+    title: "VS Code",
+    href: "/products/vs-code",
+    desc: "Plan and launch agents without leaving the editor.",
+    icon: Code2,
+  },
+];
 
-  // Test Intelligence
-  "AI test case generation": "/features/ai-test-case-generation",
-  "ai-test-case-generation": "/features/ai-test-case-generation",
-  "Smart test recording": "/features/smart-test-recording",
-  "smart-test-recording": "/features/smart-test-recording",
-  "Traceability matrix": "/features/requirement-traceability-matrix",
-  "requirement-traceability-matrix":
-    "/features/requirement-traceability-matrix",
-  "Execution & reporting": "/features/test-execution-reporting",
-  "test-execution-reporting": "/features/test-execution-reporting",
+const RESOURCES = [
+  { title: "Blog", href: "/blog", desc: "News, guides and deep dives.", icon: Newspaper },
+  { title: "Changelog", href: "/changelog", desc: "See what's new and improved.", icon: Sparkles },
+  { title: "Docs", href: "https://docs.walnutai.ai/", desc: "Guides and API reference.", icon: BookOpen },
+  { title: "Integrations", href: "/integrations", desc: "Connect the tools you already use.", icon: Blocks },
+  { title: "Reports", href: "/reports", desc: "Industry analysis and research.", icon: PieChart },
+  { title: "Tools & Calculators", href: "/tools", desc: "ROI, risk and velocity calculators.", icon: Calculator },
+  { title: "Community", href: "https://discord.com/invite/qCZ542wkqX", desc: "Connect with other builders.", icon: Users },
+  { title: "Contact Us", href: "/contact", desc: "Get in touch with our team.", icon: Mail },
+];
 
-  // Quality & Management Features
-  "Gap Analysis": "/features/ai-gap-analysis",
-  "AI Gap Analysis": "/features/ai-gap-analysis",
-  "ai-gap-analysis": "/features/ai-gap-analysis",
-  "Analytics & LLM Insights": "/features/analytics-llm-insights",
-  "analytics-llm-insights": "/features/analytics-llm-insights",
-  "Multi-Model Config": "/features/multi-model-ai",
-  "multi-model-ai": "/features/multi-model-ai",
-  "Access & Audit Logs": "/features/rbac-audit-logs",
-  "rbac-audit-logs": "/features/rbac-audit-logs",
-};
+const RESOURCE_PATHS = ["/blog", "/changelog", "/integrations", "/reports", "/tools", "/contact"];
+
+function isActive(pathname: string, section: "products" | "features" | "pricing" | "resources") {
+  if (section === "products") return pathname.startsWith("/products");
+  if (section === "features") return pathname.startsWith("/features");
+  if (section === "pricing") return pathname.startsWith("/pricing");
+  return RESOURCE_PATHS.some((p) => pathname.startsWith(p));
+}
+
+const navItem =
+  "inline-flex h-9 items-center rounded-lg px-3.5 text-[14px] font-medium text-[#344054] transition-colors hover:text-ink hover:bg-[#F9FAFB]";
+const navActive = "bg-brand-soft text-brand hover:bg-brand-soft hover:text-brand";
 
 export function Header() {
-  const [isOpen, setIsOpen] = React.useState(false);
+  const pathname = usePathname() || "/";
+  // The menu is "open for a given path", so navigating anywhere closes it automatically.
+  const [openOn, setOpenOn] = React.useState<string | null>(null);
+  const isOpen = openOn === pathname;
+  const setIsOpen = (fn: (open: boolean) => boolean) =>
+    setOpenOn(fn(isOpen) ? pathname : null);
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/95 dark:bg-black/95 backdrop-blur supports-[backdrop-filter]:bg-white/80 dark:supports-[backdrop-filter]:bg-black/80 border-b border-border/40 text-black dark:text-white transition-colors duration-150">
-      <div className="container flex h-14 items-center justify-between px-4 sm:px-8 max-w-6xl mx-auto relative">
-        <div className="flex items-center gap-6 md:gap-8">
-          <Link href="/" className="flex items-center space-x-2">
-            <span className="font-semibold text-lg text-black dark:text-white">
-              Walnut AI
-            </span>
+    <header className="sticky top-0 z-50 w-full px-3 pt-3 sm:px-6">
+      <div className="mx-auto flex h-[60px] max-w-[1160px] items-center justify-between rounded-2xl border border-[#EEF0F3] bg-white/95 px-4 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_-12px_rgba(16,24,40,0.12)] backdrop-blur supports-[backdrop-filter]:bg-white/85 sm:px-5">
+        <Logo />
+
+        {/* Desktop nav */}
+        <NavigationMenu align="center" className="hidden lg:flex">
+          <NavigationMenuList className="gap-1">
+            <NavigationMenuItem>
+              <NavigationMenuTrigger
+                className={cn(
+                  navItem,
+                  "bg-transparent data-[popup-open]:bg-[#F9FAFB]",
+                  isActive(pathname, "products") && navActive,
+                )}
+              >
+                Products
+              </NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <ul className="grid w-[560px] grid-cols-2 gap-1 p-3">
+                  {PRODUCTS.map((item) => (
+                    <DropdownLink key={item.title} {...item} />
+                  ))}
+                </ul>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem>
+              <NavigationMenuLink
+                className={cn(navItem, isActive(pathname, "features") && navActive)}
+                render={<Link href="/features" />}
+              >
+                Features
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem>
+              <NavigationMenuLink
+                className={cn(navItem, isActive(pathname, "pricing") && navActive)}
+                render={<Link href="/pricing" />}
+              >
+                Pricing
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem>
+              <NavigationMenuTrigger
+                className={cn(
+                  navItem,
+                  "bg-transparent data-[popup-open]:bg-[#F9FAFB]",
+                  isActive(pathname, "resources") && navActive,
+                )}
+              >
+                Resources
+              </NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <ul className="grid w-[600px] grid-cols-2 gap-1 p-3">
+                  {RESOURCES.map((item) => (
+                    <DropdownLink key={item.title} {...item} />
+                  ))}
+                </ul>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+          </NavigationMenuList>
+        </NavigationMenu>
+
+        {/* Desktop actions */}
+        <div className="hidden items-center gap-2 lg:flex">
+          <Link
+            href={LOGIN_URL}
+            className="px-3 py-2 text-[14px] font-semibold text-ink transition-opacity hover:opacity-75"
+          >
+            Sign in
+          </Link>
+          <Link
+            href="/contact"
+            className="rounded-lg border border-brand px-3.5 py-[7px] text-[14px] font-semibold text-brand transition-colors hover:bg-brand-soft"
+          >
+            Book a demo
+          </Link>
+          <Link
+            href={SIGNUP_URL}
+            className="rounded-lg bg-brand px-3.5 py-2 text-[14px] font-semibold text-white shadow-sm transition-colors hover:bg-brand-hover"
+          >
+            Start free trial
           </Link>
         </div>
 
-        {/* Desktop Nav */}
-        <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center">
-          <NavigationMenu align="center">
-            <NavigationMenuList className="gap-1 text-sm font-medium">
-              <NavigationMenuItem>
-                <NavigationMenuTrigger className="h-9 px-4 py-2 text-sm font-semibold text-black dark:text-white hover:text-orange-500 data-[state=open]:bg-muted/50 data-[state=open]:text-orange-500 bg-transparent hover:bg-muted/50 transition-colors rounded-md">
-                  Products
-                </NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <ul className="grid w-[400px] gap-6 p-6 md:w-[640px] md:grid-cols-2 lg:w-[880px] xl:w-[980px] lg:grid-cols-4">
-                    {[
-                      {
-                        title: "Autopilot",
-                        href: "/products/autopilot",
-                        badge: "Autonomous",
-                        badgeColor:
-                          "text-orange-500 bg-orange-500/10 border-orange-500/20",
-                        desc: "Autonomous AI agents for executing, triage, and self-healing tests.",
-                        action: "Explore Autopilot",
-                        icon: Bot,
-                        iconColor: "text-orange-500",
-                        gradient: "from-orange-500 via-amber-500 to-orange-600",
-                        hoverBorder: "group-hover:border-orange-500/50",
-                        hoverText: "group-hover:text-orange-500",
-                        glowColor: "group-hover:shadow-orange-500/20",
-                      },
-                      {
-                        title: "Intelligence Hub",
-                        href: "/products/intelligence-hub",
-                        badge: "Knowledge Base",
-                        badgeColor:
-                          "text-blue-500 bg-blue-500/10 border-blue-500/20",
-                        desc: "Centralized test intelligence, flake diagnostics, and failure insights.",
-                        action: "Explore Hub",
-                        icon: BrainCircuit,
-                        iconColor: "text-blue-500",
-                        gradient: "from-blue-600 via-indigo-500 to-cyan-500",
-                        hoverBorder: "group-hover:border-blue-500/50",
-                        hoverText: "group-hover:text-blue-500",
-                        glowColor: "group-hover:shadow-blue-500/20",
-                      },
-                      {
-                        title: "Jira & Azure",
-                        href: "/products/jira-and-azure",
-                        badge: "Integration",
-                        badgeColor:
-                          "text-emerald-500 bg-emerald-500/10 border-emerald-500/20",
-                        desc: "Bi-directional story-to-test mapping and automated requirement sync.",
-                        action: "View Integration",
-                        icon: Kanban,
-                        iconColor: "text-emerald-500",
-                        gradient: "from-emerald-600 via-teal-500 to-green-500",
-                        hoverBorder: "group-hover:border-emerald-500/50",
-                        hoverText: "group-hover:text-emerald-500",
-                        glowColor: "group-hover:shadow-emerald-500/20",
-                      },
-                      {
-                        title: "VS Code",
-                        href: "/products/vs-code",
-                        badge: "IDE Extension",
-                        badgeColor:
-                          "text-purple-500 bg-purple-500/10 border-purple-500/20",
-                        desc: "AST-aware test generation and live agent triage right in your IDE.",
-                        action: "Get Extension",
-                        icon: Code2,
-                        iconColor: "text-purple-500",
-                        gradient:
-                          "from-purple-600 via-violet-500 to-fuchsia-500",
-                        hoverBorder: "group-hover:border-purple-500/50",
-                        hoverText: "group-hover:text-purple-500",
-                        glowColor: "group-hover:shadow-purple-500/20",
-                      },
-                    ].map((item) => {
-                      const Icon = item.icon;
-                      return (
-                        <li key={item.title}>
-                          <NavigationMenuLink
-                            render={
-                              <Link
-                                href={item.href}
-                                className={`group flex flex-col gap-3.5 p-3 rounded-xl border border-border/60 bg-card/60 backdrop-blur-md transition-all duration-300 hover:bg-card hover:-translate-y-1 hover:shadow-xl ${item.hoverBorder} ${item.glowColor} outline-none`}
-                              />
-                            }
-                          >
-                            {/* Card Visual Banner */}
-                            <div
-                              className={`aspect-[1.7] w-full rounded-lg bg-gradient-to-br ${item.gradient} p-4 relative overflow-hidden flex items-center justify-center shadow-inner`}
-                            >
-                              <div
-                                className="absolute inset-0 opacity-25"
-                                style={{
-                                  backgroundImage:
-                                    "radial-gradient(circle at 100% 0%, white 0%, transparent 60%), radial-gradient(circle at 0% 100%, white 0%, transparent 60%)",
-                                  mixBlendMode: "overlay",
-                                }}
-                              />
-                              {/* Grid pattern overlay */}
-                              <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff15_1px,transparent_1px),linear-gradient(to_bottom,#ffffff15_1px,transparent_1px)] bg-[size:14px_14px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
-
-                              {/* Center Floating Icon Pill */}
-                              <div className="bg-background/95 border border-white/20 dark:border-white/10 backdrop-blur-md rounded-xl w-14 h-14 shadow-2xl relative z-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                                <Icon
-                                  className={`${item.iconColor} w-7 h-7 drop-shadow-md`}
-                                />
-                              </div>
-                            </div>
-
-                            {/* Card Info Content */}
-                            <div className="flex flex-col gap-1.5 px-1">
-                              <div className="flex items-center justify-between gap-2">
-                                <p className="text-[14px] font-semibold text-black dark:text-white tracking-tight">
-                                  {item.title}
-                                </p>
-                                <span
-                                  className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${item.badgeColor}`}
-                                >
-                                  {item.badge}
-                                </span>
-                              </div>
-                              <p className="line-clamp-2 text-[12px] leading-relaxed text-black/80 dark:text-white/80">
-                                {item.desc}
-                              </p>
-                              <span
-                                className={`text-[12px] font-semibold text-black dark:text-white flex items-center gap-1 mt-1 transition-colors ${item.hoverText}`}
-                              >
-                                {item.action}
-                                <ChevronRight
-                                  size={13}
-                                  className="transition-transform group-hover:translate-x-0.5"
-                                />
-                              </span>
-                            </div>
-                          </NavigationMenuLink>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-
-              <NavigationMenuItem>
-                <NavigationMenuTrigger className="h-9 px-4 py-2 text-sm font-medium text-black dark:text-white hover:text-black dark:hover:text-white data-[state=open]:bg-neutral-100 dark:data-[state=open]:bg-neutral-900 data-[state=open]:text-black dark:data-[state=open]:text-white bg-transparent hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors rounded-md">
-                  Features
-                </NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <ul className="grid w-[400px] gap-6 p-6 md:w-[600px] md:grid-cols-2 lg:w-[880px] xl:w-[980px] lg:grid-cols-3">
-                    {Object.values(GROUPS).map((group) => (
-                      <li key={group.name} className="flex flex-col gap-2">
-                        <h4 className="font-semibold text-sm text-black/70 dark:text-white/70 mb-2 px-2">
-                          {group.name}
-                        </h4>
-                        <ul className="flex flex-col space-y-1">
-                          {group.items.map((item) => {
-                            const Icon = item.icon;
-                            return (
-                              <li key={item.title}>
-                                <NavigationMenuLink
-                                  className="group flex items-start gap-3 rounded-md p-2 hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors"
-                                  render={
-                                    <Link
-                                      href={
-                                        FEATURE_HREFS[item.title] ||
-                                        `/features#${item.title.toLowerCase().replace(/\s+/g, "-").replace(/&/g, "and")}`
-                                      }
-                                    />
-                                  }
-                                >
-                                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 mt-0.5 shadow-sm">
-                                    <Icon
-                                      size={16}
-                                      style={{ color: group.ink }}
-                                    />
-                                  </div>
-                                  <div className="flex flex-col">
-                                    <span className="text-[13px] font-medium leading-none mb-1.5 text-black dark:text-white">
-                                      {item.title}
-                                    </span>
-                                    <span className="text-[11px] text-black/80 dark:text-white/80 line-clamp-2 leading-snug">
-                                      {item.desc}
-                                    </span>
-                                  </div>
-                                </NavigationMenuLink>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </li>
-                    ))}
-                  </ul>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-
-              <NavigationMenuItem>
-                <NavigationMenuTrigger className="h-9 px-4 py-2 text-sm font-medium text-black dark:text-white hover:text-black dark:hover:text-white data-[state=open]:bg-neutral-100 dark:data-[state=open]:bg-neutral-900 data-[state=open]:text-black dark:data-[state=open]:text-white bg-transparent hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors rounded-md">
-                  Resources
-                </NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <ul className="grid w-[400px] gap-2 p-3 md:w-[600px] md:grid-cols-2 lg:w-[880px] xl:w-[980px] lg:grid-cols-4">
-                    {[
-                      {
-                        title: "Changelog",
-                        href: "/changelog",
-                        desc: "See what's new and improved.",
-                        icon: Sparkles,
-                        color: "text-orange-500",
-                        bg: "bg-orange-500/10 dark:bg-orange-500/20",
-                      },
-                      {
-                        title: "Docs",
-                        href: "https://docs.walnutai.ai/",
-                        desc: "Explore our guides and API reference.",
-                        icon: BookOpen,
-                        color: "text-orange-500",
-                        bg: "bg-orange-500/10 dark:bg-orange-500/20",
-                      },
-                      {
-                        title: "Integrations",
-                        href: "/integrations",
-                        desc: "Connect with your favorite tools.",
-                        icon: Blocks,
-                        color: "text-orange-500",
-                        bg: "bg-orange-500/10 dark:bg-orange-500/20",
-                      },
-                      {
-                        title: "Blog",
-                        href: "/blog",
-                        desc: "Read our latest news and articles.",
-                        icon: Newspaper,
-                        color: "text-orange-500",
-                        bg: "bg-orange-500/10 dark:bg-orange-500/20",
-                      },
-                      {
-                        title: "Reports",
-                        href: "/reports",
-                        desc: "Deep dives and industry analysis.",
-                        icon: PieChart,
-                        color: "text-orange-500",
-                        bg: "bg-orange-500/10 dark:bg-orange-500/20",
-                      },
-
-                      {
-                        title: "Community",
-                        href: "https://discord.com/invite/qCZ542wkqX",
-                        desc: "Connect with other developers.",
-                        icon: Users,
-                        color: "text-orange-500",
-                        bg: "bg-orange-500/10 dark:bg-orange-500/20",
-                      },
-                      {
-                        title: "Tools & Calculators",
-                        href: "/tools",
-                        desc: "ROI, flakiness, risk, and velocity calculators.",
-                        icon: Sparkles,
-                        color: "text-orange-500",
-                        bg: "bg-orange-500/10 dark:bg-orange-500/20",
-                      },
-                      {
-                        title: "Contact Us",
-                        href: "/contact",
-                        desc: "Get in touch with our team.",
-                        icon: Mail,
-                        color: "text-orange-500",
-                        bg: "bg-orange-500/10 dark:bg-orange-500/20",
-                      },
-                    ].map((item) => {
-                      const Icon = item.icon;
-                      return (
-                        <li key={item.title}>
-                          <NavigationMenuLink
-                            render={
-                              <Link
-                                href={item.href}
-                                className="group flex items-start gap-3 select-none rounded-lg p-2.5 no-underline outline-none transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-900 focus:bg-neutral-100 dark:focus:bg-neutral-900 text-black dark:text-white"
-                              />
-                            }
-                          >
-                            <div
-                              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-neutral-200 dark:border-neutral-800 shadow-sm ${item.bg}`}
-                            >
-                              <Icon size={18} className={item.color} />
-                            </div>
-                            <div className="flex flex-col mt-0.5">
-                              <div className="text-[13.5px] font-medium leading-none text-black dark:text-white mb-1">
-                                {item.title}
-                              </div>
-                              <p className="line-clamp-2 text-[12px] leading-relaxed text-black/80 dark:text-white/80">
-                                {item.desc}
-                              </p>
-                            </div>
-                          </NavigationMenuLink>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-
-              <NavigationMenuItem>
-                <NavigationMenuLink
-                  className="inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium text-black dark:text-white hover:text-black dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors"
-                  render={<Link href="/pricing" />}
-                >
-                  Pricing
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-            </NavigationMenuList>
-          </NavigationMenu>
-        </div>
-
-        {/* Desktop CTA */}
-        <div className="hidden md:flex items-center">
-          <nav className="flex items-center space-x-2">
-            <ModeToggle />
-            <div className="w-px h-4 bg-border mx-1"></div>
-            <Link
-              href="https://app.walnutai.ai/login"
-              className="text-sm font-medium text-black dark:text-white hover:opacity-80 transition-opacity px-4 py-2"
-            >
-              Sign in
-            </Link>
-            <Link
-              href="/contact"
-              className="text-sm font-medium bg-black text-white dark:bg-white dark:text-black hover:bg-black/90 dark:hover:bg-white/90 transition-colors px-4 py-2 rounded-md"
-            >
-              Contact sales
-            </Link>
-          </nav>
-        </div>
-
-        {/* Mobile Actions */}
-        <div className="flex items-center gap-2 md:hidden">
-          <ModeToggle />
-          {/* Mobile Toggle Button */}
-          <button
-            className="md:hidden p-2 -mr-2 text-black dark:text-white"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle Menu"
-          >
-            {isOpen ? (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M18 6 6 18" />
-                <path d="m6 6 12 12" />
-              </svg>
-            ) : (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="4" x2="20" y1="12" y2="12" />
-                <line x1="4" x2="20" y1="6" y2="6" />
-                <line x1="4" x2="20" y1="18" y2="18" />
-              </svg>
-            )}
-          </button>
-        </div>
+        {/* Mobile toggle */}
+        <button
+          className="-mr-1 rounded-lg p-2 text-ink lg:hidden"
+          onClick={() => setIsOpen((o) => !o)}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
+        >
+          {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile menu */}
       {isOpen && (
-        <div className="md:hidden border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black absolute top-14 left-0 w-full h-[calc(100vh-3.5rem)] overflow-y-auto">
-          <nav className="container flex flex-col px-4 py-6 space-y-6 text-sm font-medium">
-            <div className="flex flex-col space-y-3">
-              <h4 className="font-semibold text-black dark:text-white">
-                Products
-              </h4>
-              <Link
-                href="/products/autopilot"
-                onClick={() => setIsOpen(false)}
-                className="pl-4 text-black/80 dark:text-white/80 hover:text-black dark:hover:text-white transition-colors"
-              >
-                Autopilot
-              </Link>
-              <Link
-                href="/products/intelligence-hub"
-                onClick={() => setIsOpen(false)}
-                className="pl-4 text-black/80 dark:text-white/80 hover:text-black dark:hover:text-white transition-colors"
-              >
-                Intelligence Hub
-              </Link>
-              <Link
-                href="/products/jira-and-azure"
-                onClick={() => setIsOpen(false)}
-                className="pl-4 text-black/80 dark:text-white/80 hover:text-black dark:hover:text-white transition-colors"
-              >
-                Jira & Azure
-              </Link>
-              <Link
-                href="/products/vs-code"
-                onClick={() => setIsOpen(false)}
-                className="pl-4 text-black/80 dark:text-white/80 hover:text-black dark:hover:text-white transition-colors"
-              >
-                VS Code
-              </Link>
-            </div>
-
-            <div className="flex flex-col space-y-4">
-              <h4 className="font-semibold text-black dark:text-white">
+        <div className="mx-auto mt-2 max-h-[calc(100dvh-90px)] max-w-[1160px] overflow-y-auto rounded-2xl border border-[#EEF0F3] bg-white p-5 shadow-lg lg:hidden">
+          <nav className="flex flex-col gap-6 text-[15px]">
+            <MobileGroup title="Products" items={PRODUCTS} />
+            <div className="flex flex-col gap-3">
+              <Link href="/features" className="font-semibold text-ink">
                 Features
-              </h4>
-              {Object.values(GROUPS).map((group) => (
-                <div key={group.name} className="flex flex-col space-y-3 pl-4">
-                  <h5 className="font-medium text-black dark:text-white">
-                    {group.name}
-                  </h5>
-                  {group.items.map((item) => (
-                    <Link
-                      key={item.title}
-                      href={
-                        FEATURE_HREFS[item.title] ||
-                        `/features#${item.title.toLowerCase().replace(/\s+/g, "-").replace(/&/g, "and")}`
-                      }
-                      onClick={() => setIsOpen(false)}
-                      className="pl-4 text-black/80 dark:text-white/80 hover:text-black dark:hover:text-white transition-colors"
-                    >
-                      {item.title}
-                    </Link>
-                  ))}
-                </div>
-              ))}
-            </div>
-
-            <div className="flex flex-col space-y-3">
-              <h4 className="font-semibold text-black dark:text-white">
-                Resources
-              </h4>
-              {[
-                { title: "Changelog", href: "/changelog" },
-                { title: "Docs", href: "https://docs.walnutai.ai/" },
-                { title: "Integrations", href: "/integrations" },
-                { title: "Blog", href: "/blog" },
-                { title: "Reports", href: "/reports" },
-                { title: "Community", href: "/community" },
-                { title: "Contact Us", href: "/contact" },
-              ].map((item) => (
-                <Link
-                  key={item.title}
-                  href={item.href}
-                  onClick={() => setIsOpen(false)}
-                  className="pl-4 text-black/80 dark:text-white/80 hover:text-black dark:hover:text-white transition-colors"
-                >
-                  {item.title}
-                </Link>
-              ))}
-            </div>
-
-            <div className="flex flex-col space-y-3">
-              <Link
-                href="/pricing"
-                onClick={() => setIsOpen(false)}
-                className="font-semibold text-black dark:text-white hover:opacity-80 transition-opacity"
-              >
+              </Link>
+              <Link href="/pricing" className="font-semibold text-ink">
                 Pricing
               </Link>
             </div>
-
-            <div className="w-full pt-6 border-t border-neutral-200 dark:border-neutral-800 flex flex-col gap-3">
+            <MobileGroup title="Resources" items={RESOURCES} />
+            <div className="flex flex-col gap-2 border-t border-line pt-5">
               <Link
-                href="/login"
-                onClick={() => setIsOpen(false)}
-                className="w-full text-center text-black dark:text-white hover:opacity-80 transition-opacity py-2 font-medium"
+                href={SIGNUP_URL}
+                className="rounded-lg bg-brand px-4 py-2.5 text-center font-semibold text-white"
               >
-                Sign in
+                Start free trial
               </Link>
               <Link
                 href="/contact"
-                onClick={() => setIsOpen(false)}
-                className="w-full block bg-black text-white dark:bg-white dark:text-black hover:bg-black/90 dark:hover:bg-white/90 transition-colors px-4 py-2 rounded-md font-semibold text-center"
+                className="rounded-lg border border-brand px-4 py-2.5 text-center font-semibold text-brand"
               >
-                Contact sales
+                Book a demo
+              </Link>
+              <Link href={LOGIN_URL} className="py-2 text-center font-semibold text-ink">
+                Sign in
               </Link>
             </div>
           </nav>
         </div>
       )}
     </header>
+  );
+}
+
+function DropdownLink({
+  title,
+  href,
+  desc,
+  icon: Icon,
+}: {
+  title: string;
+  href: string;
+  desc: string;
+  icon: React.ComponentType<{ className?: string }>;
+}) {
+  return (
+    <li>
+      <NavigationMenuLink
+        className="group flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-[#F9FAFB]"
+        render={<Link href={href} />}
+      >
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-brand-line bg-brand-soft text-brand">
+          <Icon className="h-[18px] w-[18px]" />
+        </span>
+        <span className="flex flex-col">
+          <span className="text-[14px] font-semibold text-ink group-hover:text-brand">
+            {title}
+          </span>
+          <span className="mt-0.5 text-[12.5px] leading-snug text-subtle">{desc}</span>
+        </span>
+      </NavigationMenuLink>
+    </li>
+  );
+}
+
+function MobileGroup({
+  title,
+  items,
+}: {
+  title: string;
+  items: { title: string; href: string }[];
+}) {
+  return (
+    <div className="flex flex-col gap-3">
+      <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-subtle">
+        {title}
+      </span>
+      {items.map((item) => (
+        <Link key={item.title} href={item.href} className="pl-1 font-medium text-ink">
+          {item.title}
+        </Link>
+      ))}
+    </div>
   );
 }

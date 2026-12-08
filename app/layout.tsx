@@ -1,14 +1,13 @@
-import "./globals.css";
+﻿import "./globals.css";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
 import { Header } from "./components/navigation/header/header";
 import { Footer } from "./components/navigation/footer/footer";
 import { ThemeProvider } from "@/components/theme-provider";
-import { RibbonBackground } from "@/components/RibbonBackground";
 import { TimedSignupPopup } from "@/components/TimedSignupPopup";
 
-const jakarta = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
@@ -19,7 +18,8 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.walnutai.ai";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    template: "%s | WalnutAI",
+    // child pages already end their titles with "| WalnutAI"
+    template: "%s",
     default: "WalnutAI | Autonomous Quality Engineering & AI SDLC Platform",
   },
   description:
@@ -37,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         "h-full",
         "antialiased",
         "font-sans",
-        jakarta.variable,
+        inter.variable,
       )}
       suppressHydrationWarning
     >
@@ -54,7 +54,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         />
         {/* End Google Tag Manager */}
       </head>
-      <body className="min-h-full flex flex-col relative bg-white dark:bg-black text-black dark:text-white transition-colors duration-150">
+      <body className="min-h-full flex flex-col relative bg-white text-ink">
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe
@@ -68,11 +68,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
+          forcedTheme="light"
           disableTransitionOnChange
         >
-          {/* Site-wide full-screen animated background (12% opacity) */}
-          <RibbonBackground />
-
           <div className="relative z-10 flex flex-col min-h-screen">
             <Header />
             <div className="flex-1">{children}</div>

@@ -1,51 +1,49 @@
-"use client";
-
-import { AnimatedHeading } from "@/components/AnimatedHeading";
-import React from "react";
-import Link from "next/link";
-import {
-  GitMerge,
-  GitCommit,
-  PenTool,
-  GitBranch,
-  Kanban,
-  Workflow,
-  ArrowRight,
-  Puzzle,
-} from "lucide-react";
+import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
+import { BrainMark } from "@/components/brand/Logo";
+import {
+  Eyebrow,
+  Heading,
+  HeroGlow,
+  PrimaryButton,
+  SecondaryButton,
+  SIGNUP_URL,
+} from "@/components/brand/ui";
 
-const INTEGRATIONS = [
+const container = "mx-auto w-full max-w-[1160px] px-5 sm:px-8";
+
+type Integration = {
+  name: string;
+  monogram: string;
+  description: string;
+};
+
+const INTEGRATIONS: {
+  category: string;
+  description: string;
+  items: Integration[];
+}[] = [
   {
     category: "Source Control",
     description: "Seamlessly connect your version control tools.",
     items: [
       {
         name: "GitHub",
+        monogram: "GH",
         description:
           "Connect repositories, enforce PR quality gates, and auto-generate tests on every diff.",
-        icon: GitMerge,
-        href: "/integrations/github",
-        color: "text-foreground",
-        bg: "bg-muted",
       },
       {
         name: "GitLab",
+        monogram: "GL",
         description:
           "Sync repos, merge requests, and CI/CD pipelines. Full visibility into coverage gaps.",
-        icon: GitCommit,
-        href: "/integrations/gitlab",
-        color: "text-orange-500",
-        bg: "bg-orange-500/10",
       },
       {
         name: "Bitbucket",
+        monogram: "BB",
         description:
           "Connect Bitbucket repositories and pull requests for AI-powered code review and test generation.",
-        icon: GitBranch,
-        href: "/integrations/bitbucket",
-        color: "text-blue-500",
-        bg: "bg-blue-500/10",
       },
     ],
   },
@@ -56,21 +54,15 @@ const INTEGRATIONS = [
     items: [
       {
         name: "Jira",
+        monogram: "JI",
         description:
           "Bi-directional sync of stories, epics, and sprints. Auto-generate test cases from acceptance criteria.",
-        icon: Kanban,
-        href: "/integrations/jira",
-        color: "text-blue-600",
-        bg: "bg-blue-600/10",
       },
       {
         name: "Azure DevOps",
+        monogram: "AZ",
         description:
           "Sync work items, boards, and sprints with Azure Boards for end-to-end traceability.",
-        icon: Workflow,
-        href: "/integrations/azure-devops",
-        color: "text-sky-600",
-        bg: "bg-sky-600/10",
       },
     ],
   },
@@ -80,127 +72,192 @@ const INTEGRATIONS = [
     items: [
       {
         name: "Figma",
+        monogram: "FG",
         description:
           "Turn design files into requirements and test cases automatically. Catch UI gaps pre-dev.",
-        icon: PenTool,
-        href: "/integrations/figma",
-        color: "text-purple-500",
-        bg: "bg-purple-500/10",
       },
     ],
   },
 ];
 
+/* Spoke positions as % of the diagram box: [x, y] for mobile and ≥sm. */
+const SPOKES: { name: string; m: [number, number]; d: [number, number] }[] = [
+  { name: "GitHub", m: [22, 8], d: [19.7, 12] },
+  { name: "GitLab", m: [78, 8], d: [80.3, 12] },
+  { name: "Jira", m: [11, 50], d: [10.3, 57.7] },
+  { name: "Azure DevOps", m: [83, 50], d: [89.3, 57.7] },
+  { name: "Bitbucket", m: [24, 92], d: [29, 91.7] },
+  { name: "Figma", m: [76, 92], d: [70.4, 91.7] },
+];
+
+const spokeStyles = `
+.int-spoke { stroke-dasharray: 4 5; }
+@media (prefers-reduced-motion: no-preference) {
+  .int-spoke { animation: int-dash-flow 1.4s linear infinite; }
+}
+@keyframes int-dash-flow { to { stroke-dashoffset: -18; } }
+`;
+
+function SpokeLines({ pick, className }: { pick: "m" | "d"; className: string }) {
+  return (
+    <g className={className}>
+      {SPOKES.map((s) => (
+        <line
+          key={s.name}
+          className="int-spoke"
+          x1={`${s[pick][0]}%`}
+          y1={`${s[pick][1]}%`}
+          x2="50%"
+          y2="50%"
+          stroke="#FDBA8C"
+          strokeWidth={1.25}
+          strokeLinecap="round"
+        />
+      ))}
+    </g>
+  );
+}
+
+function HubDiagram() {
+  return (
+    <div
+      className="relative mx-auto mt-14 h-[260px] w-full max-w-[680px] sm:mt-16 sm:h-[300px]"
+      role="img"
+      aria-label="WalnutAI connects to GitHub, GitLab, Jira, Azure DevOps, Bitbucket and Figma"
+    >
+      <style>{spokeStyles}</style>
+      <svg className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
+        <SpokeLines pick="m" className="sm:hidden" />
+        <SpokeLines pick="d" className="hidden sm:inline" />
+      </svg>
+
+      {/* Hub */}
+      <div className="absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-[0_0_0_1px_#FFE6D5,0_0_48px_8px_rgba(255,105,15,0.16)] sm:h-32 sm:w-32">
+        <div className="flex h-[76px] w-[76px] items-center justify-center rounded-full border border-brand-line bg-white sm:h-[104px] sm:w-[104px]">
+          <BrainMark className="h-8 w-8 sm:h-11 sm:w-11" />
+        </div>
+      </div>
+
+      {/* Pills */}
+      {SPOKES.map((s) => (
+        <span
+          key={s.name}
+          aria-hidden
+          style={
+            {
+              "--xm": `${s.m[0]}%`,
+              "--ym": `${s.m[1]}%`,
+              "--xd": `${s.d[0]}%`,
+              "--yd": `${s.d[1]}%`,
+            } as CSSProperties
+          }
+          className="absolute left-[var(--xm)] top-[var(--ym)] -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-line bg-white px-2.5 py-1.5 text-[11px] font-semibold text-ink shadow-[0_2px_8px_rgba(16,24,40,0.06)] sm:left-[var(--xd)] sm:top-[var(--yd)] sm:px-4 sm:py-2 sm:text-[13px]"
+        >
+          {s.name}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function IntegrationCard({ item, wide }: { item: Integration; wide: boolean }) {
+  return (
+    <div
+      className={cn(
+        "flex gap-4 rounded-2xl border border-line bg-white p-5 transition-shadow hover:shadow-[0_4px_16px_rgba(16,24,40,0.06)]",
+        wide && "sm:col-span-2",
+      )}
+    >
+      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-line bg-canvas text-[13px] font-bold text-ink">
+        {item.monogram}
+      </span>
+      <div className="min-w-0">
+        <h4 className="text-[16px] font-bold text-ink">{item.name}</h4>
+        <p className="mt-1 text-[13.5px] leading-[1.6] text-body">
+          {item.description}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export default function IntegrationsPage() {
   return (
-    <main className="flex flex-col min-h-screen pt-24 pb-20 overflow-hidden relative">
-      {/* Background decorations */}
-      <div className="absolute top-0 inset-x-0 h-[500px] bg-gradient-to-b from-orange-500/10 to-transparent -z-10 pointer-events-none" />
-
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 w-full">
-        {/* Hero Section */}
-        <div className="text-center max-w-3xl mx-auto mb-20 relative">
-          <div className="inline-flex items-center justify-center p-3 bg-orange-500/10 text-orange-600 rounded-2xl mb-6">
-            <Puzzle className="w-8 h-8" />
-          </div>
-
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6 text-foreground">
+    <main className="bg-white text-ink">
+      {/* ── Hero + hub diagram ─────────────────────────────────── */}
+      <section className="relative isolate overflow-hidden bg-[#F8F9FB] pb-16 pt-12 sm:pb-20 sm:pt-16">
+        <HeroGlow />
+        <div className={cn(container, "text-center")}>
+          <Eyebrow>Integrations</Eyebrow>
+          <Heading as="h1" className="mx-auto mt-4 max-w-[900px] sm:text-[60px]">
             Integrations for all your needs
-          </h1>
-          <p className="text-lg text-muted-foreground mb-10 leading-relaxed">
-            WalnutAI plugs directly into the tools your engineering, QA, and
-            product teams already use. No setup scripts. No API keys. Just
-            connect and go.
+          </Heading>
+          <p className="mx-auto mt-5 max-w-[600px] text-[16px] leading-relaxed text-body">
+            WalnutAI plugs into the tools your engineering, QA and product teams
+            already use. No setup scripts. No API keys. Just connect and go.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href="https://app.walnutai.ai/signup"
-              className="inline-flex justify-center items-center rounded-lg bg-orange-500 text-white hover:bg-orange-600 px-8 py-3.5 text-sm font-semibold transition-all shadow-md hover:shadow-lg w-full sm:w-auto"
-            >
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <PrimaryButton href={SIGNUP_URL} size="lg">
               Get started free
-            </Link>
-            <a
-              href="https://calendly.com/ankita-d-simplify3x/30min"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex justify-center items-center rounded-lg bg-secondary text-secondary-foreground hover:bg-secondary/80 px-8 py-3.5 text-sm font-semibold transition-all border border-border w-full sm:w-auto"
-            >
-              Book a demo
-            </a>
+            </PrimaryButton>
+            <SecondaryButton href="/contact" size="lg">
+              Request a demo
+            </SecondaryButton>
           </div>
-        </div>
 
-        {/* Integration Categories */}
-        <div className="flex flex-col gap-20 mb-24">
-          {INTEGRATIONS.map((section, idx) => (
-            <div key={idx} className="flex flex-col">
-              <div className="mb-8">
-                <h3 className="text-2xl font-bold text-foreground mb-2">
+          <HubDiagram />
+        </div>
+      </section>
+
+      {/* ── Categories ─────────────────────────────────────────── */}
+      <section className="pt-10 sm:pt-12">
+        <div className={container}>
+          {INTEGRATIONS.map((section) => (
+            <div
+              key={section.category}
+              className="grid gap-6 border-t border-line py-10 lg:grid-cols-[1fr_2fr] lg:gap-8"
+            >
+              <div>
+                <h3 className="text-[20px] font-bold tracking-[-0.01em] text-ink">
                   {section.category}
                 </h3>
-                <p className="text-muted-foreground">{section.description}</p>
+                <p className="mt-1.5 max-w-[340px] text-[14px] leading-relaxed text-body">
+                  {section.description}
+                </p>
               </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {section.items.map((item, itemIdx) => {
-                  const Icon = item.icon;
-                  return (
-                    <Link
-                      href={item.href}
-                      key={itemIdx}
-                      className="group flex flex-col rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:border-orange-500/30"
-                    >
-                      <div className="flex items-center gap-4 mb-4">
-                        <div className={cn("p-3 rounded-xl", item.bg)}>
-                          <Icon className={cn("w-6 h-6", item.color)} />
-                        </div>
-                        <h4 className="text-lg font-semibold text-foreground group-hover:text-orange-500 transition-colors">
-                          {item.name}
-                        </h4>
-                      </div>
-                      <p className="text-sm text-muted-foreground flex-grow mb-6 leading-relaxed">
-                        {item.description}
-                      </p>
-                      <div className="mt-auto flex items-center text-sm font-medium text-foreground/70 group-hover:text-orange-500 transition-colors">
-                        Learn more{" "}
-                        <ArrowRight className="w-4 h-4 ml-1 opacity-0 -translate-x-2 transition-all group-hover:opacity-100 group-hover:translate-x-0" />
-                      </div>
-                    </Link>
-                  );
-                })}
+              <div className="grid gap-3.5 sm:grid-cols-2">
+                {section.items.map((item) => (
+                  <IntegrationCard
+                    key={item.name}
+                    item={item}
+                    wide={section.items.length === 1}
+                  />
+                ))}
               </div>
             </div>
           ))}
         </div>
+      </section>
 
-        {/* Missing Tool CTA */}
-        <div className="bg-muted/40 border border-border rounded-3xl p-10 md:p-16 text-center max-w-4xl mx-auto relative overflow-hidden">
-          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10 mix-blend-overlay"></div>
-          <div className="relative z-10">
-            <h3 className="text-2xl md:text-3xl font-bold mb-4">
-              Don&apos;t see your tool?
-            </h3>
-            <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-              We&apos;re continuously expanding our integration ecosystem. Tell
-              us what you need and we&apos;ll prioritize it.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="https://www.walnutai.ai/contact"
-                className="inline-flex justify-center items-center rounded-lg bg-foreground text-background hover:bg-foreground/90 px-6 py-3 text-sm font-semibold transition-all w-full sm:w-auto"
-              >
-                Request an integration
-              </Link>
-              <Link
-                href="https://app.walnutai.ai/"
-                className="inline-flex justify-center items-center rounded-lg bg-transparent text-foreground hover:bg-muted px-6 py-3 text-sm font-medium transition-all border border-border w-full sm:w-auto"
-              >
-                Explore all features
-              </Link>
+      {/* ── Request CTA ────────────────────────────────────────── */}
+      <section className="pb-20 pt-14 sm:pb-24 sm:pt-20">
+        <div className={container}>
+          <div className="flex flex-col gap-6 rounded-3xl bg-brand-soft px-6 py-8 sm:px-10 sm:py-10 md:flex-row md:items-center md:justify-between">
+            <div>
+              <h2 className="text-[24px] font-extrabold tracking-[-0.02em] text-ink sm:text-[26px]">
+                Don&apos;t see your tool?
+              </h2>
+              <p className="mt-2 max-w-[500px] text-[14.5px] leading-relaxed text-body">
+                We&apos;re continuously expanding our integration ecosystem. Tell
+                us what you need and we&apos;ll prioritize it.
+              </p>
             </div>
+            <PrimaryButton href="/contact" size="lg" className="shrink-0 self-start md:self-auto">
+              Request an integration
+            </PrimaryButton>
           </div>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

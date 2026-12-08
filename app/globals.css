@@ -46,27 +46,91 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* ── WalnutAI brand palette (from the 2026 design files) ── */
+  --color-brand: #ff690f; /* primary orange */
+  --color-brand-hover: #e85a05;
+  --color-brand-ink: #c2410c; /* orange text on light bg (eyebrows) */
+  --color-brand-soft: #fff4ec; /* peach tint panels / active nav */
+  --color-brand-line: #ffd9c0; /* peach borders */
+  --color-ink: #111a2d; /* headings */
+  --color-body: #475467; /* body copy */
+  --color-subtle: #667085; /* secondary copy */
+  --color-line: #eaecf0; /* hairlines / card borders */
+  --color-canvas: #f8fafc; /* light grey section bg */
+  --color-navy: #0f1729; /* dark cards + footer */
+  --color-navy-2: #1b2438; /* rows inside dark cards */
+  --color-success: #12b76a;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-pulse-dot: pulse-dot 1.8s ease-in-out infinite;
+  --animate-travel: travel 5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* dot travelling along the 5-step delivery timeline */
+@keyframes travel {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.75);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-safe-only {
+    animation: none !important;
+  }
 }
 
 :root {
   --background: oklch(1 0 0); /* pure white #ffffff */
-  --foreground: oklch(0 0 0); /* pure black #000000 */
+  --foreground: #111a2d; /* brand ink */
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0 0 0);
+  --card-foreground: #111a2d;
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0 0 0);
-  --primary: oklch(0 0 0);
+  --popover-foreground: #111a2d;
+  --primary: #ff690f; /* brand orange */
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.96 0 0);
   --secondary-foreground: oklch(0 0 0);
   --muted: oklch(0.96 0 0);
-  --muted-foreground: oklch(0.45 0 0);
+  --muted-foreground: #667085;
   --accent: oklch(0.96 0 0);
-  --accent-foreground: oklch(0 0 0);
+  --accent-foreground: #111a2d;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.9 0 0);
-  --input: oklch(0.9 0 0);
-  --ring: oklch(0.7 0 0);
+  --border: #eaecf0;
+  --input: #eaecf0;
+  --ring: #ff690f;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);

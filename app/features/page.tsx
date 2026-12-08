@@ -1,476 +1,497 @@
-import { AnimatedHeading } from "@/components/AnimatedHeading";
-import { Badge } from "@/components/ui/badge";
-import React from "react";
+import Link from "next/link";
+import type { Metadata } from "next";
 import {
-  FileStack,
-  GitCommitHorizontal,
-  RefreshCw,
-  Image as ImageIcon,
-  Cloud,
-  Wrench,
-  Code2,
-  Plug,
-  Search,
-  ListChecks,
-  Video,
-  GitBranch,
-  PlayCircle,
-  BarChart3,
-  Cpu,
-  ShieldCheck,
-  FileText,
-  CheckCircle2,
   ArrowRight,
-  ArrowUpRight,
-  Globe,
+  BarChart3,
+  Bot,
+  CircleDot,
+  Code2,
+  FileText,
+  Layers,
+  LayoutTemplate,
+  Link2,
+  Lock,
+  PieChart,
+  RefreshCw,
+  ScanText,
+  Share2,
+  SquareCheck,
+  Wrench,
+  type LucideIcon,
 } from "lucide-react";
+import { cn } from "@/lib/utils";
+import {
+  Eyebrow,
+  Heading,
+  HeroGlow,
+  PrimaryButton,
+  SecondaryButton,
+  SIGNUP_URL,
+  StatusPill,
+} from "@/components/brand/ui";
+import { BrainMark } from "@/components/brand/Logo";
 
-// ---------------------------------------------------------------------------
-// Same phase logic as before (Define / Build / Verify / Operate, each with
-// its own drafting-ink colour) but laid out as a bento mosaic - cell size is
-// driven by how many features actually live in that group, not a uniform
-// grid, so a 4-feature group reads as a bigger sheet than a 1-feature one.
-// ---------------------------------------------------------------------------
+export const metadata: Metadata = {
+  title: "Features | WalnutAI",
+  description:
+    "From requirements to tested code, without the handoffs. WalnutAI connects requirements, code and tests in one AI-orchestrated loop.",
+};
 
-const GRAPHITE = "#8A7E6C";
-const COPPER = "#f97316"; // orange-500
-const RUST = "#ea580c"; // orange-600
-const BLUEPRINT = "#3b82f6"; // blue-500
+const CONTAINER = "mx-auto w-full max-w-[1160px] px-5 sm:px-8";
 
-function Btn({
-  children,
-  variant = "solid",
-  className = "",
-  ...props
-}: {
-  children: React.ReactNode;
-  variant?: "solid" | "outline";
-  className?: string;
-  [key: string]: any;
-}) {
-  const base =
-    "inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-[13.5px] font-medium transition-colors duration-150";
-  if (variant === "solid") {
-    return (
-      <button
-        className={`${base} bg-orange-500 text-white hover:bg-orange-600 ${className}`}
-        {...props}
-      >
-        {children}
-      </button>
-    );
-  }
-  return (
-    <button
-      className={`${base} border border-border text-foreground hover:bg-accent hover:text-accent-foreground ${className}`}
-      {...props}
-    >
-      {children}
-    </button>
-  );
-}
+type Feature = { icon: LucideIcon; title: string; desc: string; href: string };
+type Tone = "orange" | "ink" | "green";
 
-function Cell({
-  span = "col-span-12",
-  accent,
-  className = "",
-  children,
-}: {
-  span?: string;
-  accent?: string;
-  className?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div
-      className={`relative overflow-hidden rounded-2xl border border-border bg-card ${span} ${className}`}
-    >
-      {accent && (
-        <span
-          className="absolute inset-y-0 left-0 w-[3px]"
-          style={{ backgroundColor: accent }}
-        />
-      )}
-      <div className={accent ? "h-full pl-5 pr-6 py-6" : "h-full px-6 py-6"}>
-        {children}
-      </div>
-    </div>
-  );
-}
+const TONES: Record<Tone, { dot: string; label: string; tile: string }> = {
+  orange: {
+    dot: "bg-brand",
+    label: "text-brand-ink",
+    tile: "bg-brand-soft text-brand",
+  },
+  ink: { dot: "bg-ink", label: "text-ink", tile: "bg-[#F2F4F7] text-ink" },
+  green: {
+    dot: "bg-success",
+    label: "text-[#067647]",
+    tile: "bg-[#ECFDF3] text-[#079455]",
+  },
+};
 
-function FeatureRow({
-  icon: Icon,
-  title,
-  desc,
-  ink,
-}: {
-  icon: any;
-  title: string;
-  desc: string;
-  ink: string;
-}) {
-  return (
-    <div className="flex gap-3 border-t border-border py-4 first:border-t-0 first:pt-1">
-      <Icon
-        size={16}
-        strokeWidth={1.7}
-        style={{ color: ink }}
-        className="mt-0.5 shrink-0"
-      />
-      <div className="min-w-0">
-        <h4 className="text-[13.5px] font-medium text-foreground">{title}</h4>
-        <p className="mt-0.5 text-[12.5px] leading-relaxed text-muted-foreground">
-          {desc}
-        </p>
-      </div>
-    </div>
-  );
-}
-
-function GroupHeader({
-  name,
-  ink,
-  count,
-}: {
+export const GROUPS: {
+  id: string;
   name: string;
-  ink: string;
-  count: number;
-}) {
-  return (
-    <div className="mb-1 flex items-center justify-between">
-      <h3 className="text-[15px] font-semibold tracking-tight text-foreground">
-        {name}
-      </h3>
-      <span className="text-[11px] font-mono" style={{ color: ink }}>
-        {String(count).padStart(2, "0")}
-      </span>
-    </div>
-  );
-}
-
-function SoloFeature({
-  icon: Icon,
-  title,
-  desc,
-  ink,
-  label,
-}: {
-  icon: any;
-  title: string;
   desc: string;
-  ink: string;
-  label: string;
-}) {
-  return (
-    <div className="flex h-full flex-col justify-between">
-      <div className="flex items-center justify-between">
-        <Icon size={22} strokeWidth={1.6} style={{ color: ink }} />
-        <span className="text-[10.5px] font-mono" style={{ color: ink }}>
-          {label}
-        </span>
-      </div>
-      <div className="mt-6">
-        <h3 className="text-[15px] font-semibold tracking-tight text-foreground">
-          {title}
-        </h3>
-        <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted-foreground">
-          {desc}
-        </p>
-      </div>
-    </div>
-  );
-}
-
-function PipelineDiagram() {
-  const stops = [
-    { icon: FileText, label: "Requirements" },
-    { icon: Code2, label: "Code" },
-    { icon: CheckCircle2, label: "Tests" },
-  ];
-  return (
-    <div className="flex h-full flex-col justify-between">
-      <p className="text-[11px] text-muted-foreground font-mono">
-        FIG. 1 - one connected loop
-      </p>
-      <div className="flex items-center justify-between px-2">
-        {stops.map((s, i) => (
-          <React.Fragment key={s.label}>
-            <div className="flex flex-col items-center gap-2">
-              <div
-                className={`flex h-12 w-12 items-center justify-center rounded-full border ${i === stops.length - 1 ? "border-orange-500" : "border-border"} bg-background`}
-              >
-                <s.icon
-                  size={18}
-                  strokeWidth={1.6}
-                  className="text-foreground"
-                />
-              </div>
-              <span className="text-[10.5px] text-muted-foreground font-mono">
-                {s.label}
-              </span>
-            </div>
-            {i < stops.length - 1 && (
-              <div className="relative mx-1 h-px flex-1 overflow-hidden bg-border">
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    backgroundImage: `repeating-linear-gradient(90deg, ${COPPER} 0 6px, transparent 6px 16px)`,
-                    animation: "flowmove 2.4s linear infinite",
-                  }}
-                />
-              </div>
-            )}
-          </React.Fragment>
-        ))}
-      </div>
-      <style>{`
-        @keyframes flowmove { from { transform: translateX(0); } to { transform: translateX(16px); } }
-        @media (prefers-reduced-motion: reduce) { div[style*="flowmove"] { animation: none !important; } }
-      `}</style>
-    </div>
-  );
-}
-
-export const GROUPS = {
-  requirements: {
+  tone: Tone;
+  items: Feature[];
+}[] = [
+  {
+    id: "requirements",
     name: "Requirements Intelligence",
-    ink: GRAPHITE,
+    desc: "Turn documents, designs and code into dev-ready stories.",
+    tone: "orange",
     items: [
       {
-        icon: FileStack,
+        icon: FileText,
         title: "Intelligence Hub",
         desc: "Convert documents into structured epics, features, and stories.",
+        href: "/features/intelligence-hub",
       },
       {
-        icon: GitCommitHorizontal,
+        icon: ScanText,
         title: "Code-to-Story",
         desc: "Turn an existing codebase into structured requirements.",
+        href: "/features/code-to-story",
       },
       {
         icon: RefreshCw,
         title: "Jira & Azure import",
         desc: "Sync stories both ways, without duplicate entry.",
+        href: "/features/jira-azure-import",
       },
       {
-        icon: ImageIcon,
+        icon: LayoutTemplate,
         title: "Figma import",
         desc: "Generate stories directly from screens and user flows.",
+        href: "/features/figma-import",
       },
     ],
   },
-  code: {
+  {
+    id: "code",
     name: "Code Generation",
-    ink: COPPER,
+    desc: "Agents that implement stories and open pull requests.",
+    tone: "ink",
     items: [
       {
-        icon: Cloud,
+        icon: Bot,
         title: "Cloud Agent",
         desc: "Agents implement stories end to end and open draft PRs.",
+        href: "/features/cloud-agent",
       },
       {
         icon: Wrench,
         title: "Auto-fix from Workboard",
         desc: "Patch reported defects and raise a pull request.",
+        href: "/features/auto-fix-defects",
       },
       {
         icon: Code2,
         title: "VS Code AI extension",
         desc: "Plan and launch agents without leaving the editor.",
+        href: "/features/vscode-extension",
       },
       {
-        icon: Plug,
+        icon: Share2,
         title: "External MCP integration",
         desc: "Connect GitHub, Figma, and internal databases.",
+        href: "/features/mcp-integration",
       },
     ],
   },
-  tests: {
+  {
+    id: "tests",
     name: "Test Intelligence",
-    ink: RUST,
+    desc: "Tests generated, recorded, traced and reported for you.",
+    tone: "green",
     items: [
       {
-        icon: ListChecks,
+        icon: SquareCheck,
         title: "AI test case generation",
         desc: "Generate API, UI, and integration tests from stories.",
+        href: "/features/ai-test-case-generation",
       },
       {
-        icon: Video,
+        icon: CircleDot,
         title: "Smart test recording",
         desc: "Turn real interactions into structured tests.",
+        href: "/features/smart-test-recording",
       },
       {
-        icon: GitBranch,
+        icon: Link2,
         title: "Traceability matrix",
         desc: "Connect requirements, tests, and defects automatically.",
+        href: "/features/requirement-traceability-matrix",
       },
       {
-        icon: PlayCircle,
+        icon: BarChart3,
         title: "Execution & reporting",
         desc: "Run suites, capture failures, report in detail.",
+        href: "/features/test-execution-reporting",
       },
     ],
-  },
-};
-
-export const SOLO = [
-  {
-    icon: Search,
-    title: "Gap Analysis",
-    desc: "Flags missing or outdated implementations automatically.",
-    ink: GRAPHITE,
-    label: "A.5",
-  },
-  {
-    icon: BarChart3,
-    title: "Analytics & LLM Insights",
-    desc: "Testing, defects, and AI spend in one dashboard.",
-    ink: RUST,
-    label: "C.5",
-  },
-  {
-    icon: Cpu,
-    title: "Multi-Model Config",
-    desc: "OpenAI, Claude, Gemini, or local - with spend controls.",
-    ink: BLUEPRINT,
-    label: "D.1",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Access & Audit Logs",
-    desc: "Enterprise RBAC with a long-term audit trail.",
-    ink: BLUEPRINT,
-    label: "D.2",
   },
 ];
 
-export default function WalnutAIBento() {
+const PLATFORM: Feature[] = [
+  {
+    icon: PieChart,
+    title: "Analytics & LLM Insights",
+    desc: "Testing, defects, and AI spend in one dashboard.",
+    href: "/features/analytics-llm-insights",
+  },
+  {
+    icon: Layers,
+    title: "Multi-Model Config",
+    desc: "OpenAI, Claude, Gemini, or local — with spend controls.",
+    href: "/features/multi-model-ai",
+  },
+  {
+    icon: Lock,
+    title: "Access & Audit Logs",
+    desc: "Enterprise RBAC with a long-term audit trail.",
+    href: "/features/rbac-audit-logs",
+  },
+];
+
+const MARQUEE = [
+  "Jira & Azure import",
+  "Figma import",
+  "Cloud Agent",
+  "Auto-fix",
+  "VS Code extension",
+  "MCP integration",
+  "Test generation",
+  "Smart recording",
+  "Traceability matrix",
+  "Gap analysis",
+  "LLM insights",
+  "Multi-model config",
+];
+
+const GAP_ROWS: { label: string; status: string; tone: "green" | "amber" | "red" }[] = [
+  { label: "Payment retry", status: "Built", tone: "green" },
+  { label: "Saved cards", status: "Outdated", tone: "amber" },
+  { label: "Refund flow", status: "Missing", tone: "red" },
+];
+
+/** Darker pill tints so status badges sit naturally on the navy card. */
+const DARK_PILL = {
+  green: "bg-[#12B76A]/15 text-[#4ADE80]",
+  amber: "bg-[#F79009]/15 text-[#FDB022]",
+  red: "bg-[#F04438]/15 text-[#FDA29B]",
+};
+
+/* ------------------------------------------------------------------ */
+
+function LoopDiagram() {
+  const labels = [
+    { text: "Requirements", dot: "bg-brand", pos: "left-1/2 top-0" },
+    { text: "Code", dot: "bg-ink", pos: "left-[95%] top-[71%]" },
+    { text: "Tests", dot: "bg-success", pos: "left-[5%] top-[71%]" },
+  ];
   return (
-    <div className="min-h-screen w-full bg-transparent text-foreground">
-      {/* ---------------- Hero Section ---------------- */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-8 py-16 md:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          <div className="lg:col-span-7 flex flex-col justify-center items-start">
-            <Badge
-              variant="outline"
-              className="px-3.5 py-1.5 rounded-full border-orange-500/30 bg-orange-500/10 text-orange-500 text-xs sm:text-sm font-semibold mb-4 flex items-center gap-1.5 backdrop-blur-sm"
-            >
-              <Cpu className="w-3.5 h-3.5 text-orange-500" />
-              Unified SDLC Features
-            </Badge>
-            <p className="text-xs text-muted-foreground font-mono">
-              DOC. WALNUTAI-01 · REV 5
-            </p>
-            <AnimatedHeading as="h1" className="mt-4 text-4xl lg:text-5xl font-semibold leading-[1.1] tracking-tight">
-              From requirements to tested code, without the handoffs.
-            </AnimatedHeading>
-            <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-muted-foreground">
-              Most teams manage requirements in one tool, build in another, and
-              test in a third. WalnutAI connects all three in a single
-              AI-orchestrated loop.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Btn variant="solid">
-                Start building free <ArrowRight size={15} />
-              </Btn>
-              <Btn variant="outline">Explore features</Btn>
-            </div>
+    <figure className="flex flex-col items-center">
+      <div className="relative h-[280px] w-[280px] sm:h-[320px] sm:w-[320px]">
+        {/* dotted orbit */}
+        <svg viewBox="0 0 320 320" className="absolute inset-0 h-full w-full" aria-hidden>
+          <circle
+            cx="160"
+            cy="160"
+            r="148"
+            fill="none"
+            stroke="#FFC9A3"
+            strokeWidth="1.5"
+            strokeDasharray="2 6"
+            strokeLinecap="round"
+          />
+        </svg>
+        {/* rotating orange arc */}
+        <svg
+          viewBox="0 0 320 320"
+          className="absolute inset-0 h-full w-full animate-[spin_9s_linear_infinite] motion-reduce:animate-none"
+          aria-hidden
+        >
+          <defs>
+            <linearGradient id="loop-arc" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stopColor="#FF690F" stopOpacity="0" />
+              <stop offset="100%" stopColor="#FF690F" />
+            </linearGradient>
+          </defs>
+          <circle
+            cx="160"
+            cy="160"
+            r="148"
+            fill="none"
+            stroke="url(#loop-arc)"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            pathLength={100}
+            strokeDasharray="14 86"
+            transform="rotate(195 160 160)"
+          />
+        </svg>
+
+        {/* centre brain */}
+        <div className="absolute left-1/2 top-1/2 flex h-[150px] w-[150px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[radial-gradient(circle,#FFE8D6_0%,rgba(255,232,214,0.55)_55%,rgba(255,244,236,0)_72%)]">
+          <div className="flex h-[104px] w-[104px] items-center justify-center rounded-full bg-white shadow-[0_8px_30px_rgba(255,105,15,0.18)] ring-1 ring-brand-line/60">
+            <BrainMark className="h-11 w-11" />
           </div>
-          <div className="lg:col-span-5 h-full">
-            <Cell className="h-full min-h-[300px]">
-              <PipelineDiagram />
-            </Cell>
+        </div>
+
+        {/* orbit labels */}
+        {labels.map((l) => (
+          <span
+            key={l.text}
+            className={cn(
+              "absolute inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-[13px] font-semibold text-ink shadow-[0_4px_14px_rgba(16,24,40,0.10)] ring-1 ring-line",
+              l.pos,
+            )}
+          >
+            <span className={cn("h-1.5 w-1.5 rounded-full", l.dot)} />
+            {l.text}
+          </span>
+        ))}
+      </div>
+      <figcaption className="mt-6 text-[12px] font-medium text-subtle">
+        One connected loop
+      </figcaption>
+    </figure>
+  );
+}
+
+function Track({ hidden = false }: { hidden?: boolean }) {
+  return (
+    <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
+      {MARQUEE.map((m) => (
+        <li
+          key={m}
+          className="flex items-center whitespace-nowrap text-[14px] font-medium text-[#98A2B3]"
+        >
+          <span className="mx-7 h-1.5 w-1.5 rounded-full bg-brand/80" />
+          {m}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Marquee() {
+  return (
+    <div className="relative overflow-hidden border-y border-line bg-white py-5 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+      <div className="flex w-max animate-marquee motion-safe-only motion-reduce:animate-none">
+        <Track />
+        <Track hidden />
+      </div>
+    </div>
+  );
+}
+
+function FeatureGroup({
+  group,
+  index,
+}: {
+  group: (typeof GROUPS)[number];
+  index: number;
+}) {
+  const tone = TONES[group.tone];
+  return (
+    <section id={group.id} className="scroll-mt-24 py-12 sm:py-16">
+      <div className={cn(CONTAINER, "grid gap-10 lg:grid-cols-[5fr_8fr] lg:gap-12")}>
+        <div>
+          <p
+            className={cn(
+              "inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em]",
+              tone.label,
+            )}
+          >
+            <span className={cn("h-1.5 w-1.5 rounded-full", tone.dot)} />
+            {String(index + 1).padStart(2, "0")} · {group.items.length} features
+          </p>
+          <h2 className="mt-3 max-w-[14ch] text-[30px] font-extrabold leading-[1.12] tracking-[-0.03em] text-ink sm:text-[34px]">
+            {group.name}
+          </h2>
+          <p className="mt-4 max-w-[38ch] text-[14px] leading-relaxed text-body">
+            {group.desc}
+          </p>
+        </div>
+        <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+          {group.items.map((it) => (
+            <Link
+              key={it.title}
+              href={it.href}
+              className="group -m-3 flex gap-4 rounded-xl p-3 transition-colors hover:bg-canvas"
+            >
+              <span
+                className={cn(
+                  "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
+                  tone.tile,
+                )}
+              >
+                <it.icon className="h-[17px] w-[17px]" strokeWidth={1.8} />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[15px] font-bold text-ink group-hover:text-brand-ink">
+                  {it.title}
+                </span>
+                <span className="mt-1 block text-[13.5px] leading-relaxed text-body">
+                  {it.desc}
+                </span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+
+export default function FeaturesPage() {
+  return (
+    <div className="w-full overflow-x-clip bg-white">
+      {/* Hero */}
+      <section className="relative isolate pb-14 pt-16 sm:pt-24">
+        <HeroGlow />
+        <div className={cn(CONTAINER, "flex flex-col items-center text-center")}>
+          <Eyebrow>Unified SDLC features</Eyebrow>
+          <Heading as="h1" className="mt-5 sm:text-[60px]">
+            From requirements to tested code,
+            <br className="hidden sm:block" />{" "}
+            <span className="text-brand">without the handoffs.</span>
+          </Heading>
+          <p className="mt-6 max-w-[620px] text-[16px] leading-relaxed text-body sm:text-[17px]">
+            Most teams manage requirements in one tool, build in another, and test in
+            a third. WalnutAI connects all three in a single AI-orchestrated loop.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <PrimaryButton href={SIGNUP_URL} size="lg">
+              Start building free
+            </PrimaryButton>
+            <SecondaryButton href="#requirements" size="lg">
+              Explore features
+            </SecondaryButton>
+          </div>
+          <div className="mt-16 sm:mt-20">
+            <LoopDiagram />
           </div>
         </div>
       </section>
 
-      {/* ---------------- Bento grid ---------------- */}
-      <main className="mx-auto max-w-6xl px-4 sm:px-8 pb-20">
-        <div
-          className="grid grid-cols-12 gap-4"
-          style={{ gridAutoRows: "minmax(96px, auto)" }}
-        >
-          {/* Requirements Intelligence (4 items → big cell) */}
-          <Cell
-            span="col-span-12 lg:col-span-6"
-            className="lg:row-span-2"
-            accent={GRAPHITE}
-          >
-            <GroupHeader
-              name={GROUPS.requirements.name}
-              ink={GROUPS.requirements.ink}
-              count={4}
-            />
-            {GROUPS.requirements.items.map((it) => (
-              <FeatureRow
-                key={it.title}
-                {...it}
-                ink={GROUPS.requirements.ink}
-              />
-            ))}
-          </Cell>
+      <Marquee />
 
-          {/* Code Generation (4 items → big cell) */}
-          <Cell
-            span="col-span-12 lg:col-span-6"
-            className="lg:row-span-2"
-            accent={COPPER}
-          >
-            <GroupHeader
-              name={GROUPS.code.name}
-              ink={GROUPS.code.ink}
-              count={4}
-            />
-            {GROUPS.code.items.map((it) => (
-              <FeatureRow key={it.title} {...it} ink={GROUPS.code.ink} />
-            ))}
-          </Cell>
+      {/* Feature groups */}
+      <div className="py-8 sm:py-12">
+        {GROUPS.map((g, i) => (
+          <FeatureGroup key={g.id} group={g} index={i} />
+        ))}
+      </div>
 
-          {/* Test Intelligence (4 items → big cell, spans 2 rows) */}
-          <Cell
-            span="col-span-12 lg:col-span-6"
-            className="lg:row-span-2"
-            accent={RUST}
-          >
-            <GroupHeader
-              name={GROUPS.tests.name}
-              ink={GROUPS.tests.ink}
-              count={4}
-            />
-            {GROUPS.tests.items.map((it) => (
-              <FeatureRow key={it.title} {...it} ink={GROUPS.tests.ink} />
-            ))}
-          </Cell>
+      {/* Across the platform */}
+      <section className="bg-canvas py-20 sm:py-24">
+        <div className={CONTAINER}>
+          <div className="text-center">
+            <Eyebrow>Across the platform</Eyebrow>
+            <Heading className="mt-3">The layer that ties it together</Heading>
+          </div>
 
-          {/* Four solo features fill the remaining 6x2 block beside Test Intelligence */}
-          {SOLO.map((s) => (
-            <Cell key={s.title} span="col-span-6 lg:col-span-3" accent={s.ink}>
-              <SoloFeature {...s} />
-            </Cell>
-          ))}
-
-          {/* Closing CTA - full width */}
-          <Cell span="col-span-12">
-            <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
-              <div>
-                <p className="text-[11px] text-emerald-500 font-mono">
-                  APPROVED FOR BUILD
-                </p>
-                <h3 className="mt-2 text-[22px] font-semibold tracking-tight">
-                  Ready to ship with confidence?
-                </h3>
-              </div>
-              <div className="flex flex-wrap gap-3">
-                <Btn variant="solid">
-                  Start free trial <ArrowRight size={15} />
-                </Btn>
-                <Btn variant="outline">
-                  View pricing <ArrowUpRight size={15} />
-                </Btn>
-              </div>
+          <div className="mt-12 grid gap-8 rounded-2xl bg-navy p-6 sm:p-8 lg:grid-cols-2 lg:items-center lg:gap-12 lg:p-10">
+            <div>
+              <span className="inline-flex rounded-full bg-[#FDBA74] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#7C2D12]">
+                Key feature
+              </span>
+              <h3 className="mt-3 text-[26px] font-extrabold tracking-[-0.02em] text-white">
+                Gap Analysis
+              </h3>
+              <p className="mt-3 max-w-[46ch] text-[14.5px] leading-relaxed text-[#CBD5E1]">
+                Flags missing or outdated implementations automatically — every
+                requirement checked against your code and tests.
+              </p>
+              <Link
+                href="/features/ai-gap-analysis"
+                className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-bold text-brand transition-colors hover:text-[#FF8A3D]"
+              >
+                Run a free gap analysis <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
-          </Cell>
+            <ul className="space-y-3">
+              {GAP_ROWS.map((r) => (
+                <li
+                  key={r.label}
+                  className="flex items-center justify-between gap-4 rounded-lg bg-navy-2 px-4 py-3.5 ring-1 ring-white/5"
+                >
+                  <span className="text-[13.5px] font-semibold text-white">{r.label}</span>
+                  <StatusPill tone={r.tone} className={DARK_PILL[r.tone]}>
+                    {r.status}
+                  </StatusPill>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {PLATFORM.map((p) => (
+              <Link
+                key={p.title}
+                href={p.href}
+                className="group rounded-2xl border border-line bg-white p-6 transition-shadow hover:shadow-[0_8px_24px_rgba(16,24,40,0.08)]"
+              >
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F2F4F7] text-ink">
+                  <p.icon className="h-[17px] w-[17px]" strokeWidth={1.8} />
+                </span>
+                <h3 className="mt-5 text-[16px] font-bold text-ink group-hover:text-brand-ink">
+                  {p.title}
+                </h3>
+                <p className="mt-2 text-[13.5px] leading-relaxed text-body">{p.desc}</p>
+              </Link>
+            ))}
+          </div>
         </div>
-      </main>
+      </section>
+
+      {/* Final CTA */}
+      <section className="py-20 sm:py-28">
+        <div className={cn(CONTAINER, "flex flex-col items-center text-center")}>
+          <Heading>Ready to ship with confidence?</Heading>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <PrimaryButton href={SIGNUP_URL} size="lg">
+              Start free trial
+            </PrimaryButton>
+            <SecondaryButton href="/pricing" size="lg">
+              View pricing
+            </SecondaryButton>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
