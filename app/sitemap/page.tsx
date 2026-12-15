@@ -107,7 +107,7 @@ export default async function SitemapPage() {
       description: "Autonomous AI agents for executing, triage, and self-healing tests",
     },
     {
-      name: "Intelligence Hub",
+      name: "Ask WalnutAI",
       href: "/products/intelligence-hub",
       badge: "Knowledge Base",
       description: "Centralized test intelligence, flake diagnostics, and failure insights",
@@ -134,7 +134,7 @@ export default async function SitemapPage() {
     { name: "Cloud Agent", href: "/features/cloud-agent", desc: "Cloud execution agent for autonomous pull request creation" },
     { name: "Code-to-Story", href: "/features/code-to-story", desc: "Reverse engineer user stories and documentation from existing code" },
     { name: "Figma Import", href: "/features/figma-import", desc: "Generate test assertions and flows directly from Figma UI designs" },
-    { name: "Intelligence Hub", href: "/features/intelligence-hub", desc: "Aggregated flake detection and diagnostic triage" },
+    { name: "Ask WalnutAI", href: "/features/intelligence-hub", desc: "Aggregated flake detection and diagnostic triage" },
     { name: "Jira & Azure Import", href: "/features/jira-azure-import", desc: "Sync epics, stories, and bugs into executable test specs" },
     { name: "External MCP Integration", href: "/features/mcp-integration", desc: "Model Context Protocol connections for your custom tools" },
     { name: "Multi-Model AI Config", href: "/features/multi-model-ai", desc: "Configure custom LLM models and local providers" },

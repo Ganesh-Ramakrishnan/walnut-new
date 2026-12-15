@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Intelligence Hub | WalnutAI",
+  title: "Ask WalnutAI | WalnutAI",
   description:
     "Universal document ingestion turning Word, PDF, Excel, CSV, PowerPoint, and Figma files into structured user stories, acceptance criteria, and technical modules.",
   alternates: {

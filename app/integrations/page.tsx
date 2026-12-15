@@ -132,8 +132,8 @@ function HubDiagram() {
       </svg>
 
       {/* Hub */}
-      <div className="absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-[0_0_0_1px_#FFE6D5,0_0_48px_8px_rgba(255,105,15,0.16)] sm:h-32 sm:w-32">
-        <div className="flex h-[76px] w-[76px] items-center justify-center rounded-full border border-brand-line bg-white sm:h-[104px] sm:w-[104px]">
+      <div className="absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-surface shadow-[0_0_0_1px_#FFE6D5,0_0_48px_8px_rgba(255,105,15,0.16)] sm:h-32 sm:w-32">
+        <div className="flex h-[76px] w-[76px] items-center justify-center rounded-full border border-brand-line bg-surface sm:h-[104px] sm:w-[104px]">
           <BrainMark className="h-8 w-8 sm:h-11 sm:w-11" />
         </div>
       </div>
@@ -151,7 +151,7 @@ function HubDiagram() {
               "--yd": `${s.d[1]}%`,
             } as CSSProperties
           }
-          className="absolute left-[var(--xm)] top-[var(--ym)] -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-line bg-white px-2.5 py-1.5 text-[11px] font-semibold text-ink shadow-[0_2px_8px_rgba(16,24,40,0.06)] sm:left-[var(--xd)] sm:top-[var(--yd)] sm:px-4 sm:py-2 sm:text-[13px]"
+          className="absolute left-[var(--xm)] top-[var(--ym)] -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-line bg-surface px-2.5 py-1.5 text-[11px] font-semibold text-ink shadow-[0_2px_8px_rgba(16,24,40,0.06)] sm:left-[var(--xd)] sm:top-[var(--yd)] sm:px-4 sm:py-2 sm:text-[13px]"
         >
           {s.name}
         </span>
@@ -164,7 +164,7 @@ function IntegrationCard({ item, wide }: { item: Integration; wide: boolean }) {
   return (
     <div
       className={cn(
-        "flex gap-4 rounded-2xl border border-line bg-white p-5 transition-shadow hover:shadow-[0_4px_16px_rgba(16,24,40,0.06)]",
+        "flex gap-4 rounded-2xl border border-line bg-surface p-5 transition-shadow hover:shadow-[0_4px_16px_rgba(16,24,40,0.06)]",
         wide && "sm:col-span-2",
       )}
     >
@@ -183,9 +183,9 @@ function IntegrationCard({ item, wide }: { item: Integration; wide: boolean }) {
 
 export default function IntegrationsPage() {
   return (
-    <main className="bg-white text-ink">
+    <main className="bg-surface text-ink">
       {/* ── Hero + hub diagram ─────────────────────────────────── */}
-      <section className="relative isolate overflow-hidden bg-[#F8F9FB] pb-16 pt-12 sm:pb-20 sm:pt-16">
+      <section className="relative isolate overflow-hidden bg-canvas pb-16 pt-12 sm:pb-20 sm:pt-16">
         <HeroGlow />
         <div className={cn(container, "text-center")}>
           <Eyebrow>Integrations</Eyebrow>

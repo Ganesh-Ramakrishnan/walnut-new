@@ -73,7 +73,7 @@ const CHANGELOG_DATA: UpdateItem[] = [
           {
             subtitle: "1. Improved User Story Generation",
             details: [
-              "The Intelligence Hub has been enhanced to improve the quality and accuracy of user stories generated from uploaded documents.",
+              "Ask WalnutAI has been enhanced to improve the quality and accuracy of user stories generated from uploaded documents.",
             ],
           },
           {
@@ -124,9 +124,9 @@ const CHANGELOG_DATA: UpdateItem[] = [
             ],
           },
           {
-            subtitle: "Intelligence Hub Enhancements",
+            subtitle: "Ask WalnutAI Enhancements",
             details: [
-              "Attach and use multiple sources, such as requirement documents and codebases, in a single Intelligence Hub run, with instructions driving the workflow while Stories / Test Cases serves as the default toggle.",
+              "Attach and use multiple sources, such as requirement documents and codebases, in a single Ask WalnutAI run, with instructions driving the workflow while Stories / Test Cases serves as the default toggle.",
               "Ask questions about documents without generating user stories or test cases, compare documents with codebases to identify coverage gaps, and analyze user story coverage across modules.",
               "Save generated Code Documentation to Artifacts or download it as a PDF, while bulk edits across user stories are processed in the background for improved efficiency.",
             ],
@@ -405,7 +405,7 @@ const CHANGELOG_DATA: UpdateItem[] = [
       {
         heading: "Smart Recording - Manual Mode",
         items: [
-          "You can now record workflows manually inside the Intelligence Hub.",
+          "You can now record workflows manually inside Ask WalnutAI.",
           "Paste any URL and start recording your workflow step-by-step",
           "Test steps are automatically generated as you perform actions",
           "Captures complete XPath attributes, validations, and interactions",
@@ -496,7 +496,7 @@ const CHANGELOG_DATA: UpdateItem[] = [
             details: [
               "WalnutAI now supports Android testing on both real devices and emulators",
               "Enables testing across mobile environments seamlessly",
-              "Use Smart Recording in the Intelligence Hub to capture test flows quickly",
+              "Use Smart Recording in Ask WalnutAI to capture test flows quickly",
               "Build and execute test cases efficiently with a unified testing experience across platforms",
             ],
           },

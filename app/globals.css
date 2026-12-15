@@ -48,18 +48,19 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 
   /* ── WalnutAI brand palette (from the 2026 design files) ── */
-  --color-brand: #ff690f; /* primary orange */
+  --color-brand: #ff690f; /* primary orange (same in both themes) */
   --color-brand-hover: #e85a05;
-  --color-brand-ink: #c2410c; /* orange text on light bg (eyebrows) */
-  --color-brand-soft: #fff4ec; /* peach tint panels / active nav */
-  --color-brand-line: #ffd9c0; /* peach borders */
-  --color-ink: #111a2d; /* headings */
-  --color-body: #475467; /* body copy */
-  --color-subtle: #667085; /* secondary copy */
-  --color-line: #eaecf0; /* hairlines / card borders */
-  --color-canvas: #f8fafc; /* light grey section bg */
-  --color-navy: #0f1729; /* dark cards + footer */
-  --color-navy-2: #1b2438; /* rows inside dark cards */
+  --color-brand-ink: var(--brand-ink); /* orange text on tinted bg (eyebrows) */
+  --color-brand-soft: var(--brand-soft); /* peach tint panels / active nav */
+  --color-brand-line: var(--brand-line); /* peach borders */
+  --color-ink: var(--ink); /* headings */
+  --color-body: var(--body); /* body copy */
+  --color-subtle: var(--subtle); /* secondary copy */
+  --color-line: var(--line); /* hairlines / card borders */
+  --color-canvas: var(--canvas); /* tinted section bg */
+  --color-surface: var(--surface); /* page + card surface */
+  --color-navy: var(--navy); /* dark cards + footer */
+  --color-navy-2: var(--navy-2); /* rows inside dark cards */
   --color-success: #12b76a;
 
   --animate-marquee: marquee 40s linear infinite;
@@ -113,6 +114,18 @@
 }
 
 :root {
+  /* WalnutAI brand surfaces - light */
+  --surface: #ffffff;
+  --canvas: #f8fafc;
+  --ink: #111a2d;
+  --body: #475467;
+  --subtle: #667085;
+  --line: #eaecf0;
+  --brand-ink: #c2410c;
+  --brand-soft: #fff4ec;
+  --brand-line: #ffd9c0;
+  --navy: #0f1729;
+  --navy-2: #1b2438;
   --background: oklch(1 0 0); /* pure white #ffffff */
   --foreground: #111a2d; /* brand ink */
   --card: oklch(1 0 0);
@@ -148,24 +161,36 @@
 }
 
 .dark {
-  --background: oklch(0 0 0); /* pure true black #000000 */
-  --foreground: oklch(1 0 0); /* pure true white #ffffff */
-  --card: oklch(0.08 0 0); /* subtle deep dark card #141414 */
+  /* WalnutAI brand surfaces - dark */
+  --surface: #0b1120;
+  --canvas: #111827;
+  --ink: #f2f4f7;
+  --body: #cbd5e1;
+  --subtle: #94a3b8;
+  --line: #1f2a3d;
+  --brand-ink: #fdba74;
+  --brand-soft: #2a1709;
+  --brand-line: #5c2d10;
+  --navy: #151f35;
+  --navy-2: #1f2a44;
+  --background: #0b1120;
+  --foreground: #f2f4f7;
+  --card: #111827;
   --card-foreground: oklch(1 0 0);
-  --popover: oklch(0.08 0 0);
+  --popover: #111827;
   --popover-foreground: oklch(1 0 0);
-  --primary: oklch(1 0 0);
-  --primary-foreground: oklch(0 0 0);
+  --primary: #ff690f;
+  --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.15 0 0);
   --secondary-foreground: oklch(1 0 0);
   --muted: oklch(0.15 0 0);
-  --muted-foreground: oklch(0.7 0 0);
+  --muted-foreground: #94a3b8;
   --accent: oklch(0.15 0 0);
   --accent-foreground: oklch(1 0 0);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 12%);
+  --border: #1f2a3d;
   --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.556 0 0);
+  --ring: #ff690f;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);

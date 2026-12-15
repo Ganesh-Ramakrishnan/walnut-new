@@ -2,9 +2,9 @@ import { FeaturePage } from "@/components/feature-page/FeaturePage";
 import type { FeaturePageData } from "@/components/feature-page/types";
 
 const data: FeaturePageData = {
-  name: "Intelligence Hub",
+  name: "Ask WalnutAI",
   hero: {
-    eyebrow: "Intelligence Hub",
+    eyebrow: "Ask WalnutAI",
     titleLine1: "Any document in.",
     titleLine2: "Structured stories out.",
     description:
@@ -153,7 +153,7 @@ const data: FeaturePageData = {
     {
       question: "Can multiple documents be processed at once?",
       answer:
-        "Yes. You can upload batches of documents. The Intelligence Hub processes them concurrently and merges them into a cohesive hierarchy.",
+        "Yes. You can upload batches of documents. Ask WalnutAI processes them concurrently and merges them into a cohesive hierarchy.",
     },
     {
       question: "Where can extracted stories be exported?",

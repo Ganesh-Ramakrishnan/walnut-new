@@ -169,7 +169,7 @@ const data: FeaturePageData = {
   },
   related: [
     { title: "Gap Analysis", desc: "Find missing or outdated implementations", href: "/features/ai-gap-analysis" },
-    { title: "Intelligence Hub", desc: "Turn any document into structured stories", href: "/features/intelligence-hub" },
+    { title: "Ask WalnutAI", desc: "Turn any document into structured stories", href: "/features/intelligence-hub" },
     { title: "Jira & Azure DevOps Import", desc: "Two-way sync with your workboards", href: "/features/jira-azure-import" },
   ],
 };

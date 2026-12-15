@@ -114,8 +114,8 @@ export function HeroDiagram() {
 
           {/* hub glow + ring */}
           <circle cx={CX} cy={CY} r={HUB_R + 46} fill="url(#hub-glow)" />
-          <circle cx={CX} cy={CY} r={HUB_R} fill="#fff" stroke="#FF690F" strokeWidth="5" />
-          <circle cx={CX} cy={CY} r={HUB_R - 9} fill="none" stroke="#FFE4D2" strokeWidth="1" />
+          <circle cx={CX} cy={CY} r={HUB_R} fill="var(--surface)" stroke="#FF690F" strokeWidth="5" />
+          <circle cx={CX} cy={CY} r={HUB_R - 9} fill="none" stroke="var(--brand-line)" strokeWidth="1" />
           {/* red "gap" segment at the top of the ring */}
           <path
             d={`M ${CX - 9} ${CY - HUB_R} A ${HUB_R} ${HUB_R} 0 0 1 ${CX + 9} ${CY - HUB_R + 0.6}`}
@@ -127,7 +127,7 @@ export function HeroDiagram() {
 
         {/* hub brain */}
         <div
-          className="absolute flex items-center justify-center rounded-full bg-[#FFF6EF]"
+          className="absolute flex items-center justify-center rounded-full bg-brand-soft"
           style={{
             left: `${(CX / W) * 100}%`,
             top: `${(CY / H) * 100}%`,
@@ -141,7 +141,7 @@ export function HeroDiagram() {
 
         {/* "2 gaps flagged" chip */}
         <div
-          className="absolute flex items-center gap-1.5 rounded-full border border-[#FECDCA] bg-white px-2.5 py-1 text-[11px] font-bold text-[#B42318] shadow-sm"
+          className="absolute flex items-center gap-1.5 rounded-full border border-[#FECDCA] dark:border-[#F04438]/40 bg-surface px-2.5 py-1 text-[11px] font-bold text-[#B42318] dark:text-[#FDA29B] shadow-sm"
           style={{ left: `${((CX - 112) / W) * 100}%`, top: `${((CY - HUB_R - 26) / H) * 100}%` }}
         >
           <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-[#D92D20]" />
@@ -150,13 +150,13 @@ export function HeroDiagram() {
 
         {/* hub caption */}
         <div
-          className="absolute flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-white/90 px-3 py-1 text-[12px] shadow-sm ring-1 ring-line"
+          className="absolute flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-surface/90 px-3 py-1 text-[12px] shadow-sm ring-1 ring-line"
           style={{ left: "50%", top: `${((CY + HUB_R + 14) / H) * 100}%` }}
         >
           <span className="font-bold text-ink">WalnutAI</span>
           <span className="h-3 w-px bg-line" />
           <span className="text-subtle">
-            Gap analysis · <span className="font-bold text-[#B42318]">96% covered</span>
+            Gap analysis · <span className="font-bold text-[#B42318] dark:text-[#FDA29B]">96% covered</span>
           </span>
         </div>
 
@@ -167,23 +167,23 @@ export function HeroDiagram() {
 
       {/* Mobile: compact hub + chips */}
       <div className="flex flex-col items-center gap-6 md:hidden">
-        <div className="relative flex h-28 w-28 items-center justify-center rounded-full border-[5px] border-brand bg-white shadow-[0_0_60px_rgba(255,105,15,0.25)]">
+        <div className="relative flex h-28 w-28 items-center justify-center rounded-full border-[5px] border-brand bg-surface shadow-[0_0_60px_rgba(255,105,15,0.25)]">
           <BrainMark className="h-12 w-12" />
-          <span className="absolute -top-3 left-1/2 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border border-[#FECDCA] bg-white px-2 py-0.5 text-[10px] font-bold text-[#B42318]">
+          <span className="absolute -top-3 left-1/2 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border border-[#FECDCA] dark:border-[#F04438]/40 bg-surface px-2 py-0.5 text-[10px] font-bold text-[#B42318] dark:text-[#FDA29B]">
             <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-[#D92D20]" />2 gaps flagged
           </span>
         </div>
         <p className="text-[12px] text-subtle">
           <span className="font-bold text-ink">WalnutAI</span> · Gap analysis ·{" "}
-          <span className="font-bold text-[#B42318]">96% covered</span>
+          <span className="font-bold text-[#B42318] dark:text-[#FDA29B]">96% covered</span>
         </p>
         <div className="grid w-full grid-cols-4 gap-3">
           {NODES.map((n) => {
             const Icon = n.icon;
             return (
               <div key={n.label} className="flex flex-col items-center gap-1.5">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white shadow-sm">
-                  <Icon className={n.accent ? "h-4 w-4 text-brand" : "h-4 w-4 text-[#475467]"} />
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface shadow-sm">
+                  <Icon className={n.accent ? "h-4 w-4 text-brand" : "h-4 w-4 text-body"} />
                 </span>
                 <span className="text-center text-[10px] font-semibold text-ink">{n.label}</span>
               </div>
@@ -202,8 +202,8 @@ function DiagramNode({ node }: { node: Node }) {
       className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
       style={{ left: `${(node.x / W) * 100}%`, top: `${(node.y / H) * 100}%` }}
     >
-      <span className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white shadow-[0_4px_12px_-4px_rgba(16,24,40,0.18)]">
-        <Icon className={node.accent ? "h-[18px] w-[18px] text-brand" : "h-[18px] w-[18px] text-[#475467]"} />
+      <span className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface shadow-[0_4px_12px_-4px_rgba(16,24,40,0.18)]">
+        <Icon className={node.accent ? "h-[18px] w-[18px] text-brand" : "h-[18px] w-[18px] text-body"} />
       </span>
       <span className="absolute top-full mt-1.5 whitespace-nowrap text-[11.5px] font-semibold text-ink">
         {node.label}

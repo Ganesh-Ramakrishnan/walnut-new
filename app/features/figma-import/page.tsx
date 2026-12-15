@@ -168,7 +168,7 @@ const data: FeaturePageData = {
       "Link your Figma project in seconds and generate complete user stories and acceptance criteria.",
   },
   related: [
-    { title: "Intelligence Hub", desc: "Turn any document into structured stories", href: "/features/intelligence-hub" },
+    { title: "Ask WalnutAI", desc: "Turn any document into structured stories", href: "/features/intelligence-hub" },
     { title: "Cloud Agent", desc: "Assign a story, get a draft PR", href: "/features/cloud-agent" },
     { title: "AI Test Case Generation", desc: "API, UI and integration tests from stories", href: "/features/ai-test-case-generation" },
   ],

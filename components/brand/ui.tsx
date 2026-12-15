@@ -86,7 +86,7 @@ export function SecondaryButton({ href, children, className, size = "md" }: BtnP
     <Link
       href={href}
       className={cn(
-        "inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-white font-semibold text-ink shadow-[0_1px_2px_rgba(16,24,40,0.05)] transition-colors hover:bg-[#F9FAFB]",
+        "inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-surface font-semibold text-ink shadow-[0_1px_2px_rgba(16,24,40,0.05)] transition-colors hover:bg-canvas",
         sizes[size],
         className,
       )}
@@ -121,9 +121,9 @@ export function StatusPill({
   className?: string;
 }) {
   const tones = {
-    green: "bg-[#ECFDF3] text-[#067647]",
-    amber: "bg-[#FEF0C7] text-[#93370D]",
-    red: "bg-[#FEE4E2] text-[#B42318]",
+    green: "bg-[#ECFDF3] dark:bg-[#12B76A]/15 text-[#067647] dark:text-[#47CD89]",
+    amber: "bg-[#FEF0C7] dark:bg-[#F79009]/15 text-brand-ink",
+    red: "bg-[#FEE4E2] dark:bg-[#F04438]/15 text-[#B42318] dark:text-[#FDA29B]",
     orange: "bg-brand-soft text-brand-ink",
   };
   return (
@@ -144,7 +144,7 @@ export function HeroGlow() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[radial-gradient(60%_60%_at_50%_0%,#FFF1E5_0%,rgba(255,241,229,0)_100%)]"
+      className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[radial-gradient(60%_60%_at_50%_0%,#FFF1E5_0%,rgba(255,241,229,0)_100%)] dark:bg-[radial-gradient(60%_60%_at_50%_0%,rgba(255,105,15,0.14)_0%,rgba(255,105,15,0)_100%)]"
     />
   );
 }

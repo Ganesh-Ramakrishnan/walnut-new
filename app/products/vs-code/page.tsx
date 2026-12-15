@@ -761,7 +761,7 @@ export default function VSCodeExtensionPage() {
           {/* Connected Process Flow */}
           <div className="relative">
             {/* Desktop Horizontal Connecting Track */}
-            <div className="hidden lg:block absolute top-[45px] left-[5%] right-[5%] h-[2px] bg-gradient-to-r from-orange-500/20 via-orange-500/50 to-orange-500/20 -z-0" />
+            <div className="hidden lg:block absolute top-[25px] left-[10%] right-[10%] h-[2px] bg-gradient-to-r from-orange-500/20 via-orange-500/50 to-orange-500/20 -z-0" />
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 relative z-10">
               {lifecycleSteps.map((step, idx) => {
@@ -773,7 +773,7 @@ export default function VSCodeExtensionPage() {
                   >
                     {/* Stepper Node */}
                     <div className="relative mb-5 flex items-center justify-center">
-                      <div className="w-[52px] h-[52px] rounded-2xl bg-transparent border-2 border-orange-500/30 group-hover:border-orange-500 shadow-md group-hover:shadow-orange-500/20 transition-all duration-300 flex items-center justify-center text-orange-500 group-hover:scale-110">
+                      <div className="w-[52px] h-[52px] rounded-2xl bg-background border-2 border-orange-500/30 group-hover:border-orange-500 shadow-md group-hover:shadow-orange-500/20 transition-all duration-300 flex items-center justify-center text-orange-500 group-hover:scale-110">
                         <StepIcon className="w-6 h-6" />
                       </div>
                       <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-orange-500 text-white font-mono text-[11px] font-bold flex items-center justify-center shadow-sm">

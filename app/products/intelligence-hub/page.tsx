@@ -358,7 +358,7 @@ export default function IntelligenceHubPage() {
               className="mb-5 px-3.5 py-1 text-xs font-semibold border-orange-500/30 bg-orange-500/10 text-orange-600 dark:text-orange-400"
             >
               <BrainCircuit className="w-3.5 h-3.5 mr-1.5 text-orange-500" />
-              WalnutAI Intelligence Hub
+              Ask WalnutAI
             </Badge>
 
             <AnimatedHeading as="h1" className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-5 leading-[1.1]">
@@ -498,7 +498,7 @@ export default function IntelligenceHubPage() {
               Extraction Architecture
             </Badge>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mb-3">
-              How the <span className="text-orange-500">Intelligence Hub</span>{" "}
+              How <span className="text-orange-500">Ask WalnutAI</span>{" "}
               Works
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground">
@@ -715,7 +715,7 @@ export default function IntelligenceHubPage() {
           {/* Connected Process Flow */}
           <div className="relative">
             {/* Desktop Horizontal Connecting Track */}
-            <div className="hidden lg:block absolute top-[45px] left-[5%] right-[5%] h-[2px] bg-gradient-to-r from-orange-500/20 via-orange-500/50 to-orange-500/20 -z-0" />
+            <div className="hidden lg:block absolute top-[25px] left-[10%] right-[10%] h-[2px] bg-gradient-to-r from-orange-500/20 via-orange-500/50 to-orange-500/20 -z-0" />
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 relative z-10">
               {lifecyclePhases.map((phase, idx) => {
@@ -727,7 +727,7 @@ export default function IntelligenceHubPage() {
                   >
                     {/* Stepper Node */}
                     <div className="relative mb-5 flex items-center justify-center">
-                      <div className="w-[52px] h-[52px] rounded-2xl bg-transparent border-2 border-orange-500/30 group-hover:border-orange-500 shadow-md group-hover:shadow-orange-500/20 transition-all duration-300 flex items-center justify-center text-orange-500 group-hover:scale-110">
+                      <div className="w-[52px] h-[52px] rounded-2xl bg-background border-2 border-orange-500/30 group-hover:border-orange-500 shadow-md group-hover:shadow-orange-500/20 transition-all duration-300 flex items-center justify-center text-orange-500 group-hover:scale-110">
                         <PhaseIcon className="w-6 h-6" />
                       </div>
                       <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-orange-500 text-white font-mono text-[11px] font-bold flex items-center justify-center shadow-sm">

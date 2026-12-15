@@ -54,7 +54,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         />
         {/* End Google Tag Manager */}
       </head>
-      <body className="min-h-full flex flex-col relative bg-white text-ink">
+      <body className="min-h-full flex flex-col relative bg-surface text-ink">
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe
@@ -68,7 +68,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
-          forcedTheme="light"
+          enableSystem
           disableTransitionOnChange
         >
           <div className="relative z-10 flex flex-col min-h-screen">

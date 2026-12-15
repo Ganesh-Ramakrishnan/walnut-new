@@ -48,11 +48,11 @@ const TONES: Record<Tone, { dot: string; label: string; tile: string }> = {
     label: "text-brand-ink",
     tile: "bg-brand-soft text-brand",
   },
-  ink: { dot: "bg-ink", label: "text-ink", tile: "bg-[#F2F4F7] text-ink" },
+  ink: { dot: "bg-ink", label: "text-ink", tile: "bg-muted text-ink" },
   green: {
     dot: "bg-success",
-    label: "text-[#067647]",
-    tile: "bg-[#ECFDF3] text-[#079455]",
+    label: "text-[#067647] dark:text-[#47CD89]",
+    tile: "bg-[#ECFDF3] dark:bg-[#12B76A]/15 text-[#079455] dark:text-[#47CD89]",
   },
 };
 
@@ -71,7 +71,7 @@ export const GROUPS: {
     items: [
       {
         icon: FileText,
-        title: "Intelligence Hub",
+        title: "Ask WalnutAI",
         desc: "Convert documents into structured epics, features, and stories.",
         href: "/features/intelligence-hub",
       },
@@ -262,7 +262,7 @@ function LoopDiagram() {
 
         {/* centre brain */}
         <div className="absolute left-1/2 top-1/2 flex h-[150px] w-[150px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[radial-gradient(circle,#FFE8D6_0%,rgba(255,232,214,0.55)_55%,rgba(255,244,236,0)_72%)]">
-          <div className="flex h-[104px] w-[104px] items-center justify-center rounded-full bg-white shadow-[0_8px_30px_rgba(255,105,15,0.18)] ring-1 ring-brand-line/60">
+          <div className="flex h-[104px] w-[104px] items-center justify-center rounded-full bg-surface shadow-[0_8px_30px_rgba(255,105,15,0.18)] ring-1 ring-brand-line/60">
             <BrainMark className="h-11 w-11" />
           </div>
         </div>
@@ -272,7 +272,7 @@ function LoopDiagram() {
           <span
             key={l.text}
             className={cn(
-              "absolute inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-[13px] font-semibold text-ink shadow-[0_4px_14px_rgba(16,24,40,0.10)] ring-1 ring-line",
+              "absolute inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-surface px-3 py-1.5 text-[13px] font-semibold text-ink shadow-[0_4px_14px_rgba(16,24,40,0.10)] ring-1 ring-line",
               l.pos,
             )}
           >
@@ -294,7 +294,7 @@ function Track({ hidden = false }: { hidden?: boolean }) {
       {MARQUEE.map((m) => (
         <li
           key={m}
-          className="flex items-center whitespace-nowrap text-[14px] font-medium text-[#98A2B3]"
+          className="flex items-center whitespace-nowrap text-[14px] font-medium text-subtle"
         >
           <span className="mx-7 h-1.5 w-1.5 rounded-full bg-brand/80" />
           {m}
@@ -306,7 +306,7 @@ function Track({ hidden = false }: { hidden?: boolean }) {
 
 function Marquee() {
   return (
-    <div className="relative overflow-hidden border-y border-line bg-white py-5 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+    <div className="relative overflow-hidden border-y border-line bg-surface py-5 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
       <div className="flex w-max animate-marquee motion-safe-only motion-reduce:animate-none">
         <Track />
         <Track hidden />
@@ -378,7 +378,7 @@ function FeatureGroup({
 
 export default function FeaturesPage() {
   return (
-    <div className="w-full overflow-x-clip bg-white">
+    <div className="w-full overflow-x-clip bg-surface">
       {/* Hero */}
       <section className="relative isolate pb-14 pt-16 sm:pt-24">
         <HeroGlow />
@@ -426,7 +426,7 @@ export default function FeaturesPage() {
 
           <div className="mt-12 grid gap-8 rounded-2xl bg-navy p-6 sm:p-8 lg:grid-cols-2 lg:items-center lg:gap-12 lg:p-10">
             <div>
-              <span className="inline-flex rounded-full bg-[#FDBA74] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#7C2D12]">
+              <span className="inline-flex rounded-full bg-[#FDBA74] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-brand-ink">
                 Key feature
               </span>
               <h3 className="mt-3 text-[26px] font-extrabold tracking-[-0.02em] text-white">
@@ -463,9 +463,9 @@ export default function FeaturesPage() {
               <Link
                 key={p.title}
                 href={p.href}
-                className="group rounded-2xl border border-line bg-white p-6 transition-shadow hover:shadow-[0_8px_24px_rgba(16,24,40,0.08)]"
+                className="group rounded-2xl border border-line bg-surface p-6 transition-shadow hover:shadow-[0_8px_24px_rgba(16,24,40,0.08)]"
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F2F4F7] text-ink">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted text-ink">
                   <p.icon className="h-[17px] w-[17px]" strokeWidth={1.8} />
                 </span>
                 <h3 className="mt-5 text-[16px] font-bold text-ink group-hover:text-brand-ink">

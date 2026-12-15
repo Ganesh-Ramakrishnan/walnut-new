@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Intelligence Hub | WalnutAI",
+  title: "Ask WalnutAI | WalnutAI",
   description: "AI-Powered Insights for Intelligent Decision-Making",
   alternates: {
     canonical: "/products/intelligence-hub",

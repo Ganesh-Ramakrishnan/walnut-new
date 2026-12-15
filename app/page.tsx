@@ -156,15 +156,15 @@ export default function Home() {
   const agent = AGENTS[active];
 
   return (
-    <main className="bg-white text-ink">
+    <main className="bg-surface text-ink">
       {/* 1 ── Hero ─────────────────────────────────────────── */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-b from-[#FFF8F2] via-[#FAFAFB] to-[#F8FAFC] pb-14 pt-14 sm:pt-20">
+      <section className="relative isolate overflow-hidden bg-gradient-to-b from-brand-soft via-canvas to-canvas pb-14 pt-14 sm:pt-20">
         <div
           aria-hidden
-          className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[420px] w-[900px] -translate-x-1/2 rounded-full bg-[#FFEBDC] opacity-70 blur-[110px]"
+          className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[420px] w-[900px] -translate-x-1/2 rounded-full bg-brand-soft opacity-70 blur-[110px]"
         />
         <div className={cn(container, "text-center")}>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-line bg-[#FFF4EC] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-ink">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-line bg-brand-soft px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-ink">
             <span className="h-1.5 w-1.5 rounded-full bg-brand" />
             AI-Powered Development Platform
           </span>
@@ -232,7 +232,7 @@ export default function Home() {
 
           <div className="relative mx-auto mt-14 max-w-[900px]">
             {/* rail + travelling dot (desktop) */}
-            <div className="absolute left-[10%] right-[10%] top-[22px] hidden h-px bg-[#FFD9C0] sm:block">
+            <div className="absolute left-[10%] right-[10%] top-[22px] hidden h-px bg-brand-line sm:block">
               <span className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 animate-travel rounded-full bg-brand shadow-[0_0_0_5px_rgba(255,105,15,0.18)] motion-reduce:hidden" />
             </div>
             <ol className="relative grid grid-cols-2 gap-y-8 sm:grid-cols-5">
@@ -246,7 +246,7 @@ export default function Home() {
                         "relative z-10 flex h-11 w-11 items-center justify-center rounded-full border",
                         last
                           ? "border-brand bg-brand text-white shadow-[0_6px_16px_-6px_rgba(255,105,15,0.7)]"
-                          : "border-brand-line bg-white text-brand",
+                          : "border-brand-line bg-surface text-brand",
                       )}
                     >
                       <Icon className="h-[18px] w-[18px]" />
@@ -262,7 +262,7 @@ export default function Home() {
       </section>
 
       {/* 3 ── Agents ───────────────────────────────────────── */}
-      <section className="bg-gradient-to-b from-white to-[#FFFCF9] pb-20 sm:pb-24">
+      <section className="bg-gradient-to-b from-surface to-brand-soft/50 pb-20 sm:pb-24">
         <div className={container}>
           <div className="text-center">
             <Eyebrow>Features</Eyebrow>
@@ -283,14 +283,14 @@ export default function Home() {
                       className={cn(
                         "flex w-full items-start gap-3.5 rounded-xl px-4 py-3.5 text-left transition-all",
                         isActive
-                          ? "border border-line bg-white shadow-[0_10px_28px_-14px_rgba(16,24,40,0.25)]"
-                          : "border border-transparent hover:bg-white/70",
+                          ? "border border-line bg-surface shadow-[0_10px_28px_-14px_rgba(16,24,40,0.25)]"
+                          : "border border-transparent hover:bg-surface/70",
                       )}
                     >
                       <span
                         className={cn(
                           "flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[11px] font-bold",
-                          isActive ? "bg-brand text-white" : "bg-[#F2F4F7] text-subtle",
+                          isActive ? "bg-brand text-white" : "bg-muted text-subtle",
                         )}
                       >
                         {String(i + 1).padStart(2, "0")}
@@ -312,31 +312,31 @@ export default function Home() {
               })}
             </ul>
 
-            <div className="relative flex min-h-[340px] items-center justify-center overflow-hidden rounded-3xl bg-[#FFF5EC] p-6 sm:p-10">
-              <div aria-hidden className="absolute -right-16 -top-16 h-56 w-56 rounded-full border border-[#FBE3D0]" />
-              <div aria-hidden className="absolute -bottom-20 -left-12 h-56 w-56 rounded-full border border-[#FBE3D0]" />
-              <div key={active} className="relative w-full max-w-[340px] animate-in fade-in slide-in-from-bottom-2 rounded-2xl border border-line bg-white p-4 shadow-[0_20px_40px_-20px_rgba(16,24,40,0.3)] duration-300">
+            <div className="relative flex min-h-[340px] items-center justify-center overflow-hidden rounded-3xl bg-brand-soft p-6 sm:p-10">
+              <div aria-hidden className="absolute -right-16 -top-16 h-56 w-56 rounded-full border border-brand-line" />
+              <div aria-hidden className="absolute -bottom-20 -left-12 h-56 w-56 rounded-full border border-brand-line" />
+              <div key={active} className="relative w-full max-w-[340px] animate-in fade-in slide-in-from-bottom-2 rounded-2xl border border-line bg-surface p-4 shadow-[0_20px_40px_-20px_rgba(16,24,40,0.3)] duration-300">
                 <div className="flex items-center gap-2">
                   <span className="flex gap-1">
                     {[0, 1, 2].map((d) => (
-                      <span key={d} className="h-2 w-2 rounded-full bg-[#E4E7EC]" />
+                      <span key={d} className="h-2 w-2 rounded-full bg-line" />
                     ))}
                   </span>
                   <span className="text-[12px] font-semibold text-subtle">{agent.title}</span>
                 </div>
-                <div className="mt-4 flex items-center gap-2 rounded-lg bg-[#F9FAFB] px-3 py-2.5 text-[13px] text-ink">
+                <div className="mt-4 flex items-center gap-2 rounded-lg bg-canvas px-3 py-2.5 text-[13px] text-ink">
                   <Sparkles className="h-3.5 w-3.5 shrink-0 text-brand" />
                   <span className="truncate">{agent.prompt}</span>
                 </div>
                 <div className="mt-3 flex gap-3">
-                  <span className="h-[72px] w-[100px] shrink-0 rounded-lg bg-[#FDE7D6]" />
+                  <span className="h-[72px] w-[100px] shrink-0 rounded-lg bg-brand-soft" />
                   <span className="flex flex-1 flex-col gap-2 pt-1">
-                    <span className="h-1.5 w-full rounded bg-[#EAECF0]" />
-                    <span className="h-1.5 w-4/5 rounded bg-[#EAECF0]" />
-                    <span className="h-1.5 w-3/5 rounded bg-[#EAECF0]" />
+                    <span className="h-1.5 w-full rounded bg-line" />
+                    <span className="h-1.5 w-4/5 rounded bg-line" />
+                    <span className="h-1.5 w-3/5 rounded bg-line" />
                   </span>
                 </div>
-                <span className="mt-3 inline-flex rounded-md bg-[#ECFDF3] px-2 py-1 text-[11px] font-semibold text-[#067647]">
+                <span className="mt-3 inline-flex rounded-md bg-[#ECFDF3] dark:bg-[#12B76A]/15 px-2 py-1 text-[11px] font-semibold text-[#067647] dark:text-[#47CD89]">
                   {agent.status}
                 </span>
               </div>
@@ -355,7 +355,7 @@ export default function Home() {
       </section>
 
       {/* 4 ── First 90 days ────────────────────────────────── */}
-      <section className="bg-[#FFFCF9] py-20 sm:py-24">
+      <section className="bg-brand-soft py-20 sm:py-24">
         <div className={cn(container, "grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]")}>
           <div>
             <Eyebrow>First 90 days</Eyebrow>
@@ -382,7 +382,7 @@ export default function Home() {
       {/* 5 ── Gap analysis offer ───────────────────────────── */}
       <section className="pb-20 sm:pb-24">
         <div className={container}>
-          <div className="mx-auto max-w-[1000px] rounded-3xl bg-[#FFF5EC] px-6 py-12 text-center sm:px-12">
+          <div className="mx-auto max-w-[1000px] rounded-3xl bg-brand-soft px-6 py-12 text-center sm:px-12">
             <Heading>Find out what you&apos;re missing in 5 minutes</Heading>
             <p className="mt-3 text-[16px] text-body">
               Upload one requirements document. Connect one repo. See the gaps.
@@ -424,7 +424,7 @@ export default function Home() {
             {TECH.map((t) => (
               <li
                 key={t}
-                className="rounded-md border border-line bg-[#F9FAFB] px-2.5 py-1 text-[12.5px] font-semibold text-[#344054]"
+                className="rounded-md border border-line bg-canvas px-2.5 py-1 text-[12.5px] font-semibold text-body"
               >
                 {t}
               </li>

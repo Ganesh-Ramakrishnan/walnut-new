@@ -21,16 +21,16 @@ export function FeaturePage({ data }: { data: FeaturePageData }) {
   const { hero, stats, steps, live, capabilities, governance, faqs, cta, related } = data;
 
   return (
-    <main className="bg-white text-ink">
+    <main className="bg-surface text-ink">
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="relative isolate overflow-hidden bg-[#FAFAFB] pb-16 pt-6 sm:pb-20">
+      <section className="relative isolate overflow-hidden bg-canvas pb-16 pt-6 sm:pb-20">
         <HeroGlow />
         <div className={container}>
           <nav aria-label="Breadcrumb" className="text-[13px] text-subtle">
             <Link href="/features" className="hover:text-ink">
               Features
             </Link>
-            <span className="mx-2 text-[#D0D5DD]">/</span>
+            <span className="mx-2 text-subtle/60">/</span>
             <span className="font-medium text-ink">{data.name}</span>
           </nav>
 
@@ -51,7 +51,7 @@ export function FeaturePage({ data }: { data: FeaturePageData }) {
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[480px] rounded-[28px] bg-gradient-to-br from-[#FFF1E5] to-[#FFF8F2] p-5 sm:p-7">
+            <div className="relative mx-auto w-full max-w-[480px] rounded-[28px] bg-gradient-to-br from-brand-soft to-brand-soft/50 p-5 sm:p-7">
               <HeroTicket card={hero.cards[0]} />
               <HeroTicket card={hero.cards[1]} className="mt-4 sm:ml-10 sm:-mt-2" />
             </div>
@@ -60,7 +60,7 @@ export function FeaturePage({ data }: { data: FeaturePageData }) {
       </section>
 
       {/* ── Stats ────────────────────────────────────────────── */}
-      <section className="border-y border-line bg-white">
+      <section className="border-y border-line bg-surface">
         <div className={cn(container, "grid gap-8 py-10 text-center sm:grid-cols-3")}>
           {stats.map((s, i) => (
             <div key={s.label}>
@@ -91,7 +91,7 @@ export function FeaturePage({ data }: { data: FeaturePageData }) {
           </div>
           <div className="mt-12 grid gap-4 md:grid-cols-3">
             {steps.items.map((step, i) => (
-              <div key={step.title} className="rounded-2xl border border-line bg-[#F9FAFB] p-6">
+              <div key={step.title} className="rounded-2xl border border-line bg-canvas p-6">
                 <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-brand-ink">
                   Step {String(i + 1).padStart(2, "0")}
                 </p>
@@ -165,8 +165,8 @@ export function FeaturePage({ data }: { data: FeaturePageData }) {
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-line bg-[#F9FAFB] p-6 shadow-[0_12px_32px_-16px_rgba(16,24,40,0.18)]">
-            <p className="flex items-center gap-2 text-[12px] font-semibold text-[#067647]">
+          <div className="rounded-2xl border border-line bg-canvas p-6 shadow-[0_12px_32px_-16px_rgba(16,24,40,0.18)]">
+            <p className="flex items-center gap-2 text-[12px] font-semibold text-[#067647] dark:text-[#47CD89]">
               <span className="h-2 w-2 animate-pulse-dot rounded-full bg-success" />
               {governance.status.label}
             </p>
@@ -217,7 +217,7 @@ export function FeaturePage({ data }: { data: FeaturePageData }) {
               <Link
                 key={r.href}
                 href={r.href}
-                className="group flex items-center justify-between gap-4 rounded-xl border border-line bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-brand-line hover:shadow-[0_10px_24px_-14px_rgba(255,105,15,0.45)]"
+                className="group flex items-center justify-between gap-4 rounded-xl border border-line bg-surface p-5 transition-all hover:-translate-y-0.5 hover:border-brand-line hover:shadow-[0_10px_24px_-14px_rgba(255,105,15,0.45)]"
               >
                 <span>
                   <span className="block text-[15px] font-bold text-ink">{r.title}</span>
@@ -237,18 +237,18 @@ function HeroTicket({ card, className }: { card: HeroCard; className?: string })
   return (
     <div
       className={cn(
-        "rounded-2xl border border-line bg-white p-4 shadow-[0_16px_36px_-18px_rgba(16,24,40,0.28)]",
+        "rounded-2xl border border-line bg-surface p-4 shadow-[0_16px_36px_-18px_rgba(16,24,40,0.28)]",
         className,
       )}
     >
       <div className="flex items-center justify-between gap-3">
         <span className="flex items-center gap-2 text-[12px] font-semibold text-subtle">
-          <span className="flex h-5 w-5 items-center justify-center rounded bg-[#EEF4FF] text-[9px] font-bold text-[#3538CD]">
+          <span className="flex h-5 w-5 items-center justify-center rounded bg-[#EEF4FF] dark:bg-[#444CE7]/15 text-[9px] font-bold text-[#3538CD] dark:text-[#A4BCFD]">
             {card.badge}
           </span>
           {card.source}
         </span>
-        <span className="flex items-center gap-1 text-[11px] font-semibold text-[#067647]">
+        <span className="flex items-center gap-1 text-[11px] font-semibold text-[#067647] dark:text-[#47CD89]">
           <span className="h-1.5 w-1.5 rounded-full bg-success" />
           {card.status}
         </span>

@@ -156,7 +156,7 @@ function BillingToggle({
     <div
       role="radiogroup"
       aria-label="Billing period"
-      className="inline-flex items-center gap-1 rounded-full border border-line bg-white p-1 shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
+      className="inline-flex items-center gap-1 rounded-full border border-line bg-surface p-1 shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
     >
       <button
         type="button"
@@ -175,7 +175,7 @@ function BillingToggle({
         className={cn(base, isAnnual ? "bg-navy text-white" : "text-ink hover:text-brand-ink")}
       >
         Annual
-        <span className="rounded-full bg-[#ECFDF3] px-2 py-0.5 text-[11px] font-bold text-[#067647]">
+        <span className="rounded-full bg-[#ECFDF3] dark:bg-[#12B76A]/15 px-2 py-0.5 text-[11px] font-bold text-[#067647] dark:text-[#47CD89]">
           −10%
         </span>
       </button>
@@ -204,7 +204,7 @@ function PlanCard({ plan }: { plan: Plan }) {
         "relative flex flex-col rounded-[20px] p-6",
         dark
           ? "bg-navy text-white shadow-[0_24px_48px_-12px_rgba(15,23,41,0.35)]"
-          : "border border-line bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]",
+          : "border border-line bg-surface shadow-[0_1px_2px_rgba(16,24,40,0.04)]",
       )}
     >
       <div className="flex h-7 items-start">
@@ -302,13 +302,13 @@ function CompareCell({ value, highlight }: { value: Cell; highlight?: boolean })
     content = <Check className="mx-auto h-[18px] w-[18px] text-brand" strokeWidth={2.5} aria-label="Included" />;
   } else if (value === false) {
     content = (
-      <span className="text-[#D0D5DD]" aria-label="Not included">
+      <span className="text-subtle/60" aria-label="Not included">
         —
       </span>
     );
   } else if (value.toLowerCase() === "coming soon") {
     content = (
-      <span className="inline-flex rounded-full bg-[#F2F4F7] px-2.5 py-0.5 text-[11px] font-semibold text-subtle">
+      <span className="inline-flex rounded-full bg-muted px-2.5 py-0.5 text-[11px] font-semibold text-subtle">
         Coming soon
       </span>
     );
@@ -396,7 +396,7 @@ export default function PricingPage() {
   ];
 
   return (
-    <main className="flex min-h-screen flex-col bg-white">
+    <main className="flex min-h-screen flex-col bg-surface">
       {/* Hero + plans */}
       <section className="relative isolate overflow-hidden bg-canvas pb-16 pt-16 sm:pt-20">
         <HeroGlow />
@@ -465,7 +465,7 @@ export default function PricingPage() {
                 {AUTOBOT_POINTS.map((pt) => (
                   <li
                     key={pt}
-                    className="flex gap-2.5 rounded-xl border border-brand-line/60 bg-white px-4 py-3"
+                    className="flex gap-2.5 rounded-xl border border-brand-line/60 bg-surface px-4 py-3"
                   >
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" strokeWidth={3} />
                     <span className="text-[14px] font-semibold leading-snug text-ink">{pt}</span>

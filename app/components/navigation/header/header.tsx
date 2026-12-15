@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/navigation-menu";
 import { Logo } from "@/components/brand/Logo";
 import { SIGNUP_URL } from "@/components/brand/ui";
+import { ModeToggle } from "@/components/mode-toggle";
 import { cn } from "@/lib/utils";
 
 const LOGIN_URL = "https://app.walnutai.ai/login";
@@ -40,7 +41,7 @@ const PRODUCTS = [
     icon: Bot,
   },
   {
-    title: "Intelligence Hub",
+    title: "Ask WalnutAI",
     href: "/products/intelligence-hub",
     desc: "Turn documents, designs and code into structured requirements.",
     icon: BrainCircuit,
@@ -80,7 +81,7 @@ function isActive(pathname: string, section: "products" | "features" | "pricing"
 }
 
 const navItem =
-  "inline-flex h-9 items-center rounded-lg px-3.5 text-[14px] font-medium text-[#344054] transition-colors hover:text-ink hover:bg-[#F9FAFB]";
+  "inline-flex h-9 items-center rounded-lg px-3.5 text-[14px] font-medium text-body transition-colors hover:text-ink hover:bg-canvas";
 const navActive = "bg-brand-soft text-brand hover:bg-brand-soft hover:text-brand";
 
 export function Header() {
@@ -93,7 +94,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full px-3 pt-3 sm:px-6">
-      <div className="mx-auto flex h-[60px] max-w-[1160px] items-center justify-between rounded-2xl border border-[#EEF0F3] bg-white/95 px-4 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_-12px_rgba(16,24,40,0.12)] backdrop-blur supports-[backdrop-filter]:bg-white/85 sm:px-5">
+      <div className="mx-auto flex h-[60px] max-w-[1160px] items-center justify-between rounded-2xl border border-line bg-surface/95 px-4 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_-12px_rgba(16,24,40,0.12)] backdrop-blur supports-[backdrop-filter]:bg-surface/85 sm:px-5">
         <Logo />
 
         {/* Desktop nav */}
@@ -103,7 +104,7 @@ export function Header() {
               <NavigationMenuTrigger
                 className={cn(
                   navItem,
-                  "bg-transparent data-[popup-open]:bg-[#F9FAFB]",
+                  "bg-transparent data-[popup-open]:bg-canvas",
                   isActive(pathname, "products") && navActive,
                 )}
               >
@@ -140,7 +141,7 @@ export function Header() {
               <NavigationMenuTrigger
                 className={cn(
                   navItem,
-                  "bg-transparent data-[popup-open]:bg-[#F9FAFB]",
+                  "bg-transparent data-[popup-open]:bg-canvas",
                   isActive(pathname, "resources") && navActive,
                 )}
               >
@@ -159,6 +160,7 @@ export function Header() {
 
         {/* Desktop actions */}
         <div className="hidden items-center gap-2 lg:flex">
+          <ModeToggle />
           <Link
             href={LOGIN_URL}
             className="px-3 py-2 text-[14px] font-semibold text-ink transition-opacity hover:opacity-75"
@@ -179,20 +181,23 @@ export function Header() {
           </Link>
         </div>
 
-        {/* Mobile toggle */}
-        <button
-          className="-mr-1 rounded-lg p-2 text-ink lg:hidden"
-          onClick={() => setIsOpen((o) => !o)}
-          aria-label={isOpen ? "Close menu" : "Open menu"}
-          aria-expanded={isOpen}
-        >
-          {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        {/* Mobile toggles */}
+        <div className="flex items-center gap-1 lg:hidden">
+          <ModeToggle />
+          <button
+            className="-mr-1 rounded-lg p-2 text-ink"
+            onClick={() => setIsOpen((o) => !o)}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+          >
+            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile menu */}
       {isOpen && (
-        <div className="mx-auto mt-2 max-h-[calc(100dvh-90px)] max-w-[1160px] overflow-y-auto rounded-2xl border border-[#EEF0F3] bg-white p-5 shadow-lg lg:hidden">
+        <div className="mx-auto mt-2 max-h-[calc(100dvh-90px)] max-w-[1160px] overflow-y-auto rounded-2xl border border-line bg-surface p-5 shadow-lg lg:hidden">
           <nav className="flex flex-col gap-6 text-[15px]">
             <MobileGroup title="Products" items={PRODUCTS} />
             <div className="flex flex-col gap-3">
@@ -242,7 +247,7 @@ function DropdownLink({
   return (
     <li>
       <NavigationMenuLink
-        className="group flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-[#F9FAFB]"
+        className="group flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-canvas"
         render={<Link href={href} />}
       >
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-brand-line bg-brand-soft text-brand">

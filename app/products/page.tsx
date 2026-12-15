@@ -120,7 +120,7 @@ export default function ProductsPage() {
                     <Bot className="w-4 h-4" /> Autopilot
                   </button>
                   <button className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 font-medium text-sm text-left transition-colors">
-                    <BrainCircuit className="w-4 h-4" /> Intelligence Hub
+                    <BrainCircuit className="w-4 h-4" /> Ask WalnutAI
                   </button>
                   <button className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 font-medium text-sm text-left transition-colors">
                     <Kanban className="w-4 h-4" /> Jira & Azure
@@ -413,7 +413,7 @@ export default function ProductsPage() {
               </div>
             </div>
 
-            {/* 3. Card: Intelligence Hub (Span 6) */}
+            {/* 3. Card: Ask WalnutAI (Span 6) */}
             <div className="md:col-span-6 group relative rounded-3xl bg-zinc-950 border border-zinc-800/80 p-8 sm:p-10 flex flex-col justify-between overflow-hidden hover:border-orange-500 transition-all duration-300">
               <div>
                 <div className="flex items-center justify-between mb-8">
@@ -424,7 +424,7 @@ export default function ProductsPage() {
                     href="/products/intelligence-hub"
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-900 border border-zinc-700 hover:border-orange-500 text-white hover:text-orange-400 text-xs font-medium transition-all"
                   >
-                    View Hub{" "}
+                    View Ask WalnutAI{" "}
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
@@ -433,7 +433,7 @@ export default function ProductsPage() {
                   Knowledge Engine
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-3">
-                  Intelligence Hub
+                  Ask WalnutAI
                 </h3>
                 <p className="text-zinc-400 text-sm sm:text-base leading-relaxed mb-8">
                   Centralized semantic graph unifying user stories, call
